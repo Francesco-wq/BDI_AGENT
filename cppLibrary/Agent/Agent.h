@@ -17,7 +17,7 @@ public:
   const std::string& GetName() const { return name; }
   const std::vector<Belief>& GetBeliefs() const { return Beliefs; }
   std::vector<Belief>& GetBeliefs() { return Beliefs; } // Non-const version for modification
-
+  
   // Logic methods (to be implemented/updated)
   void AddBelief(Belief b);
 
