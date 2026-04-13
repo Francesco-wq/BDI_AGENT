@@ -17,12 +17,12 @@ public:
     // Il piano ha delle azioni da eseguire, dei criteri
     Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context);
     
-    Plan(const Plan&) = delete; // Avoid accidental copies due to unique_ptr
+    // Avoid accidental copies due to unique_ptr
+    Plan(const Plan&) = delete; 
     Plan& operator=(const Plan&) = delete;
     Plan(Plan&&) = default;
     Plan& operator=(Plan&&) = default;
     ~Plan() = default;
-
     bool EvaluateContext(const std::vector<Belief> &agentBelief);
 
     // Esesgue sempre l'instruzione è presente all'indirizzo
