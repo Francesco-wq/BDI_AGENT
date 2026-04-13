@@ -1,0 +1,18 @@
+{
+	"nodes":[
+		{"id":"c279df911ce54f29","type":"text","text":"Funtore","x":-780,"y":-80,"width":250,"height":50},
+		{"id":"234cbd6bdb07ee0e","type":"text","text":"Node* Rule","x":220,"y":-80,"width":250,"height":50},
+		{"id":"236161805cb30ffb","type":"text","text":"Belief","x":-265,"y":-320,"width":250,"height":50},
+		{"id":"477ca7d1ca686639","type":"text","text":"std::vector< Term >Terms ","x":-440,"y":-80,"width":250,"height":50},
+		{"id":"febd3fb1940b841a","type":"text","text":"std::vector< Annotation >Annotations","x":-140,"y":-80,"width":340,"height":50},
+		{"id":"433789b9d057a7a6","type":"text","text":"MemTerm Usato Come Interfaccia","x":-290,"y":120,"width":300,"height":60,"color":"5"}
+	],
+	"edges":[
+		{"id":"3834a18fa97021e1","fromNode":"febd3fb1940b841a","fromSide":"top","toNode":"236161805cb30ffb","toSide":"bottom"},
+		{"id":"17712082c951b174","fromNode":"477ca7d1ca686639","fromSide":"top","toNode":"236161805cb30ffb","toSide":"bottom"},
+		{"id":"5360985e4496f178","fromNode":"c279df911ce54f29","fromSide":"top","toNode":"236161805cb30ffb","toSide":"bottom"},
+		{"id":"6157b6a2cd066b1e","fromNode":"234cbd6bdb07ee0e","fromSide":"top","toNode":"236161805cb30ffb","toSide":"bottom"},
+		{"id":"318d6da5ecd77b17","fromNode":"433789b9d057a7a6","fromSide":"top","toNode":"477ca7d1ca686639","toSide":"bottom","color":"5"},
+		{"id":"d5e69df7b344162c","fromNode":"433789b9d057a7a6","fromSide":"top","toNode":"febd3fb1940b841a","toSide":"bottom","color":"5"}
+	]
+}
