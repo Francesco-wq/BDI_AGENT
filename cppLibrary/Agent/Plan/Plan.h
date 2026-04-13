@@ -1,5 +1,6 @@
 #pragma once 
 #include <cstddef>
+#include <cwchar>
 #include <memory>
 #include <vector>
 #include "../Belief/Visitor.h"
@@ -35,10 +36,26 @@ private:
 };
 
 // Istruzione creata per aggiungere un belief 
-// all'interno della lista 
+// all'interno della lista, questo AddBelief può 
+// essere visto come un AddBeleif low priority 
+// perchè il belief viene aggiunto alla fine della lista
 class AddBelief : public Instruction {
 public:
     AddBelief(Belief b, std::vector<Belief> &agentBelief);
+    void Execute() override;
+
+private:
+    Belief belief;
+    std::vector<Belief> &agentBelief;
+};
+
+// Istruzione creata per aggiungere un belief 
+// all'interno della lista, questo AddBelief può 
+// essere visto come un AddBeleif high priority 
+// perchè il belief viene aggiunto all'inizio della lista
+class AddBeliefHighPriority : public Instruction {
+public:
+    AddBeliefHighPriority(Belief b, std::vector<Belief> &agentBelief);
     void Execute() override;
 
 private:
@@ -86,3 +103,4 @@ private:
     std::vector<Belief> &agentBelief;
     bool result;
 };
+

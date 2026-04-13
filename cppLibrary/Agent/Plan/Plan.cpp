@@ -1,6 +1,7 @@
 #include "Plan.h"
 #include "../Belief/Visitor.h"
 #include "../Belief/EvalVisitor.h"
+#include <utility>
 #include <vector>
 #include <memory>
 #include <map>
@@ -70,3 +71,11 @@ void TestBelief::Execute() {
 
 bool TestBelief::GetResult() const { return this->result; }
 
+AddBeliefHighPriority::AddBeliefHighPriority(Belief b, std::vector<Belief> &agentBelief):
+belief(std::move(b)), agentBelief(agentBelief) {}
+
+void AddBeliefHighPriority::Execute() {
+    this->agentBelief.insert(this->agentBelief.begin(), this->belief);
+}
+
+    
