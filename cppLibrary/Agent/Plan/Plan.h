@@ -30,9 +30,12 @@ public:
     void ExecuteActions();
 
 private:
-    std::vector<std::unique_ptr<Instruction>> Instructions;   //  la lista di azioni presenti all'interno del piano
-    std::shared_ptr<Node> context;                           //  il contesto del piano che deve essere soddisfatto per poter eseguire il piano
-    size_t instructionCounter;                //  il numero di istruzioni presenti all'interno del piano
+    //  la lista di azioni presenti all'interno del piano
+    std::vector<std::unique_ptr<Instruction>> Instructions;   
+    //  il contesto del piano che deve essere soddisfatto per poter eseguire il piano
+    std::shared_ptr<Node> context;                           
+    //  il numero di istruzioni presenti all'interno del piano
+    size_t instructionCounter;                
 };
 
 // Istruzione creata per aggiungere un belief 
@@ -74,6 +77,8 @@ private:
     std::vector<Belief> &agentBelief;
 };
 
+// Istruzione create per aggiungere un 
+// paino all'interno del proprio agente
 class AddPlan : public Instruction {
 public: 
     AddPlan(Plan p, std::vector<Plan> &agentPlan);
@@ -83,6 +88,8 @@ private:
     std::vector<Plan> &agentPlans;
 };
 
+// Istruzione per rimuovere un piano dalla 
+// lista dei piani dell'agente
 class DelPlan : public Instruction {
 public:
     DelPlan(Plan p, std::vector<Plan> &agentPlan);
@@ -93,6 +100,10 @@ private:
 
 };
 
+// Istruzione per verificare se un determinato 
+// Belief è presente all'interno della lista 
+// di belief dell'agente 
+// ?belief <-- istruzione
 class TestBelief : public Instruction {
 public:
     TestBelief(Belief b, std::vector<Belief> &agentBelief);
