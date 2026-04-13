@@ -97,7 +97,6 @@ public:
 private:
     Plan plan;
     std::vector<Plan> &agentPlans;
-
 };
 
 // Istruzione per verificare se un determinato 
