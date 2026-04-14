@@ -9,5 +9,6 @@
 
 
 class Event {
-
+public:
+private:
 };

@@ -27,5 +27,5 @@ private:
   std::vector<Belief> Beliefs;
   std::vector<Plan>   AvailablePlans;
   std::vector<Plan>   Intentions;
-  std::vector<Event>  Event;
+  std::vector<Event>  Events;
 };
