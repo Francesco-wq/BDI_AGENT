@@ -10,11 +10,16 @@
 Plan::Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context) 
     : Instructions(std::move(Instructions)), context(std::move(context)), instructionCounter(0) {}
 
+// Serve per valutare se il contesto in questione 
+// è soddisfatto o meno, in caso affermativo
+// il piano viene eseguito
 bool Plan::EvaluateContext(const std::vector<Belief> &agentBelief) {
     EvalVisitor eval(agentBelief);   
     return std::any_cast<bool>(context->accept(eval));
 }
 
+//  Esegue le istruzioni presenti all'interno del piano
+//  una alla volta, fin quando non vengono eseguite tutte
 void Plan::ExecuteActions() {
     if(this->instructionCounter < this->Instructions.size()) {
         this->Instructions.at(this->instructionCounter)->Execute();
@@ -25,9 +30,7 @@ void Plan::ExecuteActions() {
 AddBelief::AddBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief)
     : Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}
 
-void AddBelief::Execute() {    
-    this->agentBelief.push_back(this->belief);
-}
+void AddBelief::Execute() { this->agentBelief.push_back(this->belief); }
 
 RemoveBelief::RemoveBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief)
     : Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}

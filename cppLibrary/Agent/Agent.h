@@ -25,7 +25,7 @@ public:
 private:
   std::string name;
   std::vector<Belief> Beliefs;
-  std::vector<Plan>   AvailablePlans;
+  std::vector<Plan>   Plans;
   std::vector<Plan>   Intentions;
   std::vector<Event>  Events;
 };

@@ -37,6 +37,9 @@ public:
     // corrispondente a instructionCounter
     void ExecuteActions();
 
+    bool operator==(const Plan& other) const {
+        return this->context == other.context && this->Instructions == other.Instructions;
+    }
 private:
     //  la lista di azioni presenti all'interno del piano
     std::vector<std::unique_ptr<Instruction>> Instructions;   

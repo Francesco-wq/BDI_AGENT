@@ -13,4 +13,4 @@ Un'agente quando inzia, o quando viene inizializzato può avere dei goals inizia
 #### Trigger
 In questo caso non si sta parlando propriamente di piani.
 Cioè sono dei piani ma si attivano solo nel momento in cui vengono aggiunti dei belief specifichi all'agent.
-In sintesi funzionano durante il runtime.
+In sintesi funzionano durante il runtime
