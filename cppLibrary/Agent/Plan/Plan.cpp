@@ -22,15 +22,15 @@ void Plan::ExecuteActions() {
     }
 }
 
-AddBelief::AddBelief(Belief b, std::vector<Belief> &agentBelief)
-    : belief(std::move(b)), agentBelief(agentBelief) {}
+AddBelief::AddBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief)
+    : Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}
 
 void AddBelief::Execute() {    
     this->agentBelief.push_back(this->belief);
 }
 
-RemoveBelief::RemoveBelief(Belief b, std::vector<Belief> &agentBelief)
-    : belief(std::move(b)), agentBelief(agentBelief) {}
+RemoveBelief::RemoveBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief)
+    : Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}
 
 void RemoveBelief::Execute() {
     for(auto it = this->agentBelief.begin(); it != this->agentBelief.end(); ) {
@@ -43,30 +43,33 @@ void RemoveBelief::Execute() {
     }
 }
 
-AddPlan::AddPlan(Plan p, std::vector<Plan> &agentPlan)
-    : plan(std::move(p)), agentPlans(agentPlan) {}
+AddPlan::AddPlan(std::vector<Event> &event, Plan p, std::vector<Plan> &agentPlan)
+    : Instruction(event), plan(std::move(p)), agentPlans(agentPlan) {}
 
 void AddPlan::Execute() {
     this->agentPlans.push_back(std::move(this->plan));
 }
 
-DelPlan::DelPlan(Plan p, std::vector<Plan> &agentPlan)
-    : plan(std::move(p)), agentPlans(agentPlan) {}
+DelPlan::DelPlan(std::vector<Event> &event, Plan p, std::vector<Plan> &agentPlan)
+    : Instruction(event), plan(std::move(p)), agentPlans(agentPlan) {}
 
 void DelPlan::Execute() {
 }
 
-TestBelief::TestBelief(Belief b, std::vector<Belief> &agentBelief)
-    : belief(std::move(b)), agentBelief(agentBelief) {}
+TestBelief::TestBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief)
+    : Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}
 
+//  Execute the match inside the belief
+//  and set the result value based on the match
 void TestBelief::Execute() {
- 
+    std::map<std::string, MemItem> memory;
+    this->result = this->belief.Match(this->belief.GetTerms(), this->belief.GetAnnotations(), this->belief.GetName(), memory);
 }
 
 bool TestBelief::GetResult() const { return this->result; }
 
-AddBeliefHighPriority::AddBeliefHighPriority(Belief b, std::vector<Belief> &agentBelief):
-belief(std::move(b)), agentBelief(agentBelief) {}
+AddBeliefHighPriority::AddBeliefHighPriority(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief):
+    Instruction(event), belief(std::move(b)), agentBelief(agentBelief) {}
 
 void AddBeliefHighPriority::Execute() {
     this->agentBelief.insert(this->agentBelief.begin(), this->belief);

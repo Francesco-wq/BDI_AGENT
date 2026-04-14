@@ -1,0 +1,22 @@
+{
+	"nodes":[
+		{"id":"f25c604b2b3ac222","type":"text","text":"Event","x":-640,"y":-66,"width":250,"height":60,"color":"4"},
+		{"id":"c0bbb8b2935eba21","type":"text","text":"Interni","x":-162,"y":-140,"width":250,"height":60,"color":"4"},
+		{"id":"35ad01c796fbd6f6","type":"text","text":"Esterni","x":-155,"y":-8,"width":250,"height":60,"color":"4"},
+		{"id":"44d730aa23b3144a","type":"text","text":"Generati dall'agente stesso mentre esegue i suoi piani","x":-162,"y":-340,"width":250,"height":80,"color":"4"},
+		{"id":"b96bdab31265bb0b","type":"text","text":"Aggiunti all'agente da agenti esterni o dall'ambiente esterno","x":-155,"y":180,"width":250,"height":100,"color":"4"},
+		{"id":"980201b9e42a1b1b","type":"text","text":"Pila Eventi","x":140,"y":-216,"width":250,"height":360,"color":"5"},
+		{"id":"7b4d284dbc2acdec","x":420,"y":-66,"width":250,"height":60,"color":"5","type":"text","text":"Agente Sceglie Un Solo Evento"},
+		{"id":"14addffa030697e2","x":720,"y":-178,"width":250,"height":284,"color":"1","type":"text","text":"- Piani Rilevanti: Tutti quelli che hanno la testa coincide con l'evento selezionato \n- Piani applicabili: quelli con che oltre ad avere la testa coincidente con il nome dell'evento hanno anche il context a true"}
+	],
+	"edges":[
+		{"id":"580e81216bc142ba","fromNode":"f25c604b2b3ac222","fromSide":"right","toNode":"c0bbb8b2935eba21","toSide":"left","color":"2"},
+		{"id":"b6cca27fd13ebae8","fromNode":"f25c604b2b3ac222","fromSide":"right","toNode":"35ad01c796fbd6f6","toSide":"left","color":"2"},
+		{"id":"d38523eb3bcde8ef","fromNode":"44d730aa23b3144a","fromSide":"bottom","toNode":"c0bbb8b2935eba21","toSide":"top","color":"2"},
+		{"id":"3426c82f689fe4ec","fromNode":"b96bdab31265bb0b","fromSide":"top","toNode":"35ad01c796fbd6f6","toSide":"bottom","color":"2"},
+		{"id":"f6747d2a0b7aead6","fromNode":"c0bbb8b2935eba21","fromSide":"right","toNode":"980201b9e42a1b1b","toSide":"left"},
+		{"id":"f548bb186bb8b376","fromNode":"35ad01c796fbd6f6","fromSide":"right","toNode":"980201b9e42a1b1b","toSide":"left"},
+		{"id":"fb7e72c4f494090a","fromNode":"980201b9e42a1b1b","fromSide":"right","toNode":"7b4d284dbc2acdec","toSide":"left"},
+		{"id":"3316cdd81fcf4b24","fromNode":"7b4d284dbc2acdec","fromSide":"right","toNode":"14addffa030697e2","toSide":"left"}
+	]
+}

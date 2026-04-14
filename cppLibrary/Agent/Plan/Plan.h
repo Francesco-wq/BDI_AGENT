@@ -5,11 +5,19 @@
 #include <vector>
 #include "../Belief/Visitor.h"
 #include "../Belief/EvalVisitor.h"
+#include "../Event/Event.h"
 
+//  Instruction è la classe base per tutte le istruzioni
+//  dentro la classe stessa di instruction viene anche passata 
+//  la pila di eventi presenti all'interno dell'agente
 class Instruction{
 public:
+    Instruction(std::vector<Event> &event) : event(std::move(event)) {}
     virtual void Execute() = 0;
     virtual ~Instruction() = default;
+    std::vector<Event> GetEvent() const { return event; }
+private:
+    std::vector<Event> event;
 };
 
 class Plan{
@@ -44,7 +52,7 @@ private:
 // perchè il belief viene aggiunto alla fine della lista
 class AddBelief : public Instruction {
 public:
-    AddBelief(Belief b, std::vector<Belief> &agentBelief);
+    AddBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief);
     void Execute() override;
 
 private:
@@ -58,7 +66,7 @@ private:
 // perchè il belief viene aggiunto all'inizio della lista
 class AddBeliefHighPriority : public Instruction {
 public:
-    AddBeliefHighPriority(Belief b, std::vector<Belief> &agentBelief);
+    AddBeliefHighPriority(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief);
     void Execute() override;
 
 private:
@@ -70,7 +78,7 @@ private:
 // dalla lista dei belief nell'agente
 class RemoveBelief : public Instruction {
 public:
-    RemoveBelief(Belief b, std::vector<Belief> &agentBelief);
+    RemoveBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief);
     void Execute() override;
 private:
     Belief belief;
@@ -81,7 +89,7 @@ private:
 // paino all'interno del proprio agente
 class AddPlan : public Instruction {
 public: 
-    AddPlan(Plan p, std::vector<Plan> &agentPlan);
+    AddPlan(std::vector<Event> &event, Plan p, std::vector<Plan> &agentPlan);
     void Execute() override;
 private:
     Plan plan;
@@ -92,7 +100,7 @@ private:
 // lista dei piani dell'agente
 class DelPlan : public Instruction {
 public:
-    DelPlan(Plan p, std::vector<Plan> &agentPlan);
+    DelPlan(std::vector<Event> &event, Plan p, std::vector<Plan> &agentPlan);
     void Execute() override;
 private:
     Plan plan;
@@ -105,7 +113,7 @@ private:
 // ?belief <-- istruzione
 class TestBelief : public Instruction {
 public:
-    TestBelief(Belief b, std::vector<Belief> &agentBelief);
+    TestBelief(std::vector<Event> &event, Belief b, std::vector<Belief> &agentBelief);
     void Execute() override;
     bool GetResult() const;
 private:

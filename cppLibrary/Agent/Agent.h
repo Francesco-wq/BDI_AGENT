@@ -16,8 +16,9 @@ public:
   // Modernized getters
   const std::string& GetName() const { return name; }
   const std::vector<Belief>& GetBeliefs() const { return Beliefs; }
-  std::vector<Belief>& GetBeliefs() { return Beliefs; } // Non-const version for modification
-  
+  std::vector<Belief>& GetBeliefs() { return Beliefs; } 
+  void ReasoningCicle();
+
   // Logic methods (to be implemented/updated)
   void AddBelief(Belief b);
 
@@ -26,4 +27,5 @@ private:
   std::vector<Belief> Beliefs;
   std::vector<Plan>   AvailablePlans;
   std::vector<Plan>   Intentions;
+  std::vector<Event>  Event;
 };
