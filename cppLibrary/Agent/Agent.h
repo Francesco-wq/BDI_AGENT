@@ -2,7 +2,8 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "Belief/Visitor.h"
+#include "Belief/Nodes/Belief.h"
+#include "Belief/Core/Types.h"
 #include "Plan/Plan.h"
 
 //  Agent dentro Agnet Speak sono le entità principali

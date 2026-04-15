@@ -1,4 +1,4 @@
-#include "Visitor.h"
+#include "Annotation.h"
 #include <map>
 #include <string>
 #include <vector>
@@ -7,4 +7,6 @@ Annotation::Annotation(std::string value, DType type) : MemItem(std::move(value)
 Annotation::Annotation(std::string value, std::vector<MemItem> list_value) : MemItem(std::move(value), std::move(list_value), SET) {}
 Annotation::Annotation(std::vector<MemItem> list_value) : MemItem(std::move(list_value), SET) {}
 
-bool Annotation::Match(const MemItem &query, std::map<std::string, MemItem> &memory) const { return MemItem::Match(query, memory); }
+bool Annotation::Match(const MemItem &query, std::map<std::string, MemItem> &memory) const { 
+    return MemItem::Match(query, memory); 
+}
