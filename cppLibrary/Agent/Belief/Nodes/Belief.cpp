@@ -56,6 +56,10 @@ bool Belief::Evaluate(const std::vector<Belief> &agentBelief, std::map<std::stri
         else { break; }
     }
 
+    //  Se non ha trovato un match diretto e non ci sono regole, 
+    //  allora il belief non esiste/è falso
+    if (this->rule == nullptr) return false;
+
     //  Valuta le regole del Belief e ritorna il 
     //  loro risultato finale
     EvalVisitor eval(agentBelief, memory);

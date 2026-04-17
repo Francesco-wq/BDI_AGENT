@@ -8,6 +8,8 @@ Agent::Agent(std::string name, std::vector<Belief> beliefs, std::vector<Plan> pl
 }
 
 void Agent::ReasoningCicle() {
+    if (this->Events.empty()) return;
+
     //  Prende il primo evento presente nella lista 
     //  degli eventi
     Event event = this->Events.at(0);

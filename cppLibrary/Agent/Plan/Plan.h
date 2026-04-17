@@ -10,7 +10,7 @@
 
 class Plan {
 public:
-    Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context);
+    Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context, Belief triggerEvent);
     
     Plan(const Plan&) = delete; 
     Plan& operator=(const Plan&) = delete;
@@ -29,4 +29,5 @@ private:
     std::vector<std::unique_ptr<Instruction>> Instructions;   
     std::shared_ptr<Node> context;                           
     size_t instructionCounter;                
+    Belief triggerEvent;
 };

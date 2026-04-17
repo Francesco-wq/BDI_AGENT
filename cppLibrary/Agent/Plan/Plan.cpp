@@ -2,8 +2,8 @@
 #include <variant>
 #include <any>
 
-Plan::Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context) 
-    : Instructions(std::move(Instructions)), context(std::move(context)), instructionCounter(0) {}
+Plan::Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context, Belief triggerEvent) 
+    : Instructions(std::move(Instructions)), context(std::move(context)), instructionCounter(0), triggerEvent(std::move(triggerEvent)) {}
 
 bool Plan::EvaluateContext(const std::vector<Belief> &agentBelief) {
     EvalVisitor eval(agentBelief);   

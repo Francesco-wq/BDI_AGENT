@@ -29,3 +29,4 @@ Ecco la tabella tradotta in formato Markdown (MD):
 | **addBel**         |        `+`         | Aggiunta di una credenza                           | `+visto(ostacolo)` |
 | **delBel**         |        `-`         | Rimozione di una credenza                          | `-visto(ostacolo)` |
 | **delAddBel**      |        `-+`        | Aggiornamento di una credenza (rimuove e aggiunge) | `-+posizione(1,1)` |
+
