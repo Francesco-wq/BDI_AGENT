@@ -35,4 +35,9 @@ using Node = std::variant<
 
 // Enums
 enum DType { INT, FLOAT, VARIABLE, STRUCT, LIST, ANONYMOUS };
+//  Inbase al valore dello style del MemType cambia il modo di 
+//  valutare il match tra due belief, controlla se fare il match 
+//  con Belief e sottobelief o se farlo con le Annotazioni 
+//  VECTOR -> Belief
+//  SET    -> Annotazioni
 enum MatchStyle { VECTOR, SET };

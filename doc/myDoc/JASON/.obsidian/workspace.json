@@ -11,17 +11,14 @@
             "id": "b214c0ca9d77e35d",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Plan/Senza nome 1.canvas",
-                "viewState": {
-                  "x": 398.3464544083813,
-                  "y": 157.62268698445445,
-                  "zoom": -0.1682966772955382
-                }
+                "file": "Plan/Plan.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Senza nome 1"
+              "icon": "lucide-file",
+              "title": "Plan"
             }
           }
         ]
@@ -188,8 +185,8 @@
   },
   "active": "b214c0ca9d77e35d",
   "lastOpenFiles": [
-    "Reasoning Cycle/Senza nome.canvas",
     "Plan/Senza nome 1.canvas",
+    "Reasoning Cycle/Senza nome.canvas",
     "Plan/Plan.md",
     "Senza nome.md",
     "Belief/Rule Evaluation.canvas",

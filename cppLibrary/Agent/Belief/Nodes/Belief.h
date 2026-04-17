@@ -7,6 +7,20 @@
 #include <map>
 #include <memory>
 
+//  Classe che serve per rappresentare i vari Belief all'interno del 
+//  programma.
+//  Un belief è composto da quattro parti: 
+//  nome(Termini)[Annotazioni] :- Regole 
+//  Esempi di Belief:
+//  prova(X, Y)[A]
+//  prova :- regole
+//  prova(X, Y)[A] :- regole
+//  prova(_, Y)[_, _]
+//  ----------------------------------------------------------------
+//  Difatti si è pensato di dividere concettualmente il Belief 
+//  in quattro parti: 
+//  std::string name(std::vector<Term> terms) [std::vector<Annotations>annotations] Node* rules;
+//  Queste quattro parti verranno inserite come attributi privati nel Belief
 class Belief {
 public:
   Belief(std::string name, std::vector<Term> terms = {}, std::vector<Annotation> annotations = {}, std::shared_ptr<Node> rule = nullptr);

@@ -9,6 +9,11 @@ public:
   BinaryOp(std::shared_ptr<Node> left, std::shared_ptr<Node> right);
 };
 
+//  Tutti gli operatori logici e aritmetici
+//  binari che dovrebbero essere presente nelle 
+//  regole di un belief. 
+//  using BinaryOp::BinaryOp; serve per ereditare il costruttore
+//  in modo tale da non doverlo riscrevere per ogni classe
 class AND : public BinaryOp { public: using BinaryOp::BinaryOp; };
 class OR  : public BinaryOp { public: using BinaryOp::BinaryOp; };
 class SUM : public BinaryOp { public: using BinaryOp::BinaryOp; };

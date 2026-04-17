@@ -4,6 +4,15 @@
 #include <vector>
 #include <map>
 
+//  MemItem serve principalmente come classe padre 
+//  sia per Term che per Annotation. 
+//  Tutti i metodi e le cose definite qui sono prese 
+//  pari pari dalle sottoclassi. 
+//  L'unica distinzione che c'è tra un Term e una Annotazione 
+//  sta in MatchStyle style.
+//  Nel primo caso sarà presa come un Vector eseguendo un confronto
+//  più rigido, mentre nel secondo sarà preso com un insieme e sarà 
+//  fatto un controllo più soft
 class MemItem {
 public:
   MemItem();
