@@ -19,19 +19,12 @@ class GE;
 class LE;
 class AND;
 class OR;
-template <typename T> class CostantNode;
+class UNIFY;
+class FINDALL;
+#include "../Nodes/CostantNode.h"
 
-// Node variant definition
-using Node = std::variant<
-    Belief,
-    NOT, EXIST,
-    AND, OR,
-    SUM, SUB, MUL, DIV,
-    EQ, NEQ, GT, LT, GE, LE,
-    CostantNode<int>,
-    CostantNode<double>,
-    CostantNode<std::string>
->;
+// Forward declaration of Node structure
+struct Node;
 
 // Enums
 enum DType { INT, FLOAT, VARIABLE, STRUCT, LIST, ANONYMOUS };

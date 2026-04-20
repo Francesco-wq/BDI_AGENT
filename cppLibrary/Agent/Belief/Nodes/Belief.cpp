@@ -1,4 +1,5 @@
 #include "Belief.h"
+#include "Node.h"
 #include "../Eval/EvalVisitor.h"
 #include <any>
 #include <variant>
@@ -42,26 +43,25 @@ bool Belief::Match(const std::vector<Term> &queryTerms, const std::vector<Annota
     return true;
 }
 
-bool Belief::Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory) {
-  //    Fa prima un controllo per verificare che il 
-  //    Belief effettivamente matchi con le annotazioni e 
-  //    i termini dei belief presenti nell'agente
-  for (auto &belief : agentBelief) 
-    if (belief.Match(this->terms, this->annotations, this->name, memory)) {
-        
-        //  Se il Belief contiene delle regole allora esce dal ciclo
-        //  per valutarle. 
-        //  In caso contrario termina con successo
-        if (this->rule == nullptr) { return true; } 
-        else { break; }
+bool Belief::Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory, std::function<void(const std::map<std::string, MemItem>&)> on_success) {
+    bool found_at_least_one = false;
+    
+    for (auto &belief : agentBelief) {
+        std::map<std::string, MemItem> tempMemory = memory;
+        if (belief.Match(this->terms, this->annotations, this->name, tempMemory)) {
+            if (!belief.HasRule()) {
+                // Fatto elementare senza regole: successo
+                if (on_success) on_success(tempMemory);
+                found_at_least_one = true;
+            } else {
+                // Il belief ha delle regole: le valutiamo con backtracking
+                EvalVisitor eval(agentBelief, tempMemory);
+                eval.SetCallback(on_success);
+                if (std::any_cast<bool>(std::visit(eval, *belief.GetRule()))) {
+                    found_at_least_one = true;
+                }
+            }
+        }
     }
-
-    //  Se non ha trovato un match diretto e non ci sono regole, 
-    //  allora il belief non esiste/è falso
-    if (this->rule == nullptr) return false;
-
-    //  Valuta le regole del Belief e ritorna il 
-    //  loro risultato finale
-    EvalVisitor eval(agentBelief, memory);
-    return std::any_cast<bool>(std::visit(eval, *this->rule));
+    return found_at_least_one;
 }

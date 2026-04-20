@@ -1,22 +1,28 @@
 #pragma once
 #include "../Core/Types.h"
-#include "../Nodes/Belief.h"
-#include "../Nodes/UnaryOp.h"
-#include "../Nodes/BinaryOp.h"
-#include "../Nodes/CostantNode.h"
+#include "../Nodes/Node.h"
 #include <any>
 #include <map>
 #include <string>
 #include <vector>
 
+#include <functional>
+
 class EvalVisitor {
   std::map<std::string, MemItem> internalMemory;
   std::map<std::string, MemItem> &memory;
   const std::vector<Belief> &agentBelief;
+  
+  // Callback per il backtracking: viene chiamata ogni volta che viene trovata una soluzione (unificazione)
+  // Se ritorna true, la ricerca può fermarsi (opzionale, per ora la usiamo per not e findall)
+  std::function<void(const std::map<std::string, MemItem>&)> on_success;
 
 public:
   EvalVisitor(const std::vector<Belief> &agentBelief);
   EvalVisitor(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &externalMemory);
+  
+  // Imposta il callback per le soluzioni
+  void SetCallback(std::function<void(const std::map<std::string, MemItem>&)> cb) { on_success = cb; }
 
   std::any operator()(CostantNode<int> &node)         { return node.GetValue(); }
   std::any operator()(CostantNode<double> &node)      { return node.GetValue(); }
@@ -37,4 +43,6 @@ public:
   std::any operator()(LT &node);
   std::any operator()(GE &node);
   std::any operator()(LE &node);
+  std::any operator()(UNIFY &node);
+  std::any operator()(FINDALL &node);
 };

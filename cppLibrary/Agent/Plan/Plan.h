@@ -17,7 +17,7 @@ public:
     Plan(Plan&&) = default;
     Plan& operator=(Plan&&) = default;
     ~Plan() = default;
-    
+
     bool EvaluateContext(const std::vector<Belief> &agentBelief);
     void ExecuteActions();
 

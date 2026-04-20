@@ -11,14 +11,17 @@
             "id": "b214c0ca9d77e35d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Plan/Plan.md",
-                "mode": "source",
-                "source": false
+                "file": "Reasoning Cycle/Senza nome.canvas",
+                "viewState": {
+                  "x": 740.9332450192815,
+                  "y": 23.220815640288087,
+                  "zoom": -1.0519437574268355
+                }
               },
-              "icon": "lucide-file",
-              "title": "Plan"
+              "icon": "lucide-layout-dashboard",
+              "title": "Senza nome"
             }
           }
         ]
@@ -78,7 +81,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "04e68d040ee7e3d4",
@@ -185,14 +189,14 @@
   },
   "active": "b214c0ca9d77e35d",
   "lastOpenFiles": [
+    "Reasoning Cycle/Event.md",
     "Plan/Senza nome 1.canvas",
-    "Reasoning Cycle/Senza nome.canvas",
     "Plan/Plan.md",
+    "Reasoning Cycle/Senza nome.canvas",
     "Senza nome.md",
     "Belief/Rule Evaluation.canvas",
     "Belief/Belief Classi.canvas",
     "Belief/Belief.md",
-    "Reasoning Cycle/Event.md",
     "Belief/Implementazione Belief.md",
     "Senza nome",
     "JASON.base",
