@@ -26,6 +26,9 @@
 /// Belief = Atomo
 /// Termine 
 /// 
+//  Nella parte di Evaluate di un possibile beleif runnato 
+//  da prolog e non da sottostrutture devo andare a fare una chiamata
+//  che chiama una API di prolog per valutarne la correttezza
 
 #include <functional>
 
@@ -33,9 +36,8 @@ class Belief {
 public:
   Belief(std::string name, std::vector<Term> terms = {}, std::vector<Annotation> annotations = {}, std::shared_ptr<Node> rule = nullptr);
   
-  bool Match(const std::vector<Term> &queryTerms, const std::vector<Annotation> &queryAnnotations, std::string queryName, std::map<std::string, MemItem> &memory) const;
   bool Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory, std::function<void(const std::map<std::string, MemItem>&)> on_success = nullptr);
-  
+
   std::string             GetName()        const { return this->name; }
   const std::vector<Term>&       GetTerms()       const { return this->terms; }
   const std::vector<Annotation>& GetAnnotations() const { return this->annotations;}
