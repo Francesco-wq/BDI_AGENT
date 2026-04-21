@@ -1,34 +1,32 @@
 #include "Belief.h"
-#include "Node.h"
-#include "../Eval/EvalVisitor.h"
-#include <any>
-#include <variant>
 
-Belief::Belief(std::string name, std::vector<Term> terms, std::vector<Annotation> annotations, std::shared_ptr<Node> rule)
-    : name(std::move(name)), rule(std::move(rule)), terms(std::move(terms)), annotations(std::move(annotations)) {}
-    // prova
+Belief::Belief(std::string functor, std::string parameters, std::string rules, Annotation annotations):
+    functor(functor), parameters(parameters), rules(rules), annotations(annotations) {}
 
-bool Belief::Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory, std::function<void(const std::map<std::string, MemItem>&)> on_success) {
-    /// Non dovrei far pià rifermento all struttura del visitor 
-    /// ma direttamente alla api di prolog
-    bool found_at_least_one = false;
+bool Belief::Evaluate(std::vector<Belief> agentBelief){
+    std::string AgentString = "";
     
-    for (auto &belief : agentBelief) {
-        std::map<std::string, MemItem> tempMemory = memory;
-        if (belief.Match(this->terms, this->annotations, this->name, tempMemory)) {
-            if (!belief.HasRule()) {
-                // Fatto elementare senza regole: successo
-                if (on_success) on_success(tempMemory);
-                found_at_least_one = true;
-            } else {
-                // Il belief ha delle regole: le valutiamo con backtracking
-                EvalVisitor eval(agentBelief, tempMemory);
-                eval.SetCallback(on_success);
-                if (std::any_cast<bool>(std::visit(eval, *belief.GetRule()))) {
-                    found_at_least_one = true;
-                }
-            }
-        }
+    //  Crea la string dei belief e del context dell'agente. 
+    //  Non so se bisogna mettere sempre questa parte per ogni valutazione 
+    //  o se bisogna solo farlo una volta e poi lo si riesce sempre ad aggiornare
+    for(auto &belief : agentBelief){ 
+        AgentString += belief.GetRuleString() + "\n";
     }
-    return found_at_least_one;
+
+    return true;
 }
+
+std::string Belief::GetRuleString(){
+    //  Serve metodo per convertire le annotazioni in stringa per 
+    //  poi aggiungerle al belief in modo da creare un belief valido 
+    //  che valuti e mathci le annotazioni come fa in agentspeak
+    std::string annotationsString = ""; 
+    for(int i = 0; i < this->annotations.size(); i++){
+        annotationsString += this->annotations[i] + ", ";
+    }
+    if(this->annotations.size() > 0){
+        annotationsString = "[" + annotationsString + "]";
+    }
+
+    return this->functor + "(" + this->parameters + annotationsString + ")" + " :-" + this->rules;
+}   

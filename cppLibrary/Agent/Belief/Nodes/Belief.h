@@ -34,19 +34,13 @@
 
 class Belief {
 public:
-  Belief(std::string name, std::vector<Term> terms = {}, std::vector<Annotation> annotations = {}, std::shared_ptr<Node> rule = nullptr);
-  
-  bool Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory, std::function<void(const std::map<std::string, MemItem>&)> on_success = nullptr);
-
-  std::string             GetName()        const { return this->name; }
-  const std::vector<Term>&       GetTerms()       const { return this->terms; }
-  const std::vector<Annotation>& GetAnnotations() const { return this->annotations;}
-  bool                    HasRule()        const { return (bool)this->rule; }
-  std::shared_ptr<Node>   GetRule()         const { return this->rule; }
-
-private:
-  std::string name; // <- da modificare un functName
-  std::shared_ptr<Node> rule;
-  std::vector<Term> terms; // <- argomenti 
-  std::vector<Annotation> annotations; // <- 
+  Belief(std::string functor, std::string parameters, std::string rules, std::vector<Annotation> annotations);
+  bool Evaluate(std::vector<Belief> agentBelief);
+  std::string GetRuleString(); 
+private: 
+  std::string beliefString; 
+  std::string functor; 
+  std::string parameters; 
+  std::string rules; 
+  std::vector<std::string> annotations; 
 };
