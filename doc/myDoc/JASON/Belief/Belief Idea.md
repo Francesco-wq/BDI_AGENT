@@ -1,0 +1,2 @@
++ Belief No Swi Prolog: creo direttamente uno pseudo-interprete minimo per tradurre i vari context e le varie rule dei belief e dei context dei piani 
++ Belief Swi Prolog: utilizzo direttamente le API fornite da prolog per poter tradurre e valutare le espressioni prolog
