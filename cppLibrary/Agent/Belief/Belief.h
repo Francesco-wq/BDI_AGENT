@@ -14,13 +14,7 @@ public:
     // Tutto il file PROLOG, almeno dal punto di vista dei belief 
     // verrebbe trattato come un database in cui sono tenuti tutti 
     // i belief e le loro annotazioni.
-    Belief(std::string functor ,std::string args, std::vector<std::string> annotations, std::string rules) {
-        Belief::next_id++;
-        this->prologBelief = "belief(" + std::to_string(Belief::next_id) + ", " + functor + "(" + args + ")) :- " + rules + ".";
-        for(int i = 0; i<annotations.size(); i++){
-            this->prologBelief += "annotations(" + std::to_string(Belief::next_id) + ", " + annotations[i] + ").";
-        }
-    }
+    Belief(std::string functor ,std::string args, std::vector<std::string> annotations, std::string rules); 
     std::string getPrologBelief() const { return this->prologBelief; }
     ~Belief() {}
 
