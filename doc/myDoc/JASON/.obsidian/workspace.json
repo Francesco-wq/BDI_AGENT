@@ -90,14 +90,17 @@
             "id": "4686719414e79327",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Belief/Belief Swi Prolog/Belief.md",
-                "mode": "source",
-                "source": false
+                "file": "Belief/Belief Swi Prolog/Untitled.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
               },
-              "icon": "lucide-file",
-              "title": "Belief"
+              "icon": "lucide-layout-dashboard",
+              "title": "Untitled"
             }
           }
         ],
@@ -265,8 +268,10 @@
   },
   "active": "4686719414e79327",
   "lastOpenFiles": [
-    "Reasoning Cycle/Event.md",
     "Belief/Belief Swi Prolog/Belief.md",
+    "Belief/Belief Swi Prolog/Untitled.canvas",
+    "Belief/Belief Swi Prolog/Belief And Agent.md",
+    "Reasoning Cycle/Event.md",
     "Plan/Plan Instruction Architecture.canvas",
     "Belief/Belief Idea.md",
     "Belief/Belief Swi Prolog",

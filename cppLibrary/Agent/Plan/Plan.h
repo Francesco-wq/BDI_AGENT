@@ -2,32 +2,19 @@
 #include <cstddef>
 #include <memory>
 #include <vector>
-#include "../Belief/Core/Types.h"
-#include "../Belief/Nodes/Belief.h"
-#include "../Belief/Eval/EvalVisitor.h"
+#include "../Belief/Belief.h"
 #include "../Event/Event.h"
 #include "Instruction.h"
 
 class Plan {
 public:
-    Plan(std::vector<std::unique_ptr<Instruction>> Instructions, std::shared_ptr<Node> context, Belief triggerEvent);
-    
-    Plan(const Plan&) = delete; 
-    Plan& operator=(const Plan&) = delete;
-    Plan(Plan&&) = default;
-    Plan& operator=(Plan&&) = default;
-    ~Plan() = default;
+    Plan(Belief b, std::vector<Instruction> ins )
+    :belief(b), instructions(ins) { this->instructionCounter = 0; };
 
-    bool EvaluateContext(const std::vector<Belief> &agentBelief);
+    Belief GetPlanBelief() const { return this->belief; }
     void ExecuteActions();
-
-    bool operator==(const Plan& other) const {
-        return this->context == other.context && this->Instructions == other.Instructions;
-    }
-    
 private:
-    std::vector<std::unique_ptr<Instruction>> Instructions;   
-    std::shared_ptr<Node> context;                           
+    std::vector<Instruction> instructions;   
     size_t instructionCounter;                
-    Belief triggerEvent;
+    Belief belief;
 };

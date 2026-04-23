@@ -1,26 +1,28 @@
-
-
-
 #include <vector>
 #include <string>
 
 class Belief {
 public:
+    // Il costruttore memorizza sia i fatti Prolog che i componenti per generare la Query
+    Belief(std::string functor, std::string args, std::vector<std::string> annotations, std::string rules = ""); 
+    
+    // Ritorna la stringa dei fatti (usata per caricare la KB)
+    std::vector<std::string> GetBelief() const { return this->vectorBeliefs; } 
+    std::string GetBeliefString();  
+    // Ritorna la stringa della Query (usata per l'Evaluate)
+    // Esempio: belief(ID, p(1)), annotations(ID, a)
+    std::string getPrologQuery() const;
 
-    // La forma del belief finale è questa: 
-    // belief(ID, functor(Args)) :- rule_1, rule_2, ..., rule_n.
-    // annotations(ID, annotation_1).
-    // annotations(ID, annotation_2).
-    // Tutto il file PROLOG, almeno dal punto di vista dei belief 
-    // verrebbe trattato come un database in cui sono tenuti tutti 
-    // i belief e le loro annotazioni.
-    Belief(std::string functor ,std::string args, std::vector<std::string> annotations, std::string rules); 
-    std::string getPrologBelief() const { return this->prologBelief; }
     ~Belief() {}
 
 private:
-    std::string prologBelief;
-    static int next_id;
-};
+    // Componenti necessari per ricostruire la query in Evaluate
+    std::string functor;
+    std::string args;
+    //  Non è che contiene tutti i belief o almeno, 
+    //  contiene un solo belief che viene suddiviso in vari 
+    //  belief, uno per ogni annotazione del belief iniziale
+    std::vector<std::string> vectorBeliefs;
 
-int Belief::next_id = 0;
+    static int nextId;
+};
