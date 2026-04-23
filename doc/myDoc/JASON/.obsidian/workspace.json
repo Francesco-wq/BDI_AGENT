@@ -92,15 +92,15 @@
             "state": {
               "type": "canvas",
               "state": {
-                "file": "Belief/Belief Swi Prolog/Untitled.canvas",
+                "file": "Belief/Belief Swi Prolog/Agent.canvas",
                 "viewState": {
-                  "x": 0,
-                  "y": 0,
-                  "zoom": 0
+                  "x": -182.7304513372573,
+                  "y": -279.3024720271278,
+                  "zoom": -0.9128708949360448
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "Untitled"
+              "title": "Agent"
             }
           }
         ],
@@ -269,7 +269,7 @@
   "active": "4686719414e79327",
   "lastOpenFiles": [
     "Belief/Belief Swi Prolog/Belief.md",
-    "Belief/Belief Swi Prolog/Untitled.canvas",
+    "Belief/Belief Swi Prolog/Agent.canvas",
     "Belief/Belief Swi Prolog/Belief And Agent.md",
     "Reasoning Cycle/Event.md",
     "Plan/Plan Instruction Architecture.canvas",

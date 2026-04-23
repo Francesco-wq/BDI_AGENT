@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"185adea76964e09d","type":"text","text":"Agent","x":-440,"y":-200,"width":250,"height":80,"color":"4"},
+		{"id":"49de95b85235dde3","x":440,"y":-330,"width":250,"height":340,"color":"5","type":"text","text":"Prolog - Interpreter"},
+		{"id":"485749867757a249","x":75,"y":240,"width":250,"height":60,"color":"6","type":"text","text":"Belief"},
+		{"id":"5b1bbc3e4bf8fedf","x":-1000,"y":240,"width":250,"height":60,"color":"6","type":"text","text":"PLAN"},
+		{"id":"1858d41222cca396","x":-1000,"y":-520,"width":585,"height":280,"type":"text","text":"Quando un'agente deve aggiungere un belief o deve rimuovere un piano è costretto ad interagire con la sua parte in prolog e per farlo si userà sempre l'istruzione PCAll utilizzando i comandi assertz e retract.\nQuesto collegamento verrà utilizzato pure per poter comunicare e verifcare se determinate condizioni, sia del belief che del piano, siano vere.\nOgni agente, per dividere il meglio possibile i piani dai belief, ha due \"file\" prolog, il primo con tutti i piani e l'altro con tutti i belief"}
+	],
+	"edges":[
+		{"id":"a5ac4f57db7bbb8f","fromNode":"185adea76964e09d","fromSide":"right","toNode":"49de95b85235dde3","toSide":"left","color":"5","label":"add belief\nremove belief\nadd plan\nremove plan"},
+		{"id":"e213d2dd935cede1","fromNode":"185adea76964e09d","fromSide":"bottom","toNode":"5b1bbc3e4bf8fedf","toSide":"top","color":"4"},
+		{"id":"39157e53e263ee19","fromNode":"185adea76964e09d","fromSide":"bottom","toNode":"485749867757a249","toSide":"top","color":"4"},
+		{"id":"1ef1ff7f96bd6570","fromNode":"5b1bbc3e4bf8fedf","fromSide":"right","toNode":"485749867757a249","toSide":"left","color":"6","label":"usato per verificare il contesto del piano"}
+	]
+}

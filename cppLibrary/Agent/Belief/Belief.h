@@ -8,10 +8,10 @@ public:
     
     // Ritorna la stringa dei fatti (usata per caricare la KB)
     std::vector<std::string> GetBelief() const { return this->vectorBeliefs; } 
-    std::string GetBeliefString();  
+
     // Ritorna la stringa della Query (usata per l'Evaluate)
     // Esempio: belief(ID, p(1)), annotations(ID, a)
-    std::string getPrologQuery() const;
+    std::string GetPrologQuery();
 
     ~Belief() {}
 

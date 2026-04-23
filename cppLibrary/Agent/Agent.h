@@ -10,7 +10,7 @@ class Agent {
 public:
   Agent(std::string name, std::vector<Belief> beliefs, std::vector<Plan> plans, std::vector<std::string> goals);
   ~Agent() = default;
-
+  
 private:
   std::string name;
   std::vector<Belief> beliefs;
