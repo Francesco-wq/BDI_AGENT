@@ -4,14 +4,14 @@
 #include <any>
 #include <variant>
 
-Belief::Belief(std::string name, std::vector<Term> terms, std::vector<Annotation> annotations, std::shared_ptr<Node> rule)
-    : name(std::move(name)), rule(std::move(rule)), terms(std::move(terms)), annotations(std::move(annotations)) {}
+Belief::Belief(std::string functor, std::vector<Arg> args, std::vector<Annotation> annotations, std::shared_ptr<Node> rule)
+    : functName(std::move(functor)), rule(std::move(rule)), args(std::move(args)), annotations(std::move(annotations)) {}
 
-bool Belief::Match(const std::vector<Term> &queryTerms, const std::vector<Annotation> &queryAnnotations, std::string queryName, std::map<std::string, MemItem> &memory) const {
+bool Belief::Match(const std::vector<Arg> &queryTerms, const std::vector<Annotation> &queryAnnotations, std::string queryName, std::map<std::string, MemItem> &memory) const {
     //  Controlla se il nome del belief è uguale al nome passato
     //  Controlla se la dimensione dei termini è uguale a quella passata
     //  Controlla se la dimnesione delle annotazioni è minore o uguale a quella passata
-    if (this->name != queryName || queryTerms.size() != this->terms.size() || this->annotations.size() < queryAnnotations.size()) return false;
+    if (this->functName != queryName || queryTerms.size() != this->args.size() || this->annotations.size() < queryAnnotations.size()) return false;
     
     //  Confronto tra termini
     //  Controlla se i termini sono uguali 
@@ -19,7 +19,7 @@ bool Belief::Match(const std::vector<Term> &queryTerms, const std::vector<Annota
     //  match con quest'ultime. 
     //  In caso contrario il Match fallisce
     for (size_t i = 0; i < queryTerms.size(); i++) 
-        if (!this->terms[i].Match(queryTerms[i], memory)) return false;
+        if (!this->args[i].Match(queryTerms[i], memory)) return false;
 
     //  Confronto tra annotazioni
     //  Controlla le annotazioni del Belief sono un sottinsieme 
@@ -48,7 +48,7 @@ bool Belief::Evaluate(const std::vector<Belief> &agentBelief, std::map<std::stri
     
     for (auto &belief : agentBelief) {
         std::map<std::string, MemItem> tempMemory = memory;
-        if (belief.Match(this->terms, this->annotations, this->name, tempMemory)) {
+        if (belief.Match(this->args, this->annotations, this->functName, tempMemory)) {
             if (!belief.HasRule()) {
                 // Fatto elementare senza regole: successo
                 if (on_success) on_success(tempMemory);

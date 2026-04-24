@@ -223,14 +223,10 @@ std::any EvalVisitor::operator()(UNIFY &node) {
 std::any EvalVisitor::operator()(FINDALL &node) {
     std::vector<MemItem> results;
     
-    // 1. Creiamo un visitatore per eseguire il goal
     EvalVisitor goalEval(this->agentBelief, this->memory);
-    // 2. Il callback del goalEval raccoglierà ogni soluzione trovata
     goalEval.SetCallback([&](const std::map<std::string, MemItem>& m) {
-        // Valutiamo il template 'term' con la memoria della soluzione corrente
         EvalVisitor termEval(this->agentBelief, const_cast<std::map<std::string, MemItem>&>(m));
         auto val = std::visit(termEval, *node.term);
-        // Convertiamo il risultato in MemItem e lo aggiungiamo alla lista
         if (val.type() == typeid(MemItem)) {
             results.push_back(std::any_cast<MemItem>(val));
         } else if (val.type() == typeid(std::string)) {
@@ -241,14 +237,8 @@ std::any EvalVisitor::operator()(FINDALL &node) {
             results.push_back(MemItem(std::to_string(std::any_cast<double>(val)), FLOAT));
         }
     });
-    
-    // Eseguiamo effettivamente il goal
     std::visit(goalEval, *node.goal);
-    
-    // 3. Creiamo la lista finale dei risultati
     MemItem resultList(results, VECTOR);
-    
-    // 4. Proviamo a unificare la lista ottenuta con il terzo argomento di findall (result)
     EvalVisitor unifyEval(this->agentBelief, this->memory);
     auto resNode = std::visit(unifyEval, *node.result);
     if (resNode.type() == typeid(MemItem)) {
@@ -257,6 +247,5 @@ std::any EvalVisitor::operator()(FINDALL &node) {
             return true;
         }
     }
-    
     return false;
 }
