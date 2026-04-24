@@ -45,6 +45,6 @@ public:
 private:
   std::string functName; 
   std::shared_ptr<Node> rule;
-  std::vector<Arg> args; // <- argomenti 
-  std::vector<Annotation> annotations; // <- 
+  std::vector<Arg> args; 
+  std::vector<Annotation> annotations;
 };
