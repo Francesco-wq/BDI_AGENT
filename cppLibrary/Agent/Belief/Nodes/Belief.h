@@ -1,6 +1,6 @@
 #pragma once
 #include "../Core/Types.h"
-#include "../Core/Term.h"
+#include "../Core/Arg.h"
 #include "../Core/Annotation.h"
 #include <string>
 #include <vector>
@@ -31,20 +31,20 @@
 
 class Belief {
 public:
-  Belief(std::string name, std::vector<Term> terms = {}, std::vector<Annotation> annotations = {}, std::shared_ptr<Node> rule = nullptr);
+  Belief(std::string functor, std::vector<Arg> args = {}, std::vector<Annotation> annotations = {}, std::shared_ptr<Node> rule = nullptr);
   
-  bool Match(const std::vector<Term> &queryTerms, const std::vector<Annotation> &queryAnnotations, std::string queryName, std::map<std::string, MemItem> &memory) const;
+  bool Match(const std::vector<Arg> &queryTerms, const std::vector<Annotation> &queryAnnotations, std::string queryName, std::map<std::string, MemItem> &memory) const;
   bool Evaluate(const std::vector<Belief> &agentBelief, std::map<std::string, MemItem> &memory, std::function<void(const std::map<std::string, MemItem>&)> on_success = nullptr);
   
-  std::string             GetName()        const { return this->name; }
-  const std::vector<Term>&       GetTerms()       const { return this->terms; }
+  std::string             GetFunctorName()        const { return this->functName; }
+  const std::vector<Arg>& GetArgs() const { return this->args; }
   const std::vector<Annotation>& GetAnnotations() const { return this->annotations;}
-  bool                    HasRule()        const { return (bool)this->rule; }
-  std::shared_ptr<Node>   GetRule()         const { return this->rule; }
+  bool HasRule() const { return (bool)this->rule; }
+  std::shared_ptr<Node> GetRule() const { return this->rule; }
 
 private:
-  std::string name; // <- da modificare un functName
+  std::string functName; 
   std::shared_ptr<Node> rule;
-  std::vector<Term> terms; // <- argomenti 
+  std::vector<Arg> args; // <- argomenti 
   std::vector<Annotation> annotations; // <- 
 };

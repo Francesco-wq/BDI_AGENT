@@ -20,10 +20,10 @@
 /// Param("ciao", {"a, b"}) <-- Struct
 /// Param({"a", "v", "x"})  <-- Lista
 ///////////////////////////////////////////////////////////////////
-class Term : public MemItem {
+class Arg : public MemItem {
 public:
-  Term(std::string value, DType type);
-  Term(std::string value, std::vector<MemItem> list_value);
-  Term(std::vector<MemItem> list_value);
+  Arg(std::string value, DType type);
+  Arg(std::string value, std::vector<MemItem> list_value);
+  Arg(std::vector<MemItem> list_value);
   bool Match(const MemItem &query, std::map<std::string, MemItem> &memory) const override;
 };
