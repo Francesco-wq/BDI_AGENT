@@ -2,6 +2,7 @@
 #include <vector>
 #include <memory>
 #include "../Event/Event.h"
+#include "../Belief/Belief.h"
 
 // Tutti i tipi di Istruzioni che possono essere presenti 
 // all'interno di un piano in AgentSpeak 
@@ -16,11 +17,15 @@
 // -> simbolo: +>           | aggiunta di un beleif prioritario
 class Instruction {
 public:
-    Instruction(std::vector<Event> &event) : event(std::move(event)) {}
+    Instruction(std::vector<Event> &event, std::vector<Belief> &belief) : agentEvents(std::move(event)), agentBeliefs(std::move(belief)) {
+        this->Execute();
+    }
     virtual void Execute() = 0;
     virtual ~Instruction() = default;
-    const std::vector<Event>& GetEvent() const { return event; }
+    const std::vector<Event>& GetEvent() const { return agentEvents; }
+    const std::vector<Belief>& GetBeliefs() const { return agentBeliefs; }
 
 protected:
-    std::vector<Event> event;
+    std::vector<Event> agentEvents;
+    std::vector<Belief> agentBeliefs;
 };
