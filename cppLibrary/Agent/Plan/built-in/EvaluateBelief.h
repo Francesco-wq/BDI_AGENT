@@ -10,7 +10,10 @@ public:
     : Instruction(event, agentBelief), belief(std::move(belief)), agentName(std::move(agentName)) {}
     void Execute() override {
         PlQuery q(this->belief.GetPrologQuery()); 
-        this->result = q.Next();
+        this->result = false;
+        while(q.next_solution() ) {
+            this->result = true;    
+        }
     }
     ~EvaluateBelief() override = default;
     const std::vector<Event>& GetEvent() const { return agentEvents; }
