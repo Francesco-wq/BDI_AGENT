@@ -1,10 +1,13 @@
+#pragma once
+#include <SWI-cpp2.h>
+
 #include <vector>
 #include <string>
 
 class Belief {
 public:
     // Il costruttore memorizza sia i fatti Prolog che i componenti per generare la Query
-    Belief(std::string functor, std::string args, std::vector<std::string> annotations, std::string rules = ""); 
+    Belief(std::string functor, std::string args, std::vector<std::string> annotations = {}, std::string rules = ""); 
     
     // Ritorna la stringa dei fatti (usata per caricare la KB)
     std::vector<std::string> GetBelief() const { return this->vectorBeliefs; } 

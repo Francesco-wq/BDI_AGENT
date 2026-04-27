@@ -8,15 +8,15 @@
 
 class Plan {
 public:
-    Plan(Belief b, std::vector<Instruction> ins )
-    :belief(b), instructions(ins) { this->instructionCounter = 0; };
+    Plan(Belief b, std::vector<std::shared_ptr<Instruction>> ins )
+    : instructions(std::move(ins)), belief(std::move(b)) { this->instructionCounter = 0; };
 
     Belief GetPlanBelief() const { return this->belief; }
     void ExecuteActions();
     bool operator==(const Plan& other) const { return belief == other.belief; }
 
 private:
-    std::vector<Instruction> instructions;   
-    size_t instructionCounter;                
+    std::vector<std::shared_ptr<Instruction>> instructions;   
     Belief belief;
+    size_t instructionCounter;                
 };
