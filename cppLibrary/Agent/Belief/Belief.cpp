@@ -1,8 +1,10 @@
 #include "Belief.h"
+int Belief::nextId = 0;
 
-Belief::Belief(std::string functor ,std::string args, std::vector<std::string> annotations, std::string rules) {
+Belief::Belief(std::string functor ,std::string args, std::vector<std::string> annotations, std::string rules) 
+: functor(std::move(functor)), args(std::move(args)) {
     Belief::nextId++;
-    this->vectorBeliefs.push_back("belief(" + std::to_string(Belief::nextId) + ", " + functor + "(" + args + ")) :- " + rules + ".");
+    this->vectorBeliefs.push_back("belief(" + std::to_string(Belief::nextId) + ", " + this->functor + "(" + this->args + ")) :- " + rules + ".");
     for(int i = 0; i<annotations.size(); i++){
         this->vectorBeliefs.push_back("annotations(" + std::to_string(Belief::nextId) + ", " + annotations[i] + ").");
     }

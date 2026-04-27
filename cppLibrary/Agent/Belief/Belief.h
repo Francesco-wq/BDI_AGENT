@@ -12,6 +12,9 @@ public:
     // Ritorna la stringa della Query (usata per l'Evaluate)
     // Esempio: belief(ID, p(1)), annotations(ID, a)
     std::string GetPrologQuery();
+    bool operator==(const Belief& other) const {
+        return vectorBeliefs == other.vectorBeliefs;
+    }
 
     ~Belief() {}
 

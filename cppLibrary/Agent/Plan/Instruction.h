@@ -17,9 +17,7 @@
 // -> simbolo: +>           | aggiunta di un beleif prioritario
 class Instruction {
 public:
-    Instruction(std::vector<Event> &event, std::vector<Belief> &belief) : agentEvents(std::move(event)), agentBeliefs(std::move(belief)) {
-        this->Execute();
-    }
+    Instruction(std::vector<Event> &event, std::vector<Belief> &belief) : agentEvents(std::move(event)), agentBeliefs(std::move(belief)) {}
     virtual void Execute() = 0;
     virtual ~Instruction() = default;
     const std::vector<Event>& GetEvent() const { return agentEvents; }

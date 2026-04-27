@@ -13,6 +13,9 @@ public:
 
     Belief GetPlanBelief() const { return this->belief; }
     void ExecuteActions();
+    bool operator==(const Plan& other) const {
+        return belief == other.belief;
+    }
 private:
     std::vector<Instruction> instructions;   
     size_t instructionCounter;                
