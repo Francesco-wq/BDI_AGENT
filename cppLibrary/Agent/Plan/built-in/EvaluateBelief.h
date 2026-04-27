@@ -7,10 +7,13 @@
 #include <string>
 #include <iostream>
 
+//  Deve solamente eseguire la funzione PlQuery in 
+//  modo da recuperare tutti i valori validi per quel 
+//  determinato agente
 class EvaluateBelief : public Instruction {
 public:
-    EvaluateBelief(std::vector<Event> &event, std::vector<Belief> &agentBelief, std::string agentName, Belief belief)
-    : Instruction(event, agentBelief), belief(std::move(belief)), agentName(std::move(agentName)) {}
+    EvaluateBelief(std::vector<Event> &event, std::vector<Belief> &agentBelief, std::string agentName, std::string beliefName, PlTermv pltArgs)
+    : Instruction(event, agentBelief), beliefName(std::move(beliefName)), pltArgs(pltArgs), agentName(std::move(agentName)) {}
 
     void Execute() override {
         // Prepariamo la stringa della query
@@ -45,10 +48,12 @@ public:
     ~EvaluateBelief() override = default;
 
     // GetResult per verificare l'esito della valutazione
+    // COmmento solo per fare il commit
     bool GetResult() const { return result; }
 
 private: 
-    Belief belief;
+    std::string beliefName;
+    PlTermv pltArgs;
     std::string agentName;
     bool result = false;
 };

@@ -20,6 +20,9 @@ public:
     const Belief& GetBelief() const { return this->beliefToDel; }
     
 private:
+
+
+
     Belief beliefToDel;
     std::string agentName;
 };

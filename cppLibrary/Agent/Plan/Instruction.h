@@ -24,7 +24,7 @@ public:
     virtual ~Instruction() = default;
     const std::vector<Event>& GetEvent() const { return agentEvents; }
     const std::vector<Belief>& GetBeliefs() const { return agentBeliefs; }
-
+    
 protected:
     std::vector<Event> agentEvents;
     std::vector<Belief> agentBeliefs;
