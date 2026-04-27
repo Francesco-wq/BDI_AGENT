@@ -19,6 +19,8 @@ public:
   MemItem(std::string value, DType type, MatchStyle style = VECTOR);
   MemItem(std::string value, std::vector<MemItem> list_value, MatchStyle style = VECTOR);
   MemItem(std::vector<MemItem> list_value, MatchStyle style = VECTOR);
+  MemItem(MemItem head, MemItem tail); // Constructor for HEAD_TAIL
+  MemItem Resolve(const std::map<std::string, MemItem> &memory) const;
   virtual ~MemItem();
 
   MemItem GetMemItem() const { return *this; }

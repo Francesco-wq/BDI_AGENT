@@ -22,8 +22,11 @@
 ///////////////////////////////////////////////////////////////////
 class Arg : public MemItem {
 public:
+  Arg(const MemItem &mi);
   Arg(std::string value, DType type);
   Arg(std::string value, std::vector<MemItem> list_value);
   Arg(std::vector<MemItem> list_value);
+  Arg(Arg head, Arg tail);
+  Arg Resolve(const std::map<std::string, MemItem> &memory) const;
   bool Match(const MemItem &query, std::map<std::string, MemItem> &memory) const override;
 };
