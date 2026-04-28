@@ -1,19 +1,52 @@
-#pragma once
+#include "SWI-cpp2.cpp"
 #include <string>
 #include <vector>
-#include <memory>
-#include "Plan/Plan.h"
+#include <algorithm>
+#include "Belief.h"
+#include "Plan.h"
 
-//  Agent dentro Agnet Speak sono le entità principali
-//  che vengono utilizzate e che funzionano all'interno del sistema
+// A cosa serve un'agente e cosa fa? 
 class Agent {
 public:
-  Agent(std::string name, const std::vector<Belief>& beliefs, const std::vector<Plan>& plans, const std::vector<std::string>& goals);
-  ~Agent() = default;
-  
+    Agent(std::string agentName, std::vector<Plan> plans, std::vector<Belief> beliefs)
+    :agentName(agentName){
+        
+        std::string plansMod = this->agentName + "p";
+        std::string belfsMod = this->agentName + "b";
+
+        // Carica il modulo base del BDI agent per poter fare 
+        // Matching tra event e annotazioni sia per belief che 
+        // per i piani presenti nell'agente 
+        std::string initModule =    ": (assert((match_annots([], _))), "
+                                    "assert((match_annots([H|T], L) :- member(H, L), match_annots(T, L))), "
+                                    "assert((match_trigger(TE, PA, E, EA) :- TE = E, match_annots(PA, EA)))" 
+                                    ")";
+        PlCall((plansMod + initModule).c_str());
+        PlCall((belfsMod + initModule).c_str());
+
+        // Carica i piani dell'agente all'interno 
+        // dell'agente
+        // Possibile formato del piano in prolog: 
+        // plan(ID, trigger, annots, context)
+        for (auto& p : plans) {
+            PlCall((plansMod + ":(assert(" + p.GetPlanString() + "))").c_str());
+        }
+        
+        // Carica le credenze dell'agente all'interno 
+        // dell'agente 
+        // Possibile formato della credenza in prolog: 
+        // belief(ID, functionr, args, annots, rules)
+        for (auto& b : beliefs) {
+            PlCall((belfsMod + ":(assert(" + b.GetBeliefString() + "))").c_str());
+        }
+    }
+
+    void Run() {}
+
 private:
-  std::string name;
-  std::vector<Belief> beliefs;
-  std::vector<Plan> plans;
-  std::vector<std::string> intentions;
+    // Nome dell'agente 
+    std::string agentName;
+    
+    // Insierme di credenze dell'agente 
+    std::vector<Plan> plans;
 };
