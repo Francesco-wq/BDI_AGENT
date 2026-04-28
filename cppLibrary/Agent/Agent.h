@@ -41,7 +41,19 @@ public:
         }
     }
 
-    void Run() {}
+    void Run() {
+        //  Cerco di eseguire un'intenzione alla volta 
+        //  escludendo sempre quelle che sono fallite 
+        this->intentions[this->executeIntentions%this->intentions.size()].ExecuteAction();
+        
+        //  Se l'intenzione è finita la rimuovo dalle intenzioni 
+        //  dell'agente
+        if(this->intentions[this->executeIntentions%this->intentions.size()].End()) {
+            this->intentions.erase(this->intentions.begin() + this->executeIntentions);
+        } else {
+            this->executeIntentions++;
+        }
+    }
 
 private:
     // Nome dell'agente 
@@ -49,4 +61,6 @@ private:
     
     // Insierme di credenze dell'agente 
     std::vector<Plan> plans;
+    std::vector<Plan> intentions;
+    int executeIntentions = 0;
 };

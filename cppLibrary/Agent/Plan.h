@@ -35,6 +35,10 @@ public:
             this->actionPointer++;
         }
     }
+
+    bool End() {
+        return this->actionPointer == this->actions.size();
+    }
 };
 
 int Plan::id = 0;
