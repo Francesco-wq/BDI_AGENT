@@ -16,12 +16,14 @@ public:
 
     //  Ritorna la funzione in formato prolog
     //  belief(ID, FUNCTOR, ARGS, ANNTS, RULES)
-    std::string GetBeliefString() const {
-        return "belief(" + std::to_string(Belief::id) + ", " 
+    std::string GetBeliefString(std::string agentName) const {
+        // fact(TIPO_DI_FATTO, ID, NOME_AGENTE, NOME_BELIEF, ARGOMENTI, ANN, RULE)
+        return "fact(b," + std::to_string(Belief::id) + ", " 
+                         + agentName + ", "
                          + functor + ", " 
-                         + args + ", " 
-                         + annots + ", " 
-                         + rules + ")";
+                         + "[" + args + "], " 
+                         + "[" + annots + "], " 
+                         + "(" + rules + ")).";
     }
 };
 

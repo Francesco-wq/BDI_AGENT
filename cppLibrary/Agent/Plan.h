@@ -20,13 +20,16 @@ public:
     Plan(std::string trigger, std::string args, std::string annots, std::string context, std::vector<Action> actions)
     :trigger(trigger), args(args), annots(annots), context(context), actions(actions) {}
 
-    std::string GetPlanString() const {
-        return "plan(" + std::to_string(Plan::id) + ", " 
+    std::string GetPlanString(std::string agentName) const {
+        // fact(TIPO_DI_FATTO, ID, NOME_AGENTE, NOME_PIANO, ARGOMENTI, ANN, RULE)
+        // NB i context sono sempre scritti con il tipo di fatto come belief (cioè b)
+        return "fact(p," + std::to_string(Plan::id) + ", " 
+                         + agentName + ", "
                          + trigger + ", " 
-                         + args + ", " 
-                         + annots + ", " 
-                         + context + 
-                    ")";
+                         + "[" + args + "], " 
+                         + "[" + annots + "], " 
+                         + "(" + context + ")"
+                         + ").";
     }
 
     void ExecuteAction() {

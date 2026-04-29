@@ -29,7 +29,7 @@ public:
         // Possibile formato del piano in prolog: 
         // plan(ID, trigger, annots, context)
         for (auto& p : plans) {
-            PlCall((plansMod + ":(assert(" + p.GetPlanString() + "))").c_str());
+            PlCall(("assert(" + p.GetPlanString(this->agentName) + ").").c_str());
         }
         
         // Carica le credenze dell'agente all'interno 
@@ -37,11 +37,11 @@ public:
         // Possibile formato della credenza in prolog: 
         // belief(ID, functionr, args, annots, rules)
         for (auto& b : beliefs) {
-            PlCall((belfsMod + ":(assert(" + b.GetBeliefString() + "))").c_str());
+            PlCall((belfsMod + ":(assert(" + b.GetBeliefString(this->agentName) + "))").c_str());
         }
     }
 
-    void Run() {
+    void ReasoningCycle() {
         //  Cerco di eseguire un'intenzione alla volta 
         //  escludendo sempre quelle che sono fallite 
         this->intentions[this->executeIntentions%this->intentions.size()].ExecuteAction();

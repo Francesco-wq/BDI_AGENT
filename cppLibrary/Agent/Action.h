@@ -7,9 +7,13 @@
 //  e stabilisce cosa può essere fatto in un piano.
 //  Tutte le istruzioni interne dovranno essere 
 //  figlie di questa classe 
+class Agent;
+
 class Action {
 public:
+    Action(Agent *agente) : agente(agente) {}
     virtual void Execute() = 0;
     
-
+protected:
+    Agent *agente;
 };
