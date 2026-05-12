@@ -1,0 +1,68 @@
+\doxysection{Fact.\+h}
+\hypertarget{Fact_8h_source}{}\label{Fact_8h_source}\index{cppLibrary/Agent/Fact/Fact.h@{cppLibrary/Agent/Fact/Fact.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}../Action/Action.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ ID;}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classFact}{Fact}}\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{classFact_afdb761f312d7495456d8ef2e84ffbb65}{Fact}}(std::string\ \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}},\ std::string\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}},\ std::string\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}},\ std::string\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ }
+\DoxyCodeLine{00028\ \ \ \ \ :\mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}}(\mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}}),\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}}(\mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}}),\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}}(\mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}}),\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}}(\mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ \{this-\/>\textcolor{keywordtype}{id}\ =\ ID++;\}}
+\DoxyCodeLine{00029\ \ \ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classFact_aad19c046977388e4038fe786178dfce8}{\string~Fact}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classFact_af07a3a54ea164ea2a2b966650823d77b}{GetFactString}}(std::string\ agentName)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a4bc5f72fb31e7c8cd874ad43c66fdedb}{GetFunctor}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}};\ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a88624ec51562efd83f68df5186ebc2b6}{GetArgs}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}};\ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a0a7129d67618d05188f2115a74bd5507}{GetAnnots}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}};\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a7a755149f9dd2cccc2b7966d9e93dec0}{GetRules}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}};\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classFact_a6208ab562bd28b5f8468ad2da261963f}{GetID}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{classFact_a1282857664c2b76fc0ecd491f2f6b8db}{id}};\ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ \ functor(args)[annots]:-\/\ rules.}}
+\DoxyCodeLine{00075\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}};\ \ }
+\DoxyCodeLine{00076\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}};\ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}};\ \ \ }
+\DoxyCodeLine{00078\ \ \ \ \ std::string\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}};\ \ \ \ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classFact_a1282857664c2b76fc0ecd491f2f6b8db}{id}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00080\ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBelief}{Belief}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classFact}{Fact}}\ \{}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00099\ \ \ \ \ \mbox{\hyperlink{classBelief_a9d713b11225279a7eed32787de8c4b8a}{Belief}}(std::string\ \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}},\ std::string\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}},\ std::string\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}},\ std::string\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ }
+\DoxyCodeLine{00100\ \ \ \ \ :\mbox{\hyperlink{classFact}{Fact}}(\mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}},\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}},\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}},\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ \{\}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00108\ \ \ \ \ std::string\ \mbox{\hyperlink{classBelief_a484ca5f05c1287c95bbf168f9b4d341e}{GetFactString}}(std::string\ agentName)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00109\ \};}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00117\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlan}{Plan}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classFact}{Fact}}\ \{}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{classPlan_a1ecab355baa58e7b5f2800cfe0d14ff9}{Plan}}(std::string\ \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}},\ std::string\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}},\ std::string\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}},\ std::string\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ }
+\DoxyCodeLine{00129\ \ \ \ \ :\mbox{\hyperlink{classFact}{Fact}}(\mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}},\ \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}},\ \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}},\ \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})\ \{\}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00137\ \ \ \ \ std::string\ \mbox{\hyperlink{classPlan_afa007e246bd4effa1cebcc330356beb0}{GetFactString}}(std::string\ agentName)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00144\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classPlan_adad9da16fc602fcd5199bd52c8a28d7c}{ExecuteAction}}();}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPlan_a3577c7e5702298c3b27764214797739c}{End}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00155\ \ \ \ \ std::vector<std::shared\_ptr<Action>>\ actions;\ }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{int}\ actionPointer\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00157\ \};}
+
+\end{DoxyCode}

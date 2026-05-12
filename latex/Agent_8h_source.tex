@@ -1,0 +1,46 @@
+\doxysection{Agent.\+h}
+\hypertarget{Agent_8h_source}{}\label{Agent_8h_source}\index{cppLibrary/Agent/Agent.h@{cppLibrary/Agent/Agent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}SWI-\/cpp2.cpp"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlan}{Plan}};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBelief}{Belief}};}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEvent}{Event}};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAgent}{Agent}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \mbox{\hyperlink{classAgent}{Agent}}(std::string\ agentName,\ std::vector<std::shared\_ptr<Plan>>\ plans,\ std::vector<std::shared\_ptr<Belief>>\ beliefs);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAgent_a21911a46a2520134c06f945b3232eaea}{HandleEvent}}(std::shared\_ptr<Event>\ currentEvent);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAgent_a404e0401b2829e1a67c3c25bdedc61bf}{ReasoningCycle}}();}
+\DoxyCodeLine{00045\ \ \ }
+\DoxyCodeLine{00049\ \ \ }
+\DoxyCodeLine{00054\ \ \ std::string\ \mbox{\hyperlink{classAgent_a5900140443794f4bf0e375518f32cb0c}{GetAgentName}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>agentName;\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ \ \ std::vector<std::shared\_ptr<Plan>>\ \mbox{\hyperlink{classAgent_aaf7b93dfcc6fa4abb93cd2b8500a1e18}{GetPlans}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>plans;\ \}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00066\ \ \ std::vector<std::shared\_ptr<Plan>>\ \mbox{\hyperlink{classAgent_a8d22e24841633e1a7fd21c74d2e63368}{GetIntentions}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>intentions;\ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00072\ \ \ std::vector<std::shared\_ptr<Belief>>\ \mbox{\hyperlink{classAgent_ab8ecf6496e43deb67974c8119f2b5fc4}{GetBeliefs}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>beliefs;\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \ \ std::queue<std::shared\_ptr<Event>>\ \mbox{\hyperlink{classAgent_a4cc96e235145ffdea2bd5db01bb6050c}{GetEventQueue}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>eventQueue;\ \}}
+\DoxyCodeLine{00079\ \ \ }
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00083\ \ \ \textcolor{keywordtype}{int}\ planIndex;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00084\ \ \ std::string\ agentName;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ std::vector<std::shared\_ptr<Plan>>\ plans;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ std::vector<std::shared\_ptr<Plan>>\ intentions;\ \ }
+\DoxyCodeLine{00087\ \ \ std::vector<std::shared\_ptr<Belief>>\ beliefs;\ \ \ }
+\DoxyCodeLine{00088\ \ \ std::queue<std::shared\_ptr<Event>>\ eventQueue;\ \ }
+\DoxyCodeLine{00089\ \};}
+
+\end{DoxyCode}

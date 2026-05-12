@@ -1,0 +1,9 @@
+<map id="DelGoal" name="DelGoal">
+<area shape="rect" id="Node000001" title="Action representing the deletion of a goal (&#45;goal)." alt="" coords="117,183,192,208"/>
+<area shape="rect" id="Node000002" href="$classAction.html" title="Abstract base class representing an action that an agent can execute." alt="" coords="123,108,186,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,148,157,182,152,182,152,148"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,168,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,55,148,106,144,109,106,58"/>
+<area shape="rect" id="Node000004" href="$classAgent.html" title="Represents a BDI (Belief&#45;Desire&#45;Intention) agent." alt="" coords="193,13,253,38"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="208,51,165,109,161,106,204,47"/>
+</map>

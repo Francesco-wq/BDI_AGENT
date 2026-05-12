@@ -1,0 +1,129 @@
+\doxysection{Belief Class Reference}
+\hypertarget{classBelief}{}\label{classBelief}\index{Belief@{Belief}}
+
+
+Represents a belief within the agent\textquotesingle{}s belief base.  
+
+
+
+
+{\ttfamily \#include $<$Fact.\+h$>$}
+
+
+
+Inheritance diagram for Belief\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=125pt]{classBelief__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Belief\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=125pt]{classBelief__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBelief_a9d713b11225279a7eed32787de8c4b8a}{Belief}} (std\+::string \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}}, std\+::string \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}}, std\+::string \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}}, std\+::string \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{classBelief}{Belief} object. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classBelief_a484ca5f05c1287c95bbf168f9b4d341e}{Get\+Fact\+String}} (std\+::string agent\+Name) const
+\begin{DoxyCompactList}\small\item\em Gets the string representation of the belief for Prolog formatting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classFact}{Fact}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classFact_afdb761f312d7495456d8ef2e84ffbb65}{Fact}} (std\+::string \mbox{\hyperlink{classFact_a6022ffb300a8c430ed4f233eacb005ce}{functor}}, std\+::string \mbox{\hyperlink{classFact_afdb8de47b42faf70e8c8766899444607}{args}}, std\+::string \mbox{\hyperlink{classFact_a6643a955c596726e100e9bb33dd65e31}{annots}}, std\+::string \mbox{\hyperlink{classFact_a4890a2a2f9417bc16031e8737e0c4428}{rules}})
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{classFact}{Fact} object. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Fact} ()=default
+\begin{DoxyCompactList}\small\item\em Virtual destructor for \doxylink{classFact}{Fact}. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classFact_a4bc5f72fb31e7c8cd874ad43c66fdedb}{Get\+Functor}} () const
+\begin{DoxyCompactList}\small\item\em Gets the functor of the fact. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classFact_a88624ec51562efd83f68df5186ebc2b6}{Get\+Args}} () const
+\begin{DoxyCompactList}\small\item\em Gets the arguments of the fact. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classFact_a0a7129d67618d05188f2115a74bd5507}{Get\+Annots}} () const
+\begin{DoxyCompactList}\small\item\em Gets the annotations of the fact. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classFact_a7a755149f9dd2cccc2b7966d9e93dec0}{Get\+Rules}} () const
+\begin{DoxyCompactList}\small\item\em Gets the rules of the fact. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classFact_a6208ab562bd28b5f8468ad2da261963f}{Get\+ID}} () const
+\begin{DoxyCompactList}\small\item\em Gets the unique ID of the fact. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classFact}{Fact}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string {\bfseries functor}
+\begin{DoxyCompactList}\small\item\em The functor of the fact. \end{DoxyCompactList}\item 
+std\+::string {\bfseries args}
+\begin{DoxyCompactList}\small\item\em The arguments of the fact. \end{DoxyCompactList}\item 
+std\+::string {\bfseries annots}
+\begin{DoxyCompactList}\small\item\em The annotations of the fact. \end{DoxyCompactList}\item 
+std\+::string {\bfseries rules}
+\begin{DoxyCompactList}\small\item\em The rules of the fact. \end{DoxyCompactList}\item 
+int {\bfseries id}
+\begin{DoxyCompactList}\small\item\em The unique identifier of the fact. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a belief within the agent\textquotesingle{}s belief base. 
+
+Inherits from \doxylink{classFact}{Fact}. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBelief_a9d713b11225279a7eed32787de8c4b8a}\label{classBelief_a9d713b11225279a7eed32787de8c4b8a} 
+\index{Belief@{Belief}!Belief@{Belief}}
+\index{Belief@{Belief}!Belief@{Belief}}
+\doxysubsubsection{\texorpdfstring{Belief()}{Belief()}}
+{\footnotesize\ttfamily Belief\+::\+Belief (\begin{DoxyParamCaption}\item[{std\+::string}]{functor,  }\item[{std\+::string}]{args,  }\item[{std\+::string}]{annots,  }\item[{std\+::string}]{rules }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a new \doxylink{classBelief}{Belief} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em functor} & The functor of the belief. \\
+\hline
+{\em args} & The arguments of the belief. \\
+\hline
+{\em annots} & The annotations of the belief. \\
+\hline
+{\em rules} & The rules defining the belief. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBelief_a484ca5f05c1287c95bbf168f9b4d341e}\label{classBelief_a484ca5f05c1287c95bbf168f9b4d341e} 
+\index{Belief@{Belief}!GetFactString@{GetFactString}}
+\index{GetFactString@{GetFactString}!Belief@{Belief}}
+\doxysubsubsection{\texorpdfstring{GetFactString()}{GetFactString()}}
+{\footnotesize\ttfamily std\+::string Belief\+::\+Get\+Fact\+String (\begin{DoxyParamCaption}\item[{std\+::string}]{agent\+Name }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Gets the string representation of the belief for Prolog formatting. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em agent\+Name} & The name of the agent owning the belief. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+std\+::string The formatted string representation of the belief. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classFact_af07a3a54ea164ea2a2b966650823d77b}{Fact}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+cpp\+Library/\+Agent/\+Fact/Fact.\+h\item 
+cpp\+Library/\+Agent/\+Fact/Fact.\+cpp\end{DoxyCompactItemize}

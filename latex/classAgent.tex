@@ -1,0 +1,160 @@
+\doxysection{Agent Class Reference}
+\hypertarget{classAgent}{}\label{classAgent}\index{Agent@{Agent}}
+
+
+Represents a BDI (Belief-\/\+Desire-\/\+Intention) agent.  
+
+
+
+
+{\ttfamily \#include $<$Agent.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAgent_a5856016aee9573abae09df0bf16e46cb}{Agent}} (std\+::string agent\+Name, std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$ plans, std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classBelief}{Belief}} $>$ $>$ beliefs)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{classAgent}{Agent} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAgent_a21911a46a2520134c06f945b3232eaea}{Handle\+Event}} (std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEvent}{Event}} $>$ current\+Event)
+\begin{DoxyCompactList}\small\item\em Adds an event to the agent\textquotesingle{}s event queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAgent_a404e0401b2829e1a67c3c25bdedc61bf}{Reasoning\+Cycle}} ()
+\begin{DoxyCompactList}\small\item\em Executes a single step of the agent\textquotesingle{}s reasoning cycle. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Getters}\par
+{\em Methods to access the agent\textquotesingle{}s internal state. }\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classAgent_a5900140443794f4bf0e375518f32cb0c}{Get\+Agent\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the name of the agent. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$ \mbox{\hyperlink{classAgent_aaf7b93dfcc6fa4abb93cd2b8500a1e18}{Get\+Plans}} () const
+\begin{DoxyCompactList}\small\item\em Gets the plans available to the agent. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$ \mbox{\hyperlink{classAgent_a8d22e24841633e1a7fd21c74d2e63368}{Get\+Intentions}} () const
+\begin{DoxyCompactList}\small\item\em Gets the agent\textquotesingle{}s current intentions. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classBelief}{Belief}} $>$ $>$ \mbox{\hyperlink{classAgent_ab8ecf6496e43deb67974c8119f2b5fc4}{Get\+Beliefs}} () const
+\begin{DoxyCompactList}\small\item\em Gets the agent\textquotesingle{}s beliefs. \end{DoxyCompactList}\item 
+std\+::queue$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEvent}{Event}} $>$ $>$ \mbox{\hyperlink{classAgent_a4cc96e235145ffdea2bd5db01bb6050c}{Get\+Event\+Queue}} () const
+\begin{DoxyCompactList}\small\item\em Gets the event queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+
+
+\doxysubsection{Detailed Description}
+Represents a BDI (Belief-\/\+Desire-\/\+Intention) agent. 
+
+The \doxylink{classAgent}{Agent} class manages the agent\textquotesingle{}s beliefs, plans, intentions, and an event queue. It executes the reasoning cycle to process events and execute intentions. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAgent_a5856016aee9573abae09df0bf16e46cb}\label{classAgent_a5856016aee9573abae09df0bf16e46cb} 
+\index{Agent@{Agent}!Agent@{Agent}}
+\index{Agent@{Agent}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{Agent()}{Agent()}}
+{\footnotesize\ttfamily Agent\+::\+Agent (\begin{DoxyParamCaption}\item[{std\+::string}]{agent\+Name,  }\item[{std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$}]{plans,  }\item[{std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classBelief}{Belief}} $>$ $>$}]{beliefs }\end{DoxyParamCaption})}
+
+
+
+Constructs a new \doxylink{classAgent}{Agent} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em agent\+Name} & The name of the agent. \\
+\hline
+{\em plans} & A vector of shared pointers to the agent\textquotesingle{}s plans. \\
+\hline
+{\em beliefs} & A vector of shared pointers to the agent\textquotesingle{}s beliefs. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAgent_a5900140443794f4bf0e375518f32cb0c}\label{classAgent_a5900140443794f4bf0e375518f32cb0c} 
+\index{Agent@{Agent}!GetAgentName@{GetAgentName}}
+\index{GetAgentName@{GetAgentName}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{GetAgentName()}{GetAgentName()}}
+{\footnotesize\ttfamily std\+::string Agent\+::\+Get\+Agent\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the name of the agent. 
+
+\begin{DoxyReturn}{Returns}
+std\+::string The agent\textquotesingle{}s name. 
+\end{DoxyReturn}
+\Hypertarget{classAgent_ab8ecf6496e43deb67974c8119f2b5fc4}\label{classAgent_ab8ecf6496e43deb67974c8119f2b5fc4} 
+\index{Agent@{Agent}!GetBeliefs@{GetBeliefs}}
+\index{GetBeliefs@{GetBeliefs}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{GetBeliefs()}{GetBeliefs()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classBelief}{Belief}} $>$ $>$ Agent\+::\+Get\+Beliefs (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the agent\textquotesingle{}s beliefs. 
+
+\begin{DoxyReturn}{Returns}
+std\+::vector$<$std\+::shared\+\_\+ptr$<$\+Belief$>$$>$ The list of beliefs. 
+\end{DoxyReturn}
+\Hypertarget{classAgent_a4cc96e235145ffdea2bd5db01bb6050c}\label{classAgent_a4cc96e235145ffdea2bd5db01bb6050c} 
+\index{Agent@{Agent}!GetEventQueue@{GetEventQueue}}
+\index{GetEventQueue@{GetEventQueue}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{GetEventQueue()}{GetEventQueue()}}
+{\footnotesize\ttfamily std\+::queue$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEvent}{Event}} $>$ $>$ Agent\+::\+Get\+Event\+Queue (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the event queue. 
+
+\begin{DoxyReturn}{Returns}
+std\+::queue$<$std\+::shared\+\_\+ptr$<$\+Event$>$$>$ The queue of pending events. 
+\end{DoxyReturn}
+\Hypertarget{classAgent_a8d22e24841633e1a7fd21c74d2e63368}\label{classAgent_a8d22e24841633e1a7fd21c74d2e63368} 
+\index{Agent@{Agent}!GetIntentions@{GetIntentions}}
+\index{GetIntentions@{GetIntentions}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{GetIntentions()}{GetIntentions()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$ Agent\+::\+Get\+Intentions (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the agent\textquotesingle{}s current intentions. 
+
+\begin{DoxyReturn}{Returns}
+std\+::vector$<$std\+::shared\+\_\+ptr$<$\+Plan$>$$>$ The list of active intentions. 
+\end{DoxyReturn}
+\Hypertarget{classAgent_aaf7b93dfcc6fa4abb93cd2b8500a1e18}\label{classAgent_aaf7b93dfcc6fa4abb93cd2b8500a1e18} 
+\index{Agent@{Agent}!GetPlans@{GetPlans}}
+\index{GetPlans@{GetPlans}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{GetPlans()}{GetPlans()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classPlan}{Plan}} $>$ $>$ Agent\+::\+Get\+Plans (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the plans available to the agent. 
+
+\begin{DoxyReturn}{Returns}
+std\+::vector$<$std\+::shared\+\_\+ptr$<$\+Plan$>$$>$ The list of plans. 
+\end{DoxyReturn}
+\Hypertarget{classAgent_a21911a46a2520134c06f945b3232eaea}\label{classAgent_a21911a46a2520134c06f945b3232eaea} 
+\index{Agent@{Agent}!HandleEvent@{HandleEvent}}
+\index{HandleEvent@{HandleEvent}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{HandleEvent()}{HandleEvent()}}
+{\footnotesize\ttfamily void Agent\+::\+Handle\+Event (\begin{DoxyParamCaption}\item[{std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEvent}{Event}} $>$}]{current\+Event }\end{DoxyParamCaption})}
+
+
+
+Adds an event to the agent\textquotesingle{}s event queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em current\+Event} & The event to be handled. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classAgent_a404e0401b2829e1a67c3c25bdedc61bf}\label{classAgent_a404e0401b2829e1a67c3c25bdedc61bf} 
+\index{Agent@{Agent}!ReasoningCycle@{ReasoningCycle}}
+\index{ReasoningCycle@{ReasoningCycle}!Agent@{Agent}}
+\doxysubsubsection{\texorpdfstring{ReasoningCycle()}{ReasoningCycle()}}
+{\footnotesize\ttfamily void Agent\+::\+Reasoning\+Cycle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Executes a single step of the agent\textquotesingle{}s reasoning cycle. 
+
+Processes events from the event queue and executes the next action from the current intention. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+cpp\+Library/\+Agent/Agent.\+h\item 
+cpp\+Library/\+Agent/Agent.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,19 @@
+<map id="Action" name="Action">
+<area shape="rect" id="Node000001" title="Abstract base class representing an action that an agent can execute." alt="" coords="307,93,369,119"/>
+<area shape="rect" id="Node000003" href="$classAddFact.html" title="Action representing the addition of a belief or plan (+belief or +plan)." alt="" coords="5,167,79,192"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="294,121,80,172,78,167,293,115"/>
+<area shape="rect" id="Node000004" href="$classAddGoal.html" title="Action representing the addition of a goal (!goal)." alt="" coords="103,167,181,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="295,126,175,169,173,164,293,121"/>
+<area shape="rect" id="Node000005" href="$classDelFact.html" title="Action representing the deletion of a belief or plan (&#45;belief or &#45;plan)." alt="" coords="205,167,276,192"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="313,129,258,169,255,164,310,125"/>
+<area shape="rect" id="Node000006" href="$classDelGoal.html" title="Action representing the deletion of a goal (&#45;goal)." alt="" coords="301,167,375,192"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="341,132,341,167,335,167,335,132"/>
+<area shape="rect" id="Node000007" href="$classExcExtAction.html" title="Action representing the execution of an external action in the environment (e.g., action(eat))." alt="" coords="399,167,506,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="369,123,435,164,433,169,366,128"/>
+<area shape="rect" id="Node000008" href="$classExcIntAction.html" title="Action representing the execution of an internal action (e.g., .print(hello))." alt="" coords="531,167,633,192"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="383,118,543,164,542,169,382,123"/>
+<area shape="rect" id="Node000009" href="$classTestGoal.html" title="Action representing a test goal (?goal)." alt="" coords="657,167,736,192"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="384,113,647,164,657,166,656,172,645,169,382,118"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="257,5,419,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="341,59,341,93,335,93,335,59"/>
+</map>

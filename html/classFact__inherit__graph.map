@@ -1,0 +1,7 @@
+<map id="Fact" name="Fact">
+<area shape="rect" id="Node000001" title="Abstract base class representing a generic Prolog fact." alt="" coords="51,5,99,31"/>
+<area shape="rect" id="Node000002" href="$classBelief.html" title="Represents a belief within the agent&#39;s belief base." alt="" coords="5,79,65,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,44,44,80,39,77,60,42"/>
+<area shape="rect" id="Node000003" href="$classPlan.html" title="Represents a plan within the agent&#39;s plan library or intentions." alt="" coords="90,79,141,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="91,42,111,77,107,80,86,44"/>
+</map>
