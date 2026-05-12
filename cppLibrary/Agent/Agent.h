@@ -1,66 +1,34 @@
+#pragma once
 #include "SWI-cpp2.cpp"
+#include <algorithm>
+#include <memory>
+#include <queue>
 #include <string>
 #include <vector>
-#include <algorithm>
-#include "Belief.h"
-#include "Plan.h"
+#include <queue>
 
-// A cosa serve un'agente e cosa fa? 
+class Plan;
+class Belief;
+class Event;
+
 class Agent {
 public:
-    Agent(std::string agentName, std::vector<Plan> plans, std::vector<Belief> beliefs)
-    :agentName(agentName){
-        
-        std::string plansMod = this->agentName + "p";
-        std::string belfsMod = this->agentName + "b";
+  Agent(std::string agentName, std::vector<Plan> plans, std::vector<Belief> beliefs);
 
-        // Carica il modulo base del BDI agent per poter fare 
-        // Matching tra event e annotazioni sia per belief che 
-        // per i piani presenti nell'agente 
-        std::string initModule =    ": (assert((match_annots([], _))), "
-                                    "assert((match_annots([H|T], L) :- member(H, L), match_annots(T, L))), "
-                                    "assert((match_trigger(TE, PA, E, EA) :- TE = E, match_annots(PA, EA)))" 
-                                    ")";
-        PlCall((plansMod + initModule).c_str());
-        PlCall((belfsMod + initModule).c_str());
-
-        // Carica i piani dell'agente all'interno 
-        // dell'agente
-        // Possibile formato del piano in prolog: 
-        // plan(ID, trigger, annots, context)
-        for (auto& p : plans) {
-            PlCall(("assert(" + p.GetPlanString(this->agentName) + ").").c_str());
-        }
-        
-        // Carica le credenze dell'agente all'interno 
-        // dell'agente 
-        // Possibile formato della credenza in prolog: 
-        // belief(ID, functionr, args, annots, rules)
-        for (auto& b : beliefs) {
-            PlCall((belfsMod + ":(assert(" + b.GetBeliefString(this->agentName) + "))").c_str());
-        }
-    }
-
-    void ReasoningCycle() {
-        //  Cerco di eseguire un'intenzione alla volta 
-        //  escludendo sempre quelle che sono fallite 
-        this->intentions[this->executeIntentions%this->intentions.size()].ExecuteAction();
-        
-        //  Se l'intenzione è finita la rimuovo dalle intenzioni 
-        //  dell'agente
-        if(this->intentions[this->executeIntentions%this->intentions.size()].End()) {
-            this->intentions.erase(this->intentions.begin() + this->executeIntentions);
-        } else {
-            this->executeIntentions++;
-        }
-    }
+  void HandleEvent(std::shared_ptr<Event> currentEvent);
+  void ReasoningCycle();
+  
+  /// All the GET methods
+  std::string GetAgentName() const { return this->agentName; }
+  std::vector<Plan> GetPlans() const { return this->plans; }
+  std::vector<Plan> GetIntentions() const { return this->intentions; }
+  std::vector<Belief> GetBeliefs() const { return this->beliefs; }
+  std::queue<std::shared_ptr<Event>> GetEventQueue() const { return this->eventQueue; }
 
 private:
-    // Nome dell'agente 
-    std::string agentName;
-    
-    // Insierme di credenze dell'agente 
-    std::vector<Plan> plans;
-    std::vector<Plan> intentions;
-    int executeIntentions = 0;
+  std::string agentName;
+  std::vector<Plan> plans;
+  std::vector<Plan> intentions;
+  std::vector<Belief> beliefs;
+  std::queue<std::shared_ptr<Event>> eventQueue;
 };

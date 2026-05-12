@@ -3,7 +3,7 @@ TARGET = main
 
 # Compilatore e flag
 CXX = g++
-CXXFLAGS = -Wall -O2 -std=c++17
+CXXFLAGS = -Wall -O2 -std=c++20
 
 # Configurazioni SWI-Prolog (rilevate automaticamente)
 SWI_INCLUDE = /usr/lib/swi-prolog/include
@@ -13,8 +13,9 @@ LDFLAGS = -L$(SWI_LIB_DIR) -lswipl -Wl,-rpath,$(SWI_LIB_DIR)
 # Sorgenti
 SRCS = main.cpp \
        Agent/Agent.cpp \
-       Agent/Belief/Belief.cpp \
-       Agent/Plan/Plan.cpp
+       Agent/Fact/Fact.cpp \
+       Agent/PrologUtils/PrologUtils.cpp \
+       Agent/Action/Action.cpp
 
 # Genera i nomi dei file oggetto (.o)
 OBJS = $(SRCS:.cpp=.o)
