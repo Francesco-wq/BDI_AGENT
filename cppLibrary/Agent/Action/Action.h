@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #include <string>
 #include <SWI-cpp2.h>
 
@@ -21,7 +22,7 @@ public:
      * 
      * @param agente Pointer to the agent that owns this action.
      */
-    Action(Agent *agente) : agente(agente) {}
+    Action(std::shared_ptr<Agent> agente) : agente(agente) {}
     
     /**
      * @brief Virtual destructor for Action.
@@ -40,9 +41,9 @@ public:
      * 
      * @return Agent* Pointer to the agent.
      */
-    Agent *GetAgent() const { return agente; }
+    std::shared_ptr<Agent> GetAgent() const { return agente; }
 protected:
-    Agent *agente; ///< Pointer to the agent executing the action.
+    std::shared_ptr<Agent> agente; ///< Pointer to the agent executing the action.
 };
 
 /**
@@ -57,10 +58,10 @@ public:
      * @param agente Pointer to the agent executing the action.
      * @param fact Pointer to the fact being added.
      */
-    AddFact(Agent *agente, Fact* fact) : Action(agente), fact(fact) {}
+    AddFact(std::shared_ptr<Agent> agente, std::shared_ptr<Fact> fact) : Action(agente), fact(fact) {}
     std::shared_ptr<Event> Execute();
 private:
-    Fact* fact; ///< The fact to add.
+    std::shared_ptr<Fact> fact; ///< The fact to add.
 };
 
 /**
@@ -75,10 +76,10 @@ public:
      * @param agente Pointer to the agent executing the action.
      * @param fact Pointer to the fact being deleted.
      */
-    DelFact(Agent *agente, Fact* fact) : Action(agente), fact(fact){}
+    DelFact(std::shared_ptr<Agent> agente, std::shared_ptr<Fact> fact) : Action(agente), fact(fact){}
     std::shared_ptr<Event> Execute();
 private:
-    Fact* fact; ///< The fact to delete.
+    std::shared_ptr<Fact> fact; ///< The fact to delete.
 };
 
 /**
@@ -93,10 +94,10 @@ public:
      * @param agente Pointer to the agent executing the action.
      * @param plan Pointer to the plan associated with the goal.
      */
-    AddGoal(Agent *agente, Plan* plan) : Action(agente) {}
+    AddGoal(std::shared_ptr<Agent> agente, std::shared_ptr<Plan> plan) : Action(agente), plan(plan) {}
     std::shared_ptr<Event> Execute();
 private:
-    Plan* plan; ///< The plan associated with the goal.
+    std::shared_ptr<Plan> plan; ///< The plan associated with the goal.
 };
 
 /**
@@ -111,10 +112,10 @@ public:
      * @param agente Pointer to the agent executing the action.
      * @param plan Pointer to the plan associated with the goal.
      */
-    DelGoal(Agent *agente, Plan* plan) : Action(agente) {}
+    DelGoal(std::shared_ptr<Agent> agente, std::shared_ptr<Plan> plan) : Action(agente), plan(plan) {}
     std::shared_ptr<Event> Execute();
 private:
-    Plan* plan; ///< The plan associated with the goal.
+    std::shared_ptr<Plan> plan; ///< The plan associated with the goal.
 };
 
 /**
@@ -128,7 +129,7 @@ public:
      * 
      * @param agente Pointer to the agent executing the action.
      */
-    TestGoal(Agent *agente) : Action(agente) {}
+    TestGoal(std::shared_ptr<Agent> agente) : Action(agente) {}
     std::shared_ptr<Event> Execute();
 };
 
@@ -143,7 +144,7 @@ public:
      * 
      * @param agente Pointer to the agent executing the action.
      */
-    ExcIntAction(Agent *agente) : Action(agente) {}
+    ExcIntAction(std::shared_ptr<Agent> agente) : Action(agente) {}
     std::shared_ptr<Event> Execute();
 };
 
@@ -158,6 +159,6 @@ public:
      * 
      * @param agente Pointer to the agent executing the action.
      */
-    ExcExtAction(Agent *agente) : Action(agente) {}
+    ExcExtAction(std::shared_ptr<Agent> agente) : Action(agente) {}
     std::shared_ptr<Event> Execute();
 };

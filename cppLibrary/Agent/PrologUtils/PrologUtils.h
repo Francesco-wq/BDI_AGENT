@@ -13,4 +13,4 @@ class Fact;
  * @param PlanBelief A boolean flag indicating whether to search plans (true) or beliefs (false).
  * @return std::vector<int> A vector containing the IDs of all matching facts.
  */
-std::vector<int> GetFactId(Fact* fact, std::string agentName, bool PlanBelief);
+std::vector<int> GetFactId(std::shared_ptr<Fact> fact, std::string agentName, bool PlanBelief);

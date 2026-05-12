@@ -2,7 +2,7 @@
 #include "../Fact/Fact.h"
 #include <SWI-cpp2.h>
 
-std::vector<int> GetFactId(Fact* fact, std::string agentName, bool PlanBelief) {
+std::vector<int> GetFactId(std::shared_ptr<Fact> fact, std::string agentName, bool PlanBelief) {
 
     std::vector<int> result;
     std::string findAll =   "findall(" + std::to_string(fact->GetID()) + ", match_fact(" + ((PlanBelief)?"p":"b") + ", " + std::to_string(fact->GetID()) + 
