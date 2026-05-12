@@ -78,15 +78,15 @@
             "state": {
               "type": "canvas",
               "state": {
-                "file": "Reasoning Cycle/Untitled.canvas",
+                "file": "Belief/Belief Swi Prolog/Agent.canvas",
                 "viewState": {
-                  "x": 0,
-                  "y": 0,
-                  "zoom": 0
+                  "x": -155,
+                  "y": -110,
+                  "zoom": -0.7348975844361669
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "Untitled"
+              "title": "Agent"
             }
           }
         ],
@@ -254,10 +254,14 @@
   },
   "active": "b75f09642197ae61",
   "lastOpenFiles": [
+    "Belief/Belief No Swi Prolog/Rule Evaluation With Prolog.canvas",
+    "Belief/Belief No Swi Prolog/Rule Evaluation.canvas",
+    "Belief/Belief No Swi Prolog/Belief Classi.canvas",
+    "Belief/Belief No Swi Prolog/Implementazione Belief.md",
+    "Reasoning Cycle/Untitled.canvas",
     "Plan/Plan Instruction Architecture.canvas",
     "Come Prolog Viene Usato In AgentSpeak.md",
     "Reasoning Cycle/Event.md",
-    "Reasoning Cycle/Untitled.canvas",
     "Belief/Belief Swi Prolog/Belief.md",
     "Plan/Senza nome 1.canvas",
     "Belief/Belief Swi Prolog/Agent.canvas",
@@ -265,15 +269,11 @@
     "Belief/Belief Idea.md",
     "Belief/Belief Swi Prolog",
     "Belief",
-    "Belief/Belief No Swi Prolog/Rule Evaluation With Prolog.canvas",
-    "Belief/Belief No Swi Prolog/Rule Evaluation.canvas",
     "Belief/Belief No Swi Prolog/Annotazioni.md",
     "Senza nome 1.md",
     "Belief/Senza nome.md",
-    "Belief/Belief No Swi Prolog/Implementazione Belief.md",
     "Reasoning Cycle/Senza nome.canvas",
     "Plan/Plan.md",
-    "Belief/Belief No Swi Prolog/Belief Classi.canvas",
     "Belief/Belief No Swi Prolog/Belief.md",
     "Senza nome",
     "JASON.base",

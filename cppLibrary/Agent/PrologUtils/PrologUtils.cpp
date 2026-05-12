@@ -1,7 +1,6 @@
 #include "PrologUtils.h"
 #include "../Fact/Fact.h"
 #include <SWI-cpp2.h>
-#include <vector>
 
 std::vector<int> GetFactId(Fact* fact, std::string agentName, bool PlanBelief) {
 
@@ -10,7 +9,6 @@ std::vector<int> GetFactId(Fact* fact, std::string agentName, bool PlanBelief) {
                             ", " + agentName + ", " + fact->GetFunctor() + 
                             ", [" + fact->GetArgs() + "], [" + fact->GetAnnots() + "]), R)";
 
-    std::cout << findAll << std::endl;
     try{
         PlTermv pav(2);
         (void)pav[1].unify_term(PlTerm_atom(findAll));

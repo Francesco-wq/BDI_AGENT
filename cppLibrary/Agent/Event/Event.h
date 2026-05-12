@@ -10,7 +10,10 @@ enum class EventType {
     GOAL_ADDITION,          // +!g
     GOAL_DELETION,          // -!g
     TEST_GOAL_ADDITION,     // +?g
-    TEST_GOAL_DELETION      // -?g
+    TEST_GOAL_DELETION,     // -?g
+    INTERNAL_EXECUTION,     // .p
+    EXTERNAL_EXECUTION,     // !e
+    NONE                    // 
 };
 
 class Event {

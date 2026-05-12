@@ -1,4 +1,5 @@
 #include "Fact.h"
+#include <memory>
 
 int ID = 0;
 
@@ -20,11 +21,13 @@ std::string Plan::GetFactString(std::string agentName) const {
                         + "(" + this->rules + "))";
 }
 
-void Plan::ExecuteAction() {
+std::shared_ptr<Event> Plan::ExecuteAction() {
+    std::shared_ptr<Event> event;
     if(this->actionPointer < this->actions.size()) {
-        this->actions[this->actionPointer]->Execute();
+        event = this->actions[this->actionPointer]->Execute();
         this->actionPointer++;
     }
+    return event;
 }
 
 bool Plan::End() const {

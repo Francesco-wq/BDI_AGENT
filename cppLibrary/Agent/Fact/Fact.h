@@ -41,7 +41,7 @@ public:
     :Fact(functor, args, annots, rules) {}
 
     std::string GetFactString(std::string agentName) const;
-    void ExecuteAction();
+    std::shared_ptr<Event> ExecuteAction();
     bool End() const;
 
 private:

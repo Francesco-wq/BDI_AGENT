@@ -5,11 +5,12 @@
 class Agent; 
 class Fact;  
 class Plan;  
+class Event; 
 
 class Action {
 public:
     Action(Agent *agente) : agente(agente) {}
-    virtual void Execute() = 0;
+    virtual std::shared_ptr<Event> Execute() = 0;
     Agent *GetAgent() const { return agente; }
 protected:
     Agent *agente;
@@ -20,7 +21,7 @@ protected:
 class AddFact : public Action {
 public:
     AddFact(Agent *agente, Fact* fact) : Action(agente), fact(fact) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 private:
     Fact* fact;
 };
@@ -30,7 +31,7 @@ private:
 class DelFact : public Action {
 public:
     DelFact(Agent *agente, Fact* fact) : Action(agente), fact(fact){}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 private:
     Fact* fact;
 };
@@ -39,7 +40,7 @@ private:
 class AddGoal : public Action {
 public:
     AddGoal(Agent *agente, Plan* plan) : Action(agente) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 private:
     Plan* plan;
 };
@@ -48,7 +49,7 @@ private:
 class DelGoal : public Action {
 public:
     DelGoal(Agent *agente, Plan* plan) : Action(agente) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 private:
     Plan* plan;
 };
@@ -57,7 +58,7 @@ private:
 class TestGoal : public Action {
 public:
     TestGoal(Agent *agente) : Action(agente) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 };
 
 /// esempio: 
@@ -65,7 +66,7 @@ public:
 class ExcIntAction : public Action {
 public:
     ExcIntAction(Agent *agente) : Action(agente) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 };
 
 /// esempio: 
@@ -73,5 +74,5 @@ public:
 class ExcExtAction : public Action {
 public:
     ExcExtAction(Agent *agente) : Action(agente) {}
-    void Execute();
+    std::shared_ptr<Event> Execute();
 };
