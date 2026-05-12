@@ -27,8 +27,9 @@ void Agent::ReasoningCycle() {
     }
     if(!this->intentions.empty()) {
         std::shared_ptr<Plan> currentPlan = this->intentions.at((this->planIndex)%this->intentions.size());
-        if(currentPlan->ExecuteAction()->GetEventType() != EventType::NONE) {
-            
+        std::shared_ptr<Event> event = currentPlan->ExecuteAction();
+        if(event->GetEventType() != EventType::NONE) {
+            this->eventQueue.push(event);
         }
         if(currentPlan->End()) 
             this->intentions.erase(this->intentions.begin() + (this->planIndex)%this->intentions.size());
