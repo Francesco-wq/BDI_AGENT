@@ -16,7 +16,7 @@
 \usepackage{newtxtext, newtxmath}
 \usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
 
-% Cambiato in un file temporaneo per evitare errori se 'bibliografia.bib' non esiste
+% File temporaneo per evitare errori se 'bibliografia.bib' non esiste
 \addbibresource{\jobname.bib} 
 \usepackage[colorlinks=true, linkcolor=blue, citecolor=red, urlcolor=blue]{hyperref}
 \usepackage{titlesec}
@@ -32,36 +32,61 @@
 	\tableofcontents
 	
 	\mainmatter
-	
+		
 	\chapter{Introduzione ed Obiettivi} 
-	Il presente lavoro di tesi si propone di analizzare, progettare e implementare un sistema di traduzione e ottimizzazione basato su logica computazionale. Nello specifico, l'attenzione è rivolta all'integrazione di tecniche di match making e architetture ad agenti per migliorare l'efficienza dei sistemi software moderni.
+	L'obiettivo principale di questo lavoro di tesi è lo sviluppo di un compilatore sorgente-sorgente transpiler capace di tradurre agenti scritti in AgentSpeak in codice C++ nativo. \newline 
+	Il progetto nasce dalla necessità di ingegnerizzare un runtime di simulazione efficiente che superi i limiti computazionali e l'overhead software dell'interprete Jason originale, basato su piattaforma Java. \newline 
+	Il tutto è stato fatto con lo scopo finale di utilizzare e inserire il prototipo finale come plugin nei vari motori grafici utilizzati dall industria: Godot, Unity e Unreal Engine
+
 	
 	\section{Background Knowledge}
-	In questa sezione vengono presentati i concetti teorici fondamentali alla base del progetto, partendo dagli strumenti di traduzione sorgente-sorgente fino ai modelli di calcolo per agenti intelligenti.
+	In questa sezione vengono presentati i concetti teorici fondamentali alla base del progetto, partendo dagli strumenti di traduzione sorgente-sorgente fino ai modelli di calcolo per agenti intelligenti e alla gestione della concorrenza.
 	
 	\subsection{Transpiler}
-	Un \textit{transpiler} (o compilatore sorgente-sorgente) è uno strumento capace di tradurre il codice sorgente di un linguaggio di programmazione nel codice sorgente di un altro linguaggio, idealmente mantenendo lo stesso livello di astrazione. A differenza dei compilatori tradizionali, un transpiler viene utilizzato per portare codebase storiche su nuove tecnologie, ottimizzare moduli critici o cross-compilare verso ambienti web (come la transpilazione da TypeScript a JavaScript).
+	Un \textit{transpiler} (o compilatore sorgente-sorgente) è uno strumento capace di tradurre il codice sorgente di un linguaggio di programmazione nel codice sorgente di un altro linguaggio, idealmente mantenendo lo stesso livello di astrazione.\newline 
+	A differenza dei compilatori tradizionali, un transpiler viene utilizzato per portare codebase storiche su nuove tecnologie, ottimizzare moduli critici o cross-compilare verso ambienti web (como la transpilazione da TypeScript a JavaScript).
 	
-	\subsection{Algoritmi di Match Making}
+	\subsection{Teoria dei Linguaggi e dei Compilatori}
+	L'impianto teorico formale necessario alla scomposizione sintattica di un linguaggio dichiarativo richiede lo studio strutturato delle grammatiche e dei relativi analizzatori.
+	
+	\subsubsection{Grammatiche Formali e Sintassi di AgentSpeak}
+	Definizione delle regole di produzione in formato Extended Backus-Naur Form (EBNF) specifiche per la variante estesa del linguaggio AgentSpeak utilizzata dall'interprete Jason.
+	
+	\subsubsection{Analisi Lessicale e Sintattica}
+	Analisi comparativa degli algoritmi di parsing idonei alla gestione della grammatica logico-dichiarativa (LL(k), LALR, PEG) e studio delle librerie software adibite alla generazione dei parser.
+	
+	\subsubsection{Progettazione dell'Albero Sintattico Astratto (AST)}
+	Descrizione dei nodi dell'AST atti a rappresentare internamente le strutture tipiche degli agenti BDI: credenze, target conoscitivi, trigger dei piani, contesti valutativi e annotazioni.
+	
+	\subsection{Algoritmi di Match Making ed Unificazione}
 	Nel contesto della programmazione logica e del soddisfacimento di vincoli, il \textit{match making} (spesso identificato con il processo di unificazione) consiste nel trovare una sostituzione di variabili che renda sintatticamente identici due termini computazionali.
 	
 	\subsubsection{Robinson}
 	L'algoritmo di Robinson rappresenta il pilastro storico dell'unificazione nella logica del primo ordine. Basato su un approccio ricorsivo, esplora i termini da sinistra a destra. Sebbene sia concettualmente semplice e formuli il concetto di Most General Unifier (MGU), la sua complessità computazionale nel caso peggiore è esponenziale, a causa della duplicazione ripetuta dei sotto-termini durante il passo di sostituzione.
 	
 	\subsubsection{Martelli Montanari}
-	Per superare i limiti di Robinson, Martelli e Montanari hanno proposto un algoritmo basato su un sistema di riscrittura di equazioni. Invece di operare ricorsivamente, l'algoritmo riduce un insieme di equazioni applicando in modo non deterministico regole come la decomposizione e l'eliminazione delle variabili:
+	Per superare i limiti di Robinson, Martelli e Montanari hanno proposto un algoritmo basato su un sistema di riscrittura di equazioni.\newline 
+	Invece di operare ricorsivamente, l'algoritmo riduce un insieme di equazioni applicando in modo non deterministico regole come la decomposizione e l'eliminazione delle variabili:
 	
 	$$f(s_1, \dots, s_k) \doteq f(t_1, \dots, t_k) \implies s_1 \doteq t_1, \dots, s_k \doteq t_k$$
 	
+	\noindent
 	Questo approccio riduce drasticamente la complessità temporale, portandola a un livello quasi-lineare grazie all'uso di strutture dati efficienti per insiemi disgiunti (\textit{Union-Find}).
 	
 	\subsubsection{Paterson-Wegman}
-	L'algoritmo di Paterson-Wegman rappresenta l'ottimo teorico per l'unificazione del primo ordine, raggiungendo una complessità temporale strettamente lineare $O(n)$. Questo risultato viene ottenuto rappresentando i termini come grafi diretti aciclici (DAG) e identificando i nodi equivalenti senza mai effettuare la copia fisica dei termini o delle sostituzioni.
+	L'algoritmo di Paterson-Wegman rappresenta l'ottimo teorico per l'unificazione del primo ordine, raggiungendo una complessità temporale strettamente lineare $O(n)$. \newline 
+	Questo risultato viene ottenuto rappresentando i termini come grafi diretti aciclici (DAG) e identificando i nodi equivalenti senza mai effettuare la copia fisica dei termini o delle sostituzioni.
+	
+	\subsubsection{Integrazione del Meccanismo Union-Find}
+	Ottimizzazione del legame tra variabili basata sulla struttura dati per insiemi disgiunti. Analisi dell'operazione di \textit{Path Compression} per l'abbattimento della complessità temporale delle catene di binding durante i processi di matching.
+	
+	\subsubsection{Il problema dell'Occur Check}
+	Trattazione dei rischi legati alle strutture cicliche infinite derivanti dalla disattivazione del controllo di occorrenza (\textit{Occur Check}) per ragioni di performance nei sistemi reali, analizzando le implicazioni matematiche associate.
 	
 	\subsubsection{La WAM (Warren Abstract Machine)}
-	La \textit{Warren Abstract Machine} (WAM) è l'architettura astratta standard di riferimento per l'esecuzione efficiente del Prolog. La WAM mappa i costrutti della programmazione logica (clausole, backtracking, unificazione) direttamente in istruzioni low-level, ottimizzando l'uso della memoria tramite registri specifici e aree di stack dedicate (Local Stack, Global Stack o \textit{Heap}, e il \textit{Trail} per il backtracking).
+	La \textit{Warren Abstract Machine} (WAM) è l'architettura astratta di riferimento per l'esecuzione efficiente del Prolog. La WAM mappa i costrutti della programmazione logica (clausole, backtracking, unificazione) direttamente in istruzioni low-level, ottimizzando l'uso della memoria tramite registri specifici e aree di stack dedicate (Local Stack, Global Stack o \textit{Heap}, e il \textit{Trail} per il backtracking).
 	
-	\subsection{BDI}
+	\subsection{Modelli ad Agenti Cognitivi (BDI)}
 	Il modello \textit{Belief-Desire-Intention} (BDI) è un'architettura software per agenti intelligenti basata sulla filosofia dell'azione intenzionale umana. Un agente BDI è caratterizzato da:
 	\begin{itemize}
 		\item \textbf{Beliefs (Credenze):} La conoscenza che l'agente ha di se stesso e del mondo circostante (lo stato corrente).
@@ -69,16 +94,58 @@
 		\item \textbf{Intentions (Intenzioni):} I piani d'azione concreti che l'agente ha deciso di eseguire per soddisfare i propri desideri.
 	\end{itemize}
 	
-	\section{Implementation Plan}
-	La fase di implementazione si articola in tre macro-fasi distinte, volte a unire i concetti di transpilazione e logica computazionale descritti nel background teorico:
+	\subsubsection{Il Ciclo di Ragionamento di Jason}
+	All'interno di questa sottosezione viene esaminata la semantica operativa di Jason. Si analizza come il \textit{Reasoning Cycle} gestisca in modo deterministico le fasi di ricezione delle percezioni dall'ambiente, l'aggiornamento della Belief Base, la selezione degli eventi trigger e l'assegnazione delle intenzioni correnti.
 	
-	\begin{enumerate}
-		\item \textbf{Analisi Sintattica:} Progettazione dell'AST (\textit{Abstract Syntax Tree}) del linguaggio sorgente tramite strumenti di parsing moderni.
-		\item \textbf{Core di Unificazione:} Integrazione dell'algoritmo di Martelli-Montanari riscritta in chiave object-oriented per ottimizzare i tempi di match making.
-		\item \textbf{Generazione del Codice:} Mappatura dei costrutti logici verso l'ambiente target.
-	\end{enumerate}
+	\subsubsection{Limiti Prestazionali delle Architetture Basate su Virtual Machine}
+	Discussione dei colli di bottiglia computazionali derivanti dall'esecuzione di agenti cognitivi sopra la Java Virtual Machine (JVM), evidenziando le criticità nei contesti real-time embedded e nelle simulazioni massive.
 	
-	\section{Result}
-
+	\subsection{Ingegneria del Software concorrente e asincrono}
+	L'esecuzione nativa ad alte prestazioni richiede l'analisi dei modelli moderni di gestione del flusso di controllo e delle comunicazioni di rete.
+	
+	\subsubsection{Modelli di Concorrenza per Agenti Autonomi}
+	Analisi dei limiti del modello multi-threading simmetrico tradizionale (un thread fisico per agente) e dei vantaggi derivanti dalle architetture asincrone guidate dagli eventi.
+	
+	\subsubsection{Asincronismo e Coroutine}
+	Studio dei costrutti per il cooperative multitasking e delle \textit{stackless coroutines} per supportare la sospensione e la ripresa efficiente delle computazioni senza l'overhead del context switch del sistema operativo.
+	
+	\subsubsection{Infrastruttura di Rete e Messaggistica FIPA}
+	Teoria dello scambio di messaggi e degli \textit{Speech Acts} basati sullo standard FIPA per l'interazione e il coordinamento all'interno di sistemi multi-agente distribuiti.
+	
+	\subsection{Architettura del Progetto e Strategia di Transpilazione}
+	Il presente capitolo illustra i dettagli di progettazione dell'applicazione di transpilazione, approfondendo le regole di mappatura semantica adoperate per convertire la base di codice logico-dichiarativa originaria in codice orientato agli oggetti.
+	
+	\subsubsection{Mappatura dei Costrutti Logici}
+	Strategie di traduzione dei piani, dei contesti di attivazione e dei costrutti interni verso costrutti nativi del linguaggio target.
+	
+	\subsubsection{Generazione del Codice}
+	Analisi delle pipeline di emissione del codice sorgente finale, organizzazione dei file di intestazione (\textit{header}) e implementazione del codice eseguibile.
+	
+	\subsection{Implementazione del Runtime Engine in C++}
+	In questo capitolo viene esposta la strutturazione concreta della libreria nativa C++ sviluppata a supporto del ciclo di vita dell'agente, della memoria di unificazione e dello scheduling.
+	
+	\subsubsection{Sviluppo delle Strutture Dati per i Termini}
+	Dettagli implementativi sul polimorfismo del tipo base, ottimizzazione delle liste e gestione dei puntatori ai nodi variabili tramite meccanismi di \textit{smart pointers} o allocazioni contigue.
+	
+	\subsubsection{Integrazione dello Scheduler delle Intenzioni}
+	Dettagli pratici sull'utilizzo delle coroutine introdotte dallo standard C++20 per orchestrare i piani paralleli attivi dell'agente all'interno del loop di ragionamento.
+	
+	\subsubsection{Strato di Comunicazione Asincrona}
+	Sviluppo del modulo di rete dedicato al transito dei messaggi FIPA tramite socket asincroni a bassa latenza.
+	
+	\subsection{Validazione Sperimentale e Risultati}
+	La validazione del sistema sviluppato viene condotta attraverso una serie di test comparativi quantitativi volti a misurare la correttezza semantica e il guadagno prestazionale ottenuto.
+	
+	\subsubsection{Casi di Studio e Correttezza Semantica}
+	Verifica del corretto allineamento logico del transpiler rispetto all'interprete di riferimento Jason attraverso la simulazione di ambienti standard noti in letteratura (es. \textit{Grid World}, \textit{Gold Miners}).
+	
+	\subsubsection{Benchmark Prestazionali di Velocità}
+	Analisi comparativa del tempo necessario all'esecuzione del ciclo BDI e della latenza di reazione agli eventi asincroni all'aumentare della complessità computazionale del sistema logico.
+	
+	\subsubsection{Profilazione dell'Impronta di Memoria RAM}
+	Misurazione dell'efficienza nell'allocazione dello spazio di memoria volatile, evidenziando il risparmio statico e dinamico garantito dal runtime nativo C++ rispetto all'ambiente Java virtualizzato.
+	
+	\subsubsection{Limitazioni Correnti e Lavori Futuri}
+	Discussione critica circa i costrutti del linguaggio Jason non convertibili staticamente al volo (es. metaprogrammazione dinamica dei piani) e tracciamento delle linee guida per le successive evoluzioni della ricerca.
 	
 \end{document}

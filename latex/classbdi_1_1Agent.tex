@@ -1,0 +1,75 @@
+\doxysection{bdi\+::Agent Class Reference}
+\hypertarget{classbdi_1_1Agent}{}\label{classbdi_1_1Agent}\index{bdi::Agent@{bdi::Agent}}
+
+
+Rappresenta un agente BDI completo.  
+
+
+
+
+{\ttfamily \#include $<$Agent.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classbdi_1_1Agent_ada3e2c34c79af92cdd3d031c21b593ea}{Agent}} (std\+::string n)
+\begin{DoxyCompactList}\small\item\em Costruttore dell\textquotesingle{}agente. \end{DoxyCompactList}\item 
+\Hypertarget{classbdi_1_1Agent_a7f6079c90b91da84191deeb145c35304}\label{classbdi_1_1Agent_a7f6079c90b91da84191deeb145c35304} 
+std\+::string {\bfseries get\+Name} () const
+\begin{DoxyCompactList}\small\item\em Restituisce il nome dell\textquotesingle{}agente. \end{DoxyCompactList}\item 
+\Hypertarget{classbdi_1_1Agent_a85531ffb6aeede12b850389443b7781f}\label{classbdi_1_1Agent_a85531ffb6aeede12b850389443b7781f} 
+void {\bfseries register\+Plan} (\mbox{\hyperlink{classbdi_1_1Plan}{Plan}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Registra un nuovo piano nella libreria dell\textquotesingle{}agente. \end{DoxyCompactList}\item 
+\Hypertarget{classbdi_1_1Agent_aac356bbf40748363f936c70ab7233076}\label{classbdi_1_1Agent_aac356bbf40748363f936c70ab7233076} 
+void {\bfseries post\+Event} (const \mbox{\hyperlink{structbdi_1_1Event}{Event}} \&e)
+\begin{DoxyCompactList}\small\item\em Inserisce un evento nella coda. \end{DoxyCompactList}\item 
+\Hypertarget{classbdi_1_1Agent_a09a4c3d6b0624a05503569af922d3df6}\label{classbdi_1_1Agent_a09a4c3d6b0624a05503569af922d3df6} 
+\mbox{\hyperlink{classbdi_1_1BeliefBase}{Belief\+Base}} \& {\bfseries get\+Belief\+Base} ()
+\begin{DoxyCompactList}\small\item\em Fornisce l\textquotesingle{}accesso alla Belief Base. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classbdi_1_1Agent_aac976d08581b41623c225a255dcd7957}{reasoning\+Cycle}} ()
+\begin{DoxyCompactList}\small\item\em Esegue un singolo ciclo di ragionamento BDI. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rappresenta un agente BDI completo. 
+
+L\textquotesingle{}agente coordina la base di conoscenza, la libreria dei piani, la coda degli eventi e l\textquotesingle{}esecuzione delle intenzioni tramite il ciclo di ragionamento. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classbdi_1_1Agent_ada3e2c34c79af92cdd3d031c21b593ea}\label{classbdi_1_1Agent_ada3e2c34c79af92cdd3d031c21b593ea} 
+\index{bdi::Agent@{bdi::Agent}!Agent@{Agent}}
+\index{Agent@{Agent}!bdi::Agent@{bdi::Agent}}
+\doxysubsubsection{\texorpdfstring{Agent()}{Agent()}}
+{\footnotesize\ttfamily bdi\+::\+Agent\+::\+Agent (\begin{DoxyParamCaption}\item[{std\+::string}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Costruttore dell\textquotesingle{}agente. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em n} & Nome dell\textquotesingle{}agente. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classbdi_1_1Agent_aac976d08581b41623c225a255dcd7957}\label{classbdi_1_1Agent_aac976d08581b41623c225a255dcd7957} 
+\index{bdi::Agent@{bdi::Agent}!reasoningCycle@{reasoningCycle}}
+\index{reasoningCycle@{reasoningCycle}!bdi::Agent@{bdi::Agent}}
+\doxysubsubsection{\texorpdfstring{reasoningCycle()}{reasoningCycle()}}
+{\footnotesize\ttfamily void bdi\+::\+Agent\+::reasoning\+Cycle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Esegue un singolo ciclo di ragionamento BDI. 
+
+Il ciclo comprende\+:
+\begin{DoxyEnumerate}
+\item Selezione di un evento e attivazione di un eventuale nuovo piano.
+\item Esecuzione di un singolo passo di un\textquotesingle{}intenzione attiva (Round-\/\+Robin). 
+\end{DoxyEnumerate}
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Agent_8hpp}{Agent.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,216 @@
+\doxysection{bdi\+::Agent\+Context Class Reference}
+\hypertarget{classbdi_1_1AgentContext}{}\label{classbdi_1_1AgentContext}\index{bdi::AgentContext@{bdi::AgentContext}}
+
+
+Interfaccia astratta che fornisce l\textquotesingle{}accesso allo stato dell\textquotesingle{}agente e all\textquotesingle{}ambiente.  
+
+
+
+
+{\ttfamily \#include $<$Agent\+Context.\+hpp$>$}
+
+
+
+Inheritance diagram for bdi\+::Agent\+Context\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{classbdi_1_1AgentContext__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a31fd1883246958699a74d73b6ba0c101}{act\+\_\+on\+\_\+environment}} (const std\+::string \&action, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args)=0
+\begin{DoxyCompactList}\small\item\em Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente esterno. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_ac2c0d465a8b80c79e364e71d91eb9433}{is\+\_\+action\+\_\+started}} () const =0
+\begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}azione corrente è iniziata. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_adfd966a9f7940edaa68daba37f230fce}{is\+\_\+action\+\_\+completed}} () const =0
+\begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}azione corrente è completata. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd}{environment\+\_\+action\+\_\+failed}} () const =0
+\begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}ultima azione nell\textquotesingle{}ambiente è fallita. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d2ec5d4}{reset\+\_\+action\+\_\+status}} ()=0
+\begin{DoxyCompactList}\small\item\em Resetta lo stato delle azioni per il prossimo passo. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501}{get\+\_\+agent\+\_\+name}} () const =0
+\begin{DoxyCompactList}\small\item\em Restituisce il nome identificativo dell\textquotesingle{}agente. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe73ce33}{post\+\_\+event}} (const \mbox{\hyperlink{structbdi_1_1Event}{Event}} \&e)=0
+\begin{DoxyCompactList}\small\item\em Inserisce un nuovo evento nella coda dell\textquotesingle{}agente (es\+: sotto-\/obiettivi). \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23}{check\+\_\+belief}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const =0
+\begin{DoxyCompactList}\small\item\em Verifica se una credenza esiste nella Belief Base. \end{DoxyCompactList}\item 
+virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ \mbox{\hyperlink{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}{query\+\_\+beliefs}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const =0
+\begin{DoxyCompactList}\small\item\em Esegue una query complessa e restituisce tutte le possibili unificazioni. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a8b32d95427cec8213fc1094969a5e127}{add\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args)=0
+\begin{DoxyCompactList}\small\item\em Aggiunge internamente una nuova credenza. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945}{remove\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args)=0
+\begin{DoxyCompactList}\small\item\em Rimuove internamente una credenza esistente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia astratta che fornisce l\textquotesingle{}accesso allo stato dell\textquotesingle{}agente e all\textquotesingle{}ambiente. 
+
+Questa interfaccia viene passata ai piani durante l\textquotesingle{}esecuzione affinché possano interagire con l\textquotesingle{}ambiente esterno o modificare lo stato mentale dell\textquotesingle{}agente. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classbdi_1_1AgentContext_a31fd1883246958699a74d73b6ba0c101}\label{classbdi_1_1AgentContext_a31fd1883246958699a74d73b6ba0c101} 
+\index{bdi::AgentContext@{bdi::AgentContext}!act\_on\_environment@{act\_on\_environment}}
+\index{act\_on\_environment@{act\_on\_environment}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{act\_on\_environment()}{act\_on\_environment()}}
+{\footnotesize\ttfamily virtual void bdi\+::\+Agent\+Context\+::act\+\_\+on\+\_\+environment (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{action,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&}]{args }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente esterno. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a4e7d767a668319dec7c9b2df5b1af31d}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a8b32d95427cec8213fc1094969a5e127}\label{classbdi_1_1AgentContext_a8b32d95427cec8213fc1094969a5e127} 
+\index{bdi::AgentContext@{bdi::AgentContext}!add\_belief@{add\_belief}}
+\index{add\_belief@{add\_belief}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{add\_belief()}{add\_belief()}}
+{\footnotesize\ttfamily virtual void bdi\+::\+Agent\+Context\+::add\+\_\+belief (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{functor,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&}]{args }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Aggiunge internamente una nuova credenza. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_acfc89381f4fc4002dbb390c50fb2ac77}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23}\label{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23} 
+\index{bdi::AgentContext@{bdi::AgentContext}!check\_belief@{check\_belief}}
+\index{check\_belief@{check\_belief}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{check\_belief()}{check\_belief()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Agent\+Context\+::check\+\_\+belief (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se una credenza esiste nella Belief Base. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a91ae01ac264a97a668f6fef459c4a72e}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd}\label{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd} 
+\index{bdi::AgentContext@{bdi::AgentContext}!environment\_action\_failed@{environment\_action\_failed}}
+\index{environment\_action\_failed@{environment\_action\_failed}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{environment\_action\_failed()}{environment\_action\_failed()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Agent\+Context\+::environment\+\_\+action\+\_\+failed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se l\textquotesingle{}ultima azione nell\textquotesingle{}ambiente è fallita. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_aaca56c86d9bd57b01ff998fb5b30bf3b}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501}\label{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501} 
+\index{bdi::AgentContext@{bdi::AgentContext}!get\_agent\_name@{get\_agent\_name}}
+\index{get\_agent\_name@{get\_agent\_name}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{get\_agent\_name()}{get\_agent\_name()}}
+{\footnotesize\ttfamily virtual std\+::string bdi\+::\+Agent\+Context\+::get\+\_\+agent\+\_\+name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Restituisce il nome identificativo dell\textquotesingle{}agente. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a6f04cdcaac0abff2efe9eef87c17a3c9}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_adfd966a9f7940edaa68daba37f230fce}\label{classbdi_1_1AgentContext_adfd966a9f7940edaa68daba37f230fce} 
+\index{bdi::AgentContext@{bdi::AgentContext}!is\_action\_completed@{is\_action\_completed}}
+\index{is\_action\_completed@{is\_action\_completed}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{is\_action\_completed()}{is\_action\_completed()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Agent\+Context\+::is\+\_\+action\+\_\+completed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se l\textquotesingle{}azione corrente è completata. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a60a3bc83d3f2defd1e4db4a2e50d163f}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_ac2c0d465a8b80c79e364e71d91eb9433}\label{classbdi_1_1AgentContext_ac2c0d465a8b80c79e364e71d91eb9433} 
+\index{bdi::AgentContext@{bdi::AgentContext}!is\_action\_started@{is\_action\_started}}
+\index{is\_action\_started@{is\_action\_started}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{is\_action\_started()}{is\_action\_started()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Agent\+Context\+::is\+\_\+action\+\_\+started (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se l\textquotesingle{}azione corrente è iniziata. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a5a3967fc19a0b56a1905ad2c25f7c4db}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe73ce33}\label{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe73ce33} 
+\index{bdi::AgentContext@{bdi::AgentContext}!post\_event@{post\_event}}
+\index{post\_event@{post\_event}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{post\_event()}{post\_event()}}
+{\footnotesize\ttfamily virtual void bdi\+::\+Agent\+Context\+::post\+\_\+event (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Event}{Event}} \&}]{e }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Inserisce un nuovo evento nella coda dell\textquotesingle{}agente (es\+: sotto-\/obiettivi). 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_ada0b9440e2315f45f4ad0f906bbf04ab}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}\label{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3} 
+\index{bdi::AgentContext@{bdi::AgentContext}!query\_beliefs@{query\_beliefs}}
+\index{query\_beliefs@{query\_beliefs}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{query\_beliefs()}{query\_beliefs()}}
+{\footnotesize\ttfamily virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ bdi\+::\+Agent\+Context\+::query\+\_\+beliefs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Esegue una query complessa e restituisce tutte le possibili unificazioni. 
+
+\begin{DoxyReturn}{Returns}
+Vettore di mappe di sostituzione (una per ogni fatto che unifica). 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a4e27ca6d3dbfb89e1737c225bb440670}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945}\label{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945} 
+\index{bdi::AgentContext@{bdi::AgentContext}!remove\_belief@{remove\_belief}}
+\index{remove\_belief@{remove\_belief}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{remove\_belief()}{remove\_belief()}}
+{\footnotesize\ttfamily virtual void bdi\+::\+Agent\+Context\+::remove\+\_\+belief (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{functor,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&}]{args }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Rimuove internamente una credenza esistente. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_a846123ca650cbdaa143a6d47bcce83a5}{bdi\+::\+Intention}}.
+
+\Hypertarget{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d2ec5d4}\label{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d2ec5d4} 
+\index{bdi::AgentContext@{bdi::AgentContext}!reset\_action\_status@{reset\_action\_status}}
+\index{reset\_action\_status@{reset\_action\_status}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{reset\_action\_status()}{reset\_action\_status()}}
+{\footnotesize\ttfamily virtual void bdi\+::\+Agent\+Context\+::reset\+\_\+action\+\_\+status (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Resetta lo stato delle azioni per il prossimo passo. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_ad3c2f393bc1205cce15efff782ceef06}{bdi\+::\+Intention}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{AgentContext_8hpp}{Agent\+Context.\+hpp}}\end{DoxyCompactItemize}

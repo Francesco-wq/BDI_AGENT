@@ -1,0 +1,89 @@
+/**
+ * @file BeliefBase.hpp
+ * @brief Gestione della base di conoscenza (credenze) dell'agente.
+ * 
+ * Implementa una memoria indicizzata per permettere ricerche efficienti 
+ * dei fatti tramite funtore e unificazione.
+ */
+
+#ifndef BDI_BELIEF_BASE_HPP
+#define BDI_BELIEF_BASE_HPP
+
+#include "Types.hpp"
+
+namespace bdi {
+
+/**
+ * @class BeliefBase
+ * @brief Database indicizzato delle credenze dell'agente.
+ * 
+ * Utilizza una std::multimap indicizzata sul funtore per velocizzare le query.
+ * Supporta query multiple per implementare il backtracking logico.
+ */
+class BeliefBase {
+private:
+    /** @var facts Contenitore indicizzato dei fatti (functor -> Literal). */
+    std::multimap<std::string, Literal> facts;
+
+public:
+    /**
+     * @brief Aggiunge una nuova credenza alla base di conoscenza.
+     * @param functor Il nome del fatto.
+     * @param args Gli argomenti del fatto.
+     * @param annots Annotazioni opzionali (es: sorgente del dato).
+     */
+    void add(const std::string& functor, const std::vector<Term>& args, const std::vector<Term>& annots = {}) {
+        facts.emplace(functor, Literal(functor, args, annots));
+    }
+
+    /**
+     * @brief Trova tutte le possibili sostituzioni che soddisfano una query.
+     * 
+     * Implementa il cuore del ragionamento logico: per ogni fatto con lo stesso
+     * funtore, tenta l'unificazione con la query.
+     * 
+     * @param q Il letterale da cercare (può contenere variabili).
+     * @param initial_subst Eventuali legami di variabili già esistenti.
+     * @return std::vector<Substitution> Lista di tutte le soluzioni trovate.
+     */
+    std::vector<Substitution> query(const Literal& q, const Substitution& initial_subst = {}) const {
+        std::vector<Substitution> results;
+        auto range = facts.equal_range(q.functor);
+        for (auto it = range.first; it != range.second; ++it) {
+            Substitution s = initial_subst;
+            if (q.unify_with(it->second, s)) {
+                results.push_back(s);
+            }
+        }
+        return results;
+    }
+
+    /**
+     * @brief Verifica l'esistenza di almeno un fatto che unifichi con la query.
+     * @param q La query logica.
+     * @return true Se esiste almeno una soluzione, false altrimenti.
+     */
+    bool contains(const Literal& q) const {
+        return !query(q).empty();
+    }
+
+    /**
+     * @brief Rimuove i fatti che corrispondono esattamente agli argomenti forniti.
+     * @param functor Il nome del fatto da rimuovere.
+     * @param target_args Gli argomenti esatti da cercare per l'eliminazione.
+     */
+    void remove(const std::string& functor, const std::vector<Term>& target_args) {
+        auto range = facts.equal_range(functor);
+        for (auto it = range.first; it != range.second; ) {
+            if (it->second.args == target_args) {
+                it = facts.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+};
+
+} // namespace bdi
+
+#endif

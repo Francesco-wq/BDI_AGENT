@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['belief_0',['Belief',['../classBelief.html',1,'']]]
+  ['beliefbase_0',['BeliefBase',['../classbdi_1_1BeliefBase.html',1,'bdi']]]
 ];

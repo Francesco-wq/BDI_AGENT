@@ -1,7 +1,9 @@
 var searchData=
 [
-  ['action_0',['Action',['../classAction.html#a05f9159240060ec89f97ac8d41c222ac',1,'Action']]],
-  ['addfact_1',['AddFact',['../classAddFact.html#afd92d504f22d2c738207b691eb8da92e',1,'AddFact']]],
-  ['addgoal_2',['AddGoal',['../classAddGoal.html#a221086b32d3a6c77a18f109a34be4aed',1,'AddGoal']]],
-  ['agent_3',['Agent',['../classAgent.html#a5856016aee9573abae09df0bf16e46cb',1,'Agent']]]
+  ['act_5fon_5fenvironment_0',['act_on_environment',['../classbdi_1_1AgentContext.html#a31fd1883246958699a74d73b6ba0c101',1,'bdi::AgentContext::act_on_environment()'],['../classbdi_1_1Intention.html#a4e7d767a668319dec7c9b2df5b1af31d',1,'bdi::Intention::act_on_environment()']]],
+  ['add_1',['add',['../classbdi_1_1BeliefBase.html#ab33fed4201e8dd0d2ef7aa525357002d',1,'bdi::BeliefBase']]],
+  ['add_5fbelief_2',['add_belief',['../classbdi_1_1AgentContext.html#a8b32d95427cec8213fc1094969a5e127',1,'bdi::AgentContext::add_belief()'],['../classbdi_1_1Intention.html#acfc89381f4fc4002dbb390c50fb2ac77',1,'bdi::Intention::add_belief()']]],
+  ['agent_3',['Agent',['../classbdi_1_1Agent.html#ada3e2c34c79af92cdd3d031c21b593ea',1,'bdi::Agent']]],
+  ['as_5fdouble_4',['as_double',['../structbdi_1_1Term.html#a13e6284a65a2506785c39b689d03f5c9',1,'bdi::Term']]],
+  ['as_5fstring_5',['as_string',['../structbdi_1_1Term.html#a604732d74c4b4a253b2abfed989d5080',1,'bdi::Term']]]
 ];

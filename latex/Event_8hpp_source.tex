@@ -1,0 +1,37 @@
+\doxysection{Event.\+hpp}
+\hypertarget{Event_8hpp_source}{}\label{Event_8hpp_source}\index{transpiler\_python/cppLibrary/Event.hpp@{transpiler\_python/cppLibrary/Event.hpp}}
+\mbox{\hyperlink{Event_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ BDI\_EVENT\_HPP}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ BDI\_EVENT\_HPP}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Types_8hpp}{Types.hpp}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }bdi\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structbdi_1_1Event}{Event}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295d}{Type}}\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da2baa7deba47742c113d527f1c175ed1d}{ADD\_BELIEF}},\ \ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da8f21dffcb616c5b5ef1773a1eee75ab3}{DEL\_BELIEF}},\ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295dabd73ae36c723137054a403ed92b33f19}{ADD\_GOAL}},\ \ \ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1808efb44decac506408d2f6f928a5de}{DEL\_GOAL}},\ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1dd6cfe5a2f52357aee629b3ca203579}{ADD\_TEST}},\ \ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da295f216e20250e38785bd3b5a95aa8bb}{DEL\_TEST}}\ \ \ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00035\ \ \ \ \ std::string\ trigger\_type;\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\ literal;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_ad9dcc7a41229e352c4508fede8a10fe6}{Event}}(std::string\ t,\ std::string\ f,\ std::vector<Term>\ a)\ }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ :\ trigger\_type(std::move(t)),\ literal(std::move(f),\ std::move(a))\ \{\}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{structbdi_1_1Event_a838013614e182795d414b0d8a1d4e55e}{Event}}(std::string\ t,\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\ lit)\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ :\ trigger\_type(std::move(t)),\ literal(std::move(lit))\ \{\}}
+\DoxyCodeLine{00051\ \};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \}\ \textcolor{comment}{//\ namespace\ bdi}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

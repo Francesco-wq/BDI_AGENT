@@ -1,0 +1,16 @@
+<map id="transpiler_python/cppLibrary/BeliefBase.hpp" name="transpiler_python/cppLibrary/BeliefBase.hpp">
+<area shape="rect" id="Node000001" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="5,5,213,45"/>
+<area shape="rect" id="Node000002" href="$Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="76,269,284,309"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,58,177,268,172,270,115,59"/>
+<area shape="rect" id="Node000003" href="$bdi__core_8hpp.html" title="Master header della libreria Core per Agenti BDI." alt="" coords="147,357,355,397"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="94,59,69,110,49,176,43,210,44,245,51,278,66,308,82,326,102,340,147,360,145,365,99,345,79,330,62,311,46,279,38,245,38,210,43,175,64,108,89,56"/>
+<area shape="rect" id="Node000004" href="$Plan_8hpp.html" title="Definizione della classe base per i piani BDI." alt="" coords="172,93,380,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="159,49,241,91,238,96,157,54"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,318,237,355,233,359,202,322"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="226,143,205,161,188,183,180,204,177,227,179,269,174,269,171,227,175,203,183,180,201,157,223,139"/>
+<area shape="poly" id="edge8_Node000004_Node000003" title=" " alt="" coords="368,137,397,155,420,180,426,201,420,222,393,267,357,305,319,336,285,359,282,355,316,332,354,301,388,264,415,220,421,201,415,183,393,159,365,141"/>
+<area shape="rect" id="Node000005" href="$Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="197,181,405,221"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="288,146,298,180,293,182,283,147"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="265,231,208,271,205,267,262,227"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="307,235,306,272,299,310,286,337,270,359,266,356,281,334,293,308,301,271,302,235"/>
+</map>

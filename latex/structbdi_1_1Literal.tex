@@ -1,0 +1,83 @@
+\doxysection{bdi\+::Literal Struct Reference}
+\hypertarget{structbdi_1_1Literal}{}\label{structbdi_1_1Literal}\index{bdi::Literal@{bdi::Literal}}
+
+
+Rappresenta un letterale logico\+: funtore(argomenti)\mbox{[}annotazioni\mbox{]}.  
+
+
+
+
+{\ttfamily \#include $<$Types.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structbdi_1_1Literal_a7037735118ce01327df04ac0d72319af}\label{structbdi_1_1Literal_a7037735118ce01327df04ac0d72319af} 
+{\bfseries Literal} (std\+::string f, std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ a=\{\}, std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ ann=\{\})
+\begin{DoxyCompactList}\small\item\em Costruttore completo. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structbdi_1_1Literal_a1a85b43cb5284e67dd5941f46475091a}{unify\+\_\+with}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&other, \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst) const
+\begin{DoxyCompactList}\small\item\em Tenta di unificare questo letterale con un altro. \end{DoxyCompactList}\item 
+\Hypertarget{structbdi_1_1Literal_a869d936d6648e06b8952d528a375c4dc}\label{structbdi_1_1Literal_a869d936d6648e06b8952d528a375c4dc} 
+bool {\bfseries operator==} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&other) const
+\begin{DoxyCompactList}\small\item\em Operatore di uguaglianza esatta (non usa unificazione). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{structbdi_1_1Literal_a4ce944c644b22336d33e5927577d8c8f}{functor}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \mbox{\hyperlink{structbdi_1_1Literal_a573b1ce4fffc85108393acd2293915a4}{args}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \mbox{\hyperlink{structbdi_1_1Literal_a3ac3a6c178150b808bc93d0ce5496431}{annotations}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rappresenta un letterale logico\+: funtore(argomenti)\mbox{[}annotazioni\mbox{]}. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structbdi_1_1Literal_a1a85b43cb5284e67dd5941f46475091a}\label{structbdi_1_1Literal_a1a85b43cb5284e67dd5941f46475091a} 
+\index{bdi::Literal@{bdi::Literal}!unify\_with@{unify\_with}}
+\index{unify\_with@{unify\_with}!bdi::Literal@{bdi::Literal}}
+\doxysubsubsection{\texorpdfstring{unify\_with()}{unify\_with()}}
+{\footnotesize\ttfamily bool bdi\+::\+Literal\+::unify\+\_\+with (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{other,  }\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Tenta di unificare questo letterale con un altro. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Il letterale con cui confrontarsi. \\
+\hline
+{\em subst} & La mappa delle sostituzioni da aggiornare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se i letterali unificano (funtore, argomenti e annotazioni compatibili). 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structbdi_1_1Literal_a3ac3a6c178150b808bc93d0ce5496431}\label{structbdi_1_1Literal_a3ac3a6c178150b808bc93d0ce5496431} 
+\index{bdi::Literal@{bdi::Literal}!annotations@{annotations}}
+\index{annotations@{annotations}!bdi::Literal@{bdi::Literal}}
+\doxysubsubsection{\texorpdfstring{annotations}{annotations}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structbdi_1_1Term}{Term}}$>$ bdi\+::\+Literal\+::annotations}
+
+Metadati opzionali (es\+: source(self)). \Hypertarget{structbdi_1_1Literal_a573b1ce4fffc85108393acd2293915a4}\label{structbdi_1_1Literal_a573b1ce4fffc85108393acd2293915a4} 
+\index{bdi::Literal@{bdi::Literal}!args@{args}}
+\index{args@{args}!bdi::Literal@{bdi::Literal}}
+\doxysubsubsection{\texorpdfstring{args}{args}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structbdi_1_1Term}{Term}}$>$ bdi\+::\+Literal\+::args}
+
+Lista degli argomenti (es\+: X, "{}lontano"{}). \Hypertarget{structbdi_1_1Literal_a4ce944c644b22336d33e5927577d8c8f}\label{structbdi_1_1Literal_a4ce944c644b22336d33e5927577d8c8f} 
+\index{bdi::Literal@{bdi::Literal}!functor@{functor}}
+\index{functor@{functor}!bdi::Literal@{bdi::Literal}}
+\doxysubsubsection{\texorpdfstring{functor}{functor}}
+{\footnotesize\ttfamily std\+::string bdi\+::\+Literal\+::functor}
+
+Nome della relazione (es\+: "{}nemico"{}). 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Types_8hpp}{Types.\+hpp}}\end{DoxyCompactItemize}

@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classEvent.html" title="Represents an event generated within the BDI architecture." alt="" coords="5,5,64,31"/>
+<area shape="rect" id="Node000000" href="$classbdi_1_1AgentContext.html" title="Interfaccia astratta che fornisce l&#39;accesso allo stato dell&#39;agente e all&#39;ambiente." alt="" coords="5,5,144,31"/>
+<area shape="rect" id="Node000001" href="$classbdi_1_1Intention.html" title="Rappresenta un&#39;istanza attiva di un piano in fase di esecuzione." alt="" coords="192,5,300,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="158,15,192,15,192,21,158,21"/>
 </map>

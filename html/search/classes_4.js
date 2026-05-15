@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['fact_0',['Fact',['../classFact.html',1,'']]]
+  ['literal_0',['Literal',['../structbdi_1_1Literal.html',1,'bdi']]]
 ];

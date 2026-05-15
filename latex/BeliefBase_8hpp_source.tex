@@ -1,0 +1,54 @@
+\doxysection{Belief\+Base.\+hpp}
+\hypertarget{BeliefBase_8hpp_source}{}\label{BeliefBase_8hpp_source}\index{transpiler\_python/cppLibrary/BeliefBase.hpp@{transpiler\_python/cppLibrary/BeliefBase.hpp}}
+\mbox{\hyperlink{BeliefBase_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ BDI\_BELIEF\_BASE\_HPP}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ BDI\_BELIEF\_BASE\_HPP}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Types_8hpp}{Types.hpp}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }bdi\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classbdi_1_1BeliefBase}{BeliefBase}}\ \{}
+\DoxyCodeLine{00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00026\ \ \ \ \ std::multimap<std::string,\ Literal>\ facts;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1BeliefBase_ab33fed4201e8dd0d2ef7aa525357002d}{add}}(\textcolor{keyword}{const}\ std::string\&\ functor,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ annots\ =\ \{\})\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ facts.emplace(functor,\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}(functor,\ args,\ annots));}
+\DoxyCodeLine{00037\ \ \ \ \ \}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00049\ \ \ \ \ std::vector<Substitution>\ \mbox{\hyperlink{classbdi_1_1BeliefBase_ab35a6c47d378aa85c03c61a81b487572}{query}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ q,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}\&\ initial\_subst\ =\ \{\})\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ std::vector<Substitution>\ results;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ range\ =\ facts.equal\_range(q.\mbox{\hyperlink{structbdi_1_1Literal_a4ce944c644b22336d33e5927577d8c8f}{functor}});}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ it\ =\ range.first;\ it\ !=\ range.second;\ ++it)\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}\ s\ =\ initial\_subst;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (q.\mbox{\hyperlink{structbdi_1_1Literal_a1a85b43cb5284e67dd5941f46475091a}{unify\_with}}(it-\/>second,\ s))\ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ results.push\_back(s);}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ results;}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1BeliefBase_abbf2571603dc9c36cb58c470847871e8}{contains}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ q)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !\mbox{\hyperlink{classbdi_1_1BeliefBase_ab35a6c47d378aa85c03c61a81b487572}{query}}(q).empty();}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1BeliefBase_a0ef1f8263686f4df7696f11d7ae60741}{remove}}(\textcolor{keyword}{const}\ std::string\&\ functor,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ target\_args)\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ range\ =\ facts.equal\_range(functor);}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ it\ =\ range.first;\ it\ !=\ range.second;\ )\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it-\/>second.args\ ==\ target\_args)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ it\ =\ facts.erase(it);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ++it;}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ \};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \}\ \textcolor{comment}{//\ namespace\ bdi}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

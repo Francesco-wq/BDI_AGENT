@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['agente_0',['agente',['../classAction.html#a4568d1e31a6831f12edbafd5ae709295',1,'Action']]],
-  ['annots_1',['annots',['../classFact.html#a6643a955c596726e100e9bb33dd65e31',1,'Fact']]],
-  ['args_2',['args',['../classFact.html#afdb8de47b42faf70e8c8766899444607',1,'Fact']]]
+  ['annotations_0',['annotations',['../structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431',1,'bdi::Literal']]],
+  ['args_1',['args',['../structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4',1,'bdi::Literal']]]
 ];

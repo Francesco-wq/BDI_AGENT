@@ -1,0 +1,78 @@
+\doxysection{transpiler\+\_\+python/cpp\+Library/\+Types.hpp File Reference}
+\hypertarget{Types_8hpp}{}\label{Types_8hpp}\index{transpiler\_python/cppLibrary/Types.hpp@{transpiler\_python/cppLibrary/Types.hpp}}
+
+
+Definizioni dei tipi base per la logica BDI.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$variant$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+Include dependency graph for Types.\+hpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Types_8hpp__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Types_8hpp__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structbdi_1_1Term}{bdi\+::\+Term}}
+\begin{DoxyCompactList}\small\item\em Rappresenta un termine logico nel sistema BDI. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structbdi_1_1Literal}{bdi\+::\+Literal}}
+\begin{DoxyCompactList}\small\item\em Rappresenta un letterale logico\+: funtore(argomenti)\mbox{[}annotazioni\mbox{]}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}\label{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3} 
+using {\bfseries bdi\+::\+Substitution} = std\+::map$<$ std\+::string, \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$
+\begin{DoxyCompactList}\small\item\em Tipo alias per rappresentare una mappa di sostituzione (Variable Name -\/\texorpdfstring{$>$}{>} Value). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32}{bdi\+::unify}} (const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t1, const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t2, \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst)
+\begin{DoxyCompactList}\small\item\em Algoritmo di unificazione ricorsiva. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definizioni dei tipi base per la logica BDI. 
+
+Questo file definisce le strutture dati fondamentali come Termini, Letterali e il motore di unificazione necessario per il ragionamento simbolico. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32}\label{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32} 
+\index{Types.hpp@{Types.hpp}!unify@{unify}}
+\index{unify@{unify}!Types.hpp@{Types.hpp}}
+\doxysubsubsection{\texorpdfstring{unify()}{unify()}}
+{\footnotesize\ttfamily bool bdi\+::unify (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&}]{t1,  }\item[{const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&}]{t2,  }\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Algoritmo di unificazione ricorsiva. 
+
+Tenta di rendere uguali due termini aggiornando la mappa delle sostituzioni. Gestisce variabili libere, costanti e liste annidate.
+
+
+\begin{DoxyParams}{Parameters}
+{\em t1} & Primo termine. \\
+\hline
+{\em t2} & Secondo termine. \\
+\hline
+{\em subst} & Mappa delle sostituzioni (verrà aggiornata in caso di successo). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se l\textquotesingle{}unificazione ha avuto successo, false altrimenti. 
+\end{DoxyReturn}

@@ -1,19 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,146,151,186"/>
-<area shape="rect" id="Node000001" href="$classAction.html" title="Abstract base class representing an action that an agent can execute." alt="" coords="199,153,261,179"/>
-<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="164,163,198,163,198,169,164,169"/>
-<area shape="rect" id="Node000002" href="$classAddFact.html" title="Action representing the addition of a belief or plan (+belief or +plan)." alt="" coords="326,5,399,31"/>
-<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="240,139,266,90,285,64,308,40,325,29,328,33,311,44,289,67,271,93,244,142"/>
-<area shape="rect" id="Node000003" href="$classAddGoal.html" title="Action representing the addition of a goal (!goal)." alt="" coords="324,55,401,80"/>
-<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="250,141,276,115,308,89,328,78,330,83,311,94,280,119,253,145"/>
-<area shape="rect" id="Node000004" href="$classDelFact.html" title="Action representing the deletion of a belief or plan (&#45;belief or &#45;plan)." alt="" coords="327,104,398,129"/>
-<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="273,147,327,127,329,132,275,152"/>
-<area shape="rect" id="Node000005" href="$classDelGoal.html" title="Action representing the deletion of a goal (&#45;goal)." alt="" coords="325,153,400,179"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="275,163,325,163,325,169,275,169"/>
-<area shape="rect" id="Node000006" href="$classExcExtAction.html" title="Action representing the execution of an external action in the environment (e.g., action(eat))." alt="" coords="309,203,416,228"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="275,180,329,200,327,205,273,185"/>
-<area shape="rect" id="Node000007" href="$classExcIntAction.html" title="Action representing the execution of an internal action (e.g., .print(hello))." alt="" coords="311,252,414,277"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="254,187,280,213,311,237,333,250,330,254,308,242,277,217,250,191"/>
-<area shape="rect" id="Node000008" href="$classTestGoal.html" title="Action representing a test goal (?goal)." alt="" coords="323,301,402,327"/>
-<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="244,190,271,238,290,264,311,287,330,299,327,304,308,291,285,267,267,241,240,192"/>
+<area shape="rect" id="Node000000" href="$structbdi_1_1Event.html" title="Rappresenta un evento BDI (es: aggiunta di una credenza o di un obiettivo)." alt="" coords="5,5,92,31"/>
 </map>

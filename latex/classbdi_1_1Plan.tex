@@ -1,0 +1,96 @@
+\doxysection{bdi\+::Plan Class Reference}
+\hypertarget{classbdi_1_1Plan}{}\label{classbdi_1_1Plan}\index{bdi::Plan@{bdi::Plan}}
+
+
+Classe base astratta per un piano Agent\+Speak.  
+
+
+
+
+{\ttfamily \#include $<$Plan.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d}{match}} (const \mbox{\hyperlink{structbdi_1_1Event}{Event}} \&event, \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst)=0
+\begin{DoxyCompactList}\small\item\em Verifica se il piano è attivabile da un dato evento. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9}{check\+\_\+context}} (\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst, const \mbox{\hyperlink{classbdi_1_1BeliefBase}{Belief\+Base}} \&bb)=0
+\begin{DoxyCompactList}\small\item\em Verifica se le pre-\/condizioni (context) del piano sono soddisfatte. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{Execution\+Status}} \mbox{\hyperlink{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd}{execute\+\_\+step}} (\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst, \mbox{\hyperlink{classbdi_1_1AgentContext}{Agent\+Context}} \&ctx)=0
+\begin{DoxyCompactList}\small\item\em Esegue un singolo passo del piano. \end{DoxyCompactList}\item 
+\Hypertarget{classbdi_1_1Plan_a4b2edaee6645a39245d374bb58f0232d}\label{classbdi_1_1Plan_a4b2edaee6645a39245d374bb58f0232d} 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{Plan}} $>$ {\bfseries clone} () const =0
+\begin{DoxyCompactList}\small\item\em Crea una copia profonda del piano (Pattern Prototype). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe base astratta per un piano Agent\+Speak. 
+
+Ogni piano generato dal transpiler eredita da questa classe e implementa la logica specifica di matching, verifica del contesto ed esecuzione dei passi. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9}\label{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9} 
+\index{bdi::Plan@{bdi::Plan}!check\_context@{check\_context}}
+\index{check\_context@{check\_context}!bdi::Plan@{bdi::Plan}}
+\doxysubsubsection{\texorpdfstring{check\_context()}{check\_context()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Plan\+::check\+\_\+context (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst,  }\item[{const \mbox{\hyperlink{classbdi_1_1BeliefBase}{Belief\+Base}} \&}]{bb }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se le pre-\/condizioni (context) del piano sono soddisfatte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em subst} & Sostituzioni correnti (possono essere aggiornate dal contesto). \\
+\hline
+{\em bb} & La base di conoscenza dell\textquotesingle{}agente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se il contesto è logicamente vero. 
+\end{DoxyReturn}
+\Hypertarget{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd}\label{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd} 
+\index{bdi::Plan@{bdi::Plan}!execute\_step@{execute\_step}}
+\index{execute\_step@{execute\_step}!bdi::Plan@{bdi::Plan}}
+\doxysubsubsection{\texorpdfstring{execute\_step()}{execute\_step()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{Execution\+Status}} bdi\+::\+Plan\+::execute\+\_\+step (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst,  }\item[{\mbox{\hyperlink{classbdi_1_1AgentContext}{Agent\+Context}} \&}]{ctx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Esegue un singolo passo del piano. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em subst} & Variabili correnti dell\textquotesingle{}intenzione. \\
+\hline
+{\em ctx} & Contesto dell\textquotesingle{}agente per interagire con il mondo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Execution\+Status Lo stato dopo l\textquotesingle{}esecuzione del passo (RUNNING, SUCCESS, FAILED). 
+\end{DoxyReturn}
+\Hypertarget{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d}\label{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d} 
+\index{bdi::Plan@{bdi::Plan}!match@{match}}
+\index{match@{match}!bdi::Plan@{bdi::Plan}}
+\doxysubsubsection{\texorpdfstring{match()}{match()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Plan\+::match (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Event}{Event}} \&}]{event,  }\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Verifica se il piano è attivabile da un dato evento. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}evento occorso. \\
+\hline
+{\em subst} & Mappa delle variabili da popolare in caso di match. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se il trigger del piano unifica con l\textquotesingle{}evento. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Plan_8hpp}{Plan.\+hpp}}\end{DoxyCompactItemize}

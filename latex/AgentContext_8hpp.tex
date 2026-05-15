@@ -1,0 +1,66 @@
+\doxysection{transpiler\+\_\+python/cpp\+Library/\+Agent\+Context.hpp File Reference}
+\hypertarget{AgentContext_8hpp}{}\label{AgentContext_8hpp}\index{transpiler\_python/cppLibrary/AgentContext.hpp@{transpiler\_python/cppLibrary/AgentContext.hpp}}
+
+
+Interfaccia di esecuzione per i piani dell\textquotesingle{}agente.  
+
+
+{\ttfamily \#include "{}Types.\+hpp"{}}\newline
+{\ttfamily \#include "{}Event.\+hpp"{}}\newline
+Include dependency graph for Agent\+Context.\+hpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{AgentContext_8hpp__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{AgentContext_8hpp__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classbdi_1_1AgentContext}{bdi\+::\+Agent\+Context}}
+\begin{DoxyCompactList}\small\item\em Interfaccia astratta che fornisce l\textquotesingle{}accesso allo stato dell\textquotesingle{}agente e all\textquotesingle{}ambiente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{bdi\+::\+Execution\+Status}} \{ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd}{RUNNING}}
+, \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c}{SUCCESS}}
+, \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419}{FAILED}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia di esecuzione per i piani dell\textquotesingle{}agente. 
+
+Definisce il protocollo di comunicazione tra l\textquotesingle{}esecuzione di un piano (Intention) e lo stato interno dell\textquotesingle{}agente (Belief Base, Event Queue). 
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}\label{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be} 
+\index{AgentContext.hpp@{AgentContext.hpp}!ExecutionStatus@{ExecutionStatus}}
+\index{ExecutionStatus@{ExecutionStatus}!AgentContext.hpp@{AgentContext.hpp}}
+\doxysubsubsection{\texorpdfstring{ExecutionStatus}{ExecutionStatus}}
+{\footnotesize\ttfamily enum class \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{bdi\+::\+Execution\+Status}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+Rappresenta lo stato di avanzamento di un\textquotesingle{}intenzione. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!AgentContext.hpp@{AgentContext.hpp}}\index{AgentContext.hpp@{AgentContext.hpp}!RUNNING@{RUNNING}}}\Hypertarget{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd}\label{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd} 
+RUNNING&Il piano sta ancora eseguendo i suoi passi. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SUCCESS@{SUCCESS}!AgentContext.hpp@{AgentContext.hpp}}\index{AgentContext.hpp@{AgentContext.hpp}!SUCCESS@{SUCCESS}}}\Hypertarget{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c}\label{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c} 
+SUCCESS&Il piano è terminato con successo. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FAILED@{FAILED}!AgentContext.hpp@{AgentContext.hpp}}\index{AgentContext.hpp@{AgentContext.hpp}!FAILED@{FAILED}}}\Hypertarget{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419}\label{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419} 
+FAILED&Il piano è fallito. \\
+\hline
+
+\end{DoxyEnumFields}

@@ -1,0 +1,120 @@
+\doxysection{bdi\+::Event Struct Reference}
+\hypertarget{structbdi_1_1Event}{}\label{structbdi_1_1Event}\index{bdi::Event@{bdi::Event}}
+
+
+Rappresenta un evento BDI (es\+: aggiunta di una credenza o di un obiettivo).  
+
+
+
+
+{\ttfamily \#include $<$Event.\+hpp$>$}
+
+
+
+Collaboration diagram for bdi\+::Event\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=148pt]{structbdi_1_1Event__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295d}{Type}} \{ \newline
+\mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da2baa7deba47742c113d527f1c175ed1d}{ADD\+\_\+\+BELIEF}}
+, \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da8f21dffcb616c5b5ef1773a1eee75ab3}{DEL\+\_\+\+BELIEF}}
+, \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295dabd73ae36c723137054a403ed92b33f19}{ADD\+\_\+\+GOAL}}
+, \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1808efb44decac506408d2f6f928a5de}{DEL\+\_\+\+GOAL}}
+, \newline
+\mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1dd6cfe5a2f52357aee629b3ca203579}{ADD\+\_\+\+TEST}}
+, \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da295f216e20250e38785bd3b5a95aa8bb}{DEL\+\_\+\+TEST}}
+ \}
+\begin{DoxyCompactList}\small\item\em Specifica il tipo di evento Agent\+Speak. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structbdi_1_1Event_ad9dcc7a41229e352c4508fede8a10fe6}{Event}} (std\+::string t, std\+::string f, std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ a)
+\begin{DoxyCompactList}\small\item\em Costruttore dell\textquotesingle{}evento. \end{DoxyCompactList}\item 
+\Hypertarget{structbdi_1_1Event_a838013614e182795d414b0d8a1d4e55e}\label{structbdi_1_1Event_a838013614e182795d414b0d8a1d4e55e} 
+{\bfseries Event} (std\+::string t, \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} lit)
+\begin{DoxyCompactList}\small\item\em Costruttore dell\textquotesingle{}evento tramite Letterale già esistente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structbdi_1_1Event_a65c4f9d3b362d58943c435d979f2b4d2}\label{structbdi_1_1Event_a65c4f9d3b362d58943c435d979f2b4d2} 
+std\+::string {\bfseries trigger\+\_\+type}
+\item 
+\Hypertarget{structbdi_1_1Event_a207946a8434ae8bf5f31ad6754d4a12e}\label{structbdi_1_1Event_a207946a8434ae8bf5f31ad6754d4a12e} 
+\mbox{\hyperlink{structbdi_1_1Literal}{Literal}} {\bfseries literal}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rappresenta un evento BDI (es\+: aggiunta di una credenza o di un obiettivo). 
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295d}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295d} 
+\index{bdi::Event@{bdi::Event}!Type@{Type}}
+\index{Type@{Type}!bdi::Event@{bdi::Event}}
+\doxysubsubsection{\texorpdfstring{Type}{Type}}
+{\footnotesize\ttfamily enum class \mbox{\hyperlink{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295d}{bdi\+::\+Event\+::\+Type}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Specifica il tipo di evento Agent\+Speak. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ADD\_BELIEF@{ADD\_BELIEF}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!ADD\_BELIEF@{ADD\_BELIEF}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da2baa7deba47742c113d527f1c175ed1d}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da2baa7deba47742c113d527f1c175ed1d} 
+ADD\+\_\+\+BELIEF&+belief\+: Aggiunta di una credenza. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEL\_BELIEF@{DEL\_BELIEF}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!DEL\_BELIEF@{DEL\_BELIEF}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da8f21dffcb616c5b5ef1773a1eee75ab3}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da8f21dffcb616c5b5ef1773a1eee75ab3} 
+DEL\+\_\+\+BELIEF&-\/belief\+: Rimozione di una credenza. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ADD\_GOAL@{ADD\_GOAL}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!ADD\_GOAL@{ADD\_GOAL}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295dabd73ae36c723137054a403ed92b33f19}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295dabd73ae36c723137054a403ed92b33f19} 
+ADD\+\_\+\+GOAL&+!goal\+: Nuovo obiettivo di realizzazione. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEL\_GOAL@{DEL\_GOAL}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!DEL\_GOAL@{DEL\_GOAL}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1808efb44decac506408d2f6f928a5de}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1808efb44decac506408d2f6f928a5de} 
+DEL\+\_\+\+GOAL&-\/!goal\+: Rimozione di un obiettivo. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ADD\_TEST@{ADD\_TEST}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!ADD\_TEST@{ADD\_TEST}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1dd6cfe5a2f52357aee629b3ca203579}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da1dd6cfe5a2f52357aee629b3ca203579} 
+ADD\+\_\+\+TEST&+?goal\+: Nuovo obiettivo di test. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEL\_TEST@{DEL\_TEST}!bdi::Event@{bdi::Event}}\index{bdi::Event@{bdi::Event}!DEL\_TEST@{DEL\_TEST}}}\Hypertarget{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da295f216e20250e38785bd3b5a95aa8bb}\label{structbdi_1_1Event_a5069dd359ece16f2526941b9e2dc295da295f216e20250e38785bd3b5a95aa8bb} 
+DEL\+\_\+\+TEST&-\/?goal\+: Rimozione di un obiettivo di test. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structbdi_1_1Event_ad9dcc7a41229e352c4508fede8a10fe6}\label{structbdi_1_1Event_ad9dcc7a41229e352c4508fede8a10fe6} 
+\index{bdi::Event@{bdi::Event}!Event@{Event}}
+\index{Event@{Event}!bdi::Event@{bdi::Event}}
+\doxysubsubsection{\texorpdfstring{Event()}{Event()}}
+{\footnotesize\ttfamily bdi\+::\+Event\+::\+Event (\begin{DoxyParamCaption}\item[{std\+::string}]{t,  }\item[{std\+::string}]{f,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$}]{a }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Costruttore dell\textquotesingle{}evento. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Stringa del trigger (es\+: "{}+!"{}, "{}+"{}). \\
+\hline
+{\em f} & Funtore del letterale. \\
+\hline
+{\em a} & Lista degli argomenti. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Event_8hpp}{Event.\+hpp}}\end{DoxyCompactItemize}

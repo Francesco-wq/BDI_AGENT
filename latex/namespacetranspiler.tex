@@ -1,0 +1,53 @@
+\doxysection{transpiler Namespace Reference}
+\hypertarget{namespacetranspiler}{}\label{namespacetranspiler}\index{transpiler@{transpiler}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classtranspiler_1_1AgentSpeakToData}{Agent\+Speak\+To\+Data}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetranspiler_a746d65ba5406398185f4fc0cf789eb33}{link\+\_\+logic\+\_\+nodes}} (expr, parent\+\_\+and=None)
+\item 
+\mbox{\hyperlink{namespacetranspiler_a9d6309a1e1979822d3fbd49917dc8b6c}{compile\+\_\+mas}} (file\+\_\+paths)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file transpiler.py
+@brief Il cuore del transpiler: trasforma l'ASL in codice C++.
+
+Questo modulo si occupa di analizzare i file sorgente AgentSpeak (.asl),
+trasformarli in un albero sintattico (AST) e infine generare il codice C++
+corrispondente utilizzando dei template Jinja2.
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetranspiler_a9d6309a1e1979822d3fbd49917dc8b6c}\label{namespacetranspiler_a9d6309a1e1979822d3fbd49917dc8b6c} 
+\index{transpiler@{transpiler}!compile\_mas@{compile\_mas}}
+\index{compile\_mas@{compile\_mas}!transpiler@{transpiler}}
+\doxysubsubsection{\texorpdfstring{compile\_mas()}{compile\_mas()}}
+{\footnotesize\ttfamily transpiler.\+compile\+\_\+mas (\begin{DoxyParamCaption}\item[{}]{file\+\_\+paths }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Compila un sistema multi-agente partendo da una lista di file ASL.
+
+@param file_paths Lista di percorsi ai file .asl degli agenti.
+Genera i file:
+- generated_agent_plans.cpp: Contenente le classi dei piani.
+- main.cpp: Il punto di ingresso della simulazione.
+\end{DoxyVerb}
+ \Hypertarget{namespacetranspiler_a746d65ba5406398185f4fc0cf789eb33}\label{namespacetranspiler_a746d65ba5406398185f4fc0cf789eb33} 
+\index{transpiler@{transpiler}!link\_logic\_nodes@{link\_logic\_nodes}}
+\index{link\_logic\_nodes@{link\_logic\_nodes}!transpiler@{transpiler}}
+\doxysubsubsection{\texorpdfstring{link\_logic\_nodes()}{link\_logic\_nodes()}}
+{\footnotesize\ttfamily transpiler.\+link\+\_\+logic\+\_\+nodes (\begin{DoxyParamCaption}\item[{}]{expr,  }\item[{}]{parent\+\_\+and = {\ttfamily None} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Collega i nodi logici di una congiunzione per la generazione di codice.
+
+Questa funzione attraversa l'albero sintattico del contesto per impostare
+i riferimenti ai nodi successivi, necessari al template C++ per implementare
+correttamente il backtracking durante l'esecuzione del piano.
+\end{DoxyVerb}
+ 
