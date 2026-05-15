@@ -1,0 +1,13 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduzione ed Obiettivi}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Background Knowledge}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Transpiler}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Algoritmi di Match Making}{1}{subsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.2.1}Robinson}{2}{subsubsection.1.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.1.2.2}Martelli Montanari}{2}{subsubsection.1.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.1.2.3}Paterson-Wegman}{2}{subsubsection.1.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.1.2.4}La WAM (Warren Abstract Machine)}{2}{subsubsection.1.1.2.4}%
+\contentsline {subsection}{\numberline {1.1.3}BDI}{2}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2}Implementation Plan}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Result}{3}{section.1.3}%
