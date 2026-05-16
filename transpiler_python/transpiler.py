@@ -31,19 +31,23 @@ class AgentSpeakToData(Transformer):
         return list(matches)
 
     def literal(self, matches):
-        """ Trasforma un letterale in un dizionario strutturato con argomenti e annotazioni. """
+        """ Trasforma un letterale in un dizionario strutturato. """
         functor = matches[0]
         args = []
         annots = []
         for m in matches[1:]:
             if isinstance(m, list): # matches annotations rule
                 annots = m
-            elif m is not None:
+            elif isinstance(m, dict):
                 args.append(m)
-        return {"functor": functor, "args": args, "annotations": annots}
+            elif m is not None:
+                # Se è una stringa semplice (functor di un sotto-letterale senza argomenti)
+                args.append({"type": "literal", "functor": str(m), "args": [], "annotations": []})
+        
+        return {"type": "literal", "functor": functor, "args": args, "annotations": annots}
 
     def trigger(self, matches):
-        return {"type": str(matches[0]), **matches[1]}
+        return {"type": "trigger", "trigger_type": str(matches[0]), **matches[1]}
         
     def belief_check(self, matches):
         return {"type": "belief_check", **matches[0]}
@@ -59,10 +63,17 @@ class AgentSpeakToData(Transformer):
     
     def achievement_goal(self, matches):
         return {"type": "achievement_goal", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
+    def parallel_goal(self, matches):
+        return {"type": "parallel_goal", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
     def test_goal(self, matches):
         return {"type": "test_goal", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
     def mental_update(self, matches):
         return {"type": "mental_update", "op": str(matches[0]), "functor": matches[1], "args": [m for m in matches[2:] if m is not None]}
+
+    def list_expr(self, matches):
+        return {"type": "list", "elements": matches[0] if matches else []}
+    def list_head_tail(self, matches):
+        return {"type": "list_head_tail", "head": matches[0], "tail": matches[1]}
 
     def internal_action(self, matches):
         return {"type": "internal_action", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
@@ -70,8 +81,11 @@ class AgentSpeakToData(Transformer):
         return {"type": "external_action", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
     
     def body(self, matches): return list(matches)
-    def plan(self, matches): return {"trigger": matches[0], "context": matches[1], "body": matches[2]}
-    def belief(self, matches): return {"type": "belief", **matches[0]}
+    def plan(self, matches): return {"type": "plan", "trigger": matches[0], "context": matches[1], "body": matches[2]}
+    def belief(self, matches): 
+        res = matches[0]
+        res["type"] = "belief"
+        return res
     def source(self, matches): return matches
 
 
@@ -121,10 +135,10 @@ def compile_mas(file_paths):
         
         # Colleghiamo i nodi logici in ogni piano
         for d in extracted_data:
-            if d["type"] != "belief" and d["context"]["type"] != "true":
+            if d["type"] == "plan" and d["context"]["type"] != "true":
                 link_logic_nodes(d["context"])
                 
-        plans = [d for d in extracted_data if d["type"] != "belief"]
+        plans = [d for d in extracted_data if d["type"] == "plan"]
         beliefs = [d for d in extracted_data if d["type"] == "belief"]
 
         
@@ -134,11 +148,15 @@ def compile_mas(file_paths):
             "beliefs": beliefs
         })
     
+    # Creazione della cartella di output
+    output_dir = "generated_cpp_file"
+    os.makedirs(output_dir, exist_ok=True)
+    
     # Generazione dei Piani
-    with open("generated_agent_plans.cpp", "w") as f:
+    with open(os.path.join(output_dir, "generated_agent_plans.cpp"), "w") as f:
         f.write("// --- CODICE GENERATO AUTOMATICAMENTE ---\n")
         f.write("#include <iostream>\n")
-        f.write("#include \"cppLibrary/bdi_core.hpp\"\n\n")
+        f.write("#include \"../cppLibrary/bdi_core.hpp\"\n\n") # Corretto percorso relativo
         
         t_plan = Template(cpp_plan_template_logic)
         for agent in all_agents_info:
@@ -146,10 +164,10 @@ def compile_mas(file_paths):
                 f.write(t_plan.render(plan_id=f"{agent['name']}_{i}", data=p) + "\n\n")
             
     # Generazione del Main
-    with open("main.cpp", "w") as f:
+    with open(os.path.join(output_dir, "main.cpp"), "w") as f:
         f.write(Template(cpp_main_template).render(agents=all_agents_info))
     
-    print(f"[TRANSPILER] Generazione completata per {len(all_agents_info)} agenti.")
+    print(f"[TRANSPILER] Generazione completata nella cartella '{output_dir}' per {len(all_agents_info)} agenti.")
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
