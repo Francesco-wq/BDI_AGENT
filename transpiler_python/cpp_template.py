@@ -8,7 +8,6 @@ Questo modulo contiene i template utilizzati per generare:
 """
 
 cpp_plan_template_logic = """
-
 {% macro render_literal_internal(lit_var, arg) %}
         std::vector<bdi::Term> {{ lit_var }}_args;
         {% for sub_arg in arg.args %}
@@ -251,5 +250,3 @@ int main() {
     return 0;
 }
 """
-
-

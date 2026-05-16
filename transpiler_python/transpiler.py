@@ -36,12 +36,11 @@ class AgentSpeakToData(Transformer):
         args = []
         annots = []
         for m in matches[1:]:
-            if isinstance(m, list): # matches annotations rule
+            if isinstance(m, list): 
                 annots = m
             elif isinstance(m, dict):
                 args.append(m)
             elif m is not None:
-                # Se è una stringa semplice (functor di un sotto-letterale senza argomenti)
                 args.append({"type": "literal", "functor": str(m), "args": [], "annotations": []})
         
         return {"type": "literal", "functor": functor, "args": args, "annotations": annots}
@@ -133,7 +132,6 @@ def compile_mas(file_paths):
             
         extracted_data = transformer.transform(parser.parse(asl_code))
         
-        # Colleghiamo i nodi logici in ogni piano
         for d in extracted_data:
             if d["type"] == "plan" and d["context"]["type"] != "true":
                 link_logic_nodes(d["context"])
@@ -148,22 +146,19 @@ def compile_mas(file_paths):
             "beliefs": beliefs
         })
     
-    # Creazione della cartella di output
     output_dir = "generated_cpp_file"
     os.makedirs(output_dir, exist_ok=True)
     
-    # Generazione dei Piani
     with open(os.path.join(output_dir, "generated_agent_plans.cpp"), "w") as f:
         f.write("// --- CODICE GENERATO AUTOMATICAMENTE ---\n")
         f.write("#include <iostream>\n")
-        f.write("#include \"../cppLibrary/bdi_core.hpp\"\n\n") # Corretto percorso relativo
+        f.write("#include \"../cppLibrary/bdi_core.hpp\"\n\n")
         
         t_plan = Template(cpp_plan_template_logic)
         for agent in all_agents_info:
             for i, p in enumerate(agent["plans"]):
                 f.write(t_plan.render(plan_id=f"{agent['name']}_{i}", data=p) + "\n\n")
             
-    # Generazione del Main
     with open(os.path.join(output_dir, "main.cpp"), "w") as f:
         f.write(Template(cpp_main_template).render(agents=all_agents_info))
     
@@ -174,6 +169,3 @@ if __name__ == "__main__":
         print("Utilizzo: python3 transpiler.py <file1.asl> <file2.asl> ...")
     else:
         compile_mas(sys.argv[1:])
-
-
-
