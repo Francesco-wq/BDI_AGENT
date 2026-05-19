@@ -27,7 +27,7 @@ Il primo algoritmo formale di unificazione, alla base del linguaggio Prolog orig
 ---
 
 ## 4. Algoritmo di Martelli-Montanari (Union-Find)
-È l'algoritmo che abbiamo implementato nel nostro Core BDI. Rappresenta lo stato dell'arte per l'unificazione in sistemi performanti.
+Rappresenta lo stato dell'arte per l'unificazione in sistemi performanti.
 
 ### Caratteristiche Principali:
 - **Disjoint Set Union (DSU)**: Le variabili sono trattate come nodi di un grafo. Le variabili unificate tra loro formano dei set.
@@ -46,10 +46,6 @@ Sebbene non sia un algoritmo di unificazione pura, è fondamentale nei motori a 
 
 ## 6. Scelte Progettuali nel nostro Progetto
 Per il tuo motore BDI abbiamo scelto l'approccio **Union-Find con Path Compression** per i seguenti motivi:
-
-1. **Performance Multi-Agente**: In un sistema con molti agenti, il tempo speso nell'unificazione deve essere minimo.
-2. **Backtracking**: L'algoritmo gestisce bene la creazione di soluzioni multiple durante la ricerca nella Belief Base.
-3. **Rigore Scientifico**: L'uso di Union-Find sposta il progetto da un semplice prototipo a un motore logico di livello professionale.
 
 ---
 *Documentazione generata per la tesi di laurea sul sistema BDI Agent.*

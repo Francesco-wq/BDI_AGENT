@@ -47,9 +47,15 @@ cpp_plan_template_logic = """
 {% endmacro %}
 
 {% macro render_term_inline(arg) %}
-{% if arg.type == 'variable' %} bdi::Term("{{ arg.name }}", true) {% elif arg.type == 'string' %} bdi::Term("{{ arg.value }}") {% elif arg.type == 'number' %} bdi::Term({{ arg.value }}) {% elif arg.type == 'literal' and arg.args|length == 0 %} bdi::Term("{{ arg.functor }}") {% elif arg.type == 'literal' %} bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_term_inline(sub) }}{{ "," if not loop.last }}{% endfor %} })) {% else %} bdi::Term(bdi::Literal("{{ arg.functor }}", {})) {% endif %}
-{% endmacro %}
+{% if arg.type == 'variable' %} bdi::Term("{{ arg.name }}", true) 
+{% elif arg.type == 'string' %} bdi::Term("{{ arg.value }}") 
+{% elif arg.type == 'number' %} bdi::Term({{ arg.value }}) 
+{% elif arg.type == 'literal' and arg.args|length == 0 %} bdi::Term("{{ arg.functor }}") 
+{% elif arg.type == 'literal' %} bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_term_inline(sub) }}{{ "," if not loop.last }}{% endfor %} })) 
+{% else %} bdi::Term(bdi::Literal("{{ arg.functor }}", {})) 
+{% endif %}
 
+{% endmacro %}
 {% macro render_logic_next(expr, indent) %}
     {% if expr._parent_and %}
         {{ render_logic(expr._parent_and.right, indent) }}
@@ -200,7 +206,6 @@ public:
 };
 """
 
-# 4. TEMPLATE C++ PER IL MAIN MAS
 cpp_main_template = """
 #include <iostream>
 #include <vector>

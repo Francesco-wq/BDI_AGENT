@@ -80,3 +80,11 @@ agentspeak_grammar = """
     %ignore WS
     %ignore CPP_COMMENT
 """
+
+# common.CNAME: insegna al sistema a definire cos'è un nome comune in Informatica
+# common.ESCAPED_STRING: insegna al sistema a definire cos'è una stringa in Informatica
+# common.NUMBER: insegna al sistema a definire cos'è un numero in Informatica
+# common.WS: insegna al sistema a definire cos'è uno spazio bianco in Informatica
+# common.CPP_COMMENT: insegna al sistema a definire cos'è un commento in Informatica
+# ignore WS: dice al sistema di ignorare gli spazi bianchi
+# ignore CPP_COMMENT: dice al sistema di ignorare i commenti
