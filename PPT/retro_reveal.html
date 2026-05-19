@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>La Storia di Pong - Retro Reveal.js</title>
+
+		<!-- Importiamo CSS di Reveal.js via CDN per evitare problemi di percorso locale -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+		<!-- Usiamo il tema base black per mantenere i colori scuri -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css">
+
+		<!-- Custom CSS per l'effetto Retro Gaming -->
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+			/* Sfondo e font principale per l'intero layout di reveal */
+			.reveal {
+				font-family: 'Press Start 2P', 'Courier New', Courier, monospace !important;
+				background-color: #000;
+				/* Effetto scanline stile vecchia TV a tubo catodico */
+				background-image: linear-gradient(
+					rgba(255, 255, 255, 0) 50%, 
+					rgba(255, 255, 255, 0.05) 50%
+				);
+				background-size: 100% 6px;
+			}
+			
+			/* Sovrascriviamo i font dei titoli */
+			.reveal h1, .reveal h2, .reveal h3 {
+				font-family: 'Press Start 2P', monospace !important;
+				color: #fff;
+				text-transform: uppercase;
+				text-shadow: 4px 4px 0px #555; /* Effetto ombra spessa 8-bit */
+			}
+			
+			.reveal h2 {
+				border-bottom: 4px dashed #fff;
+				padding-bottom: 20px;
+			}
+			
+			.reveal p, .reveal li {
+				color: #ccc;
+			}
+			
+			/* Effetto Lampeggiante per INSERT COIN */
+			.blink {
+				animation: blinker 1s linear infinite;
+				color: #fff;
+			}
+			
+			@keyframes blinker {
+				50% { opacity: 0; }
+			}
+			
+			/* Stile per i punteggi laterali */
+			.score {
+				position: absolute;
+				top: 5%;
+				font-size: 1.5em;
+				color: #fff;
+				z-index: 1000;
+			}
+			.score-p1 { left: 5%; }
+			.score-p2 { right: 5%; }
+			
+			/* Box descrittivi */
+			.box {
+				border: 4px solid #fff;
+				padding: 20px;
+				margin-top: 30px;
+				background-color: #111;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<!-- Questi punteggi rimangono sempre in cima in tutte le slide -->
+			<div class="score score-p1" id="score1">00</div>
+			<div class="score score-p2" id="score2">00</div>
+
+			<div class="slides">
+				
+				<!-- Titolo -->
+				<section data-state="score-00-00">
+					<h1>THE HISTORY<br>OF PONG</h1>
+					<br>
+					<p class="blink" style="font-size: 0.6em;">INSERT COIN<br><br>PRESS START (Right Arrow)</p>
+				</section>
+
+				<!-- Slide 1 -->
+				<section data-state="score-10-00">
+					<h2>LEVEL 1: LE ORIGINI</h2>
+					<ul style="font-size: 0.6em;">
+						<li>Rilasciato nel <strong style="color: #fff;">1972</strong> da Atari.</li>
+						<li>Creato dal leggendario Allan Alcorn.</li>
+						<li>Ispirato al ping-pong elettronico del Magnavox Odyssey.</li>
+						<li>Uno dei primissimi videogiochi arcade di sempre!</li>
+					</ul>
+				</section>
+
+				<!-- Slide 2 -->
+				<section data-state="score-20-10">
+					<h2>LEVEL 2: IL GAMEPLAY</h2>
+					<ul style="font-size: 0.6em;">
+						<li><strong style="color: #fff;">Obiettivo:</strong> Fare punto mandando la pallina oltre la racchetta.</li>
+						<li><strong style="color: #fff;">Controlli:</strong> Una semplice manopola (paddle) per andare su e giu.</li>
+						<li><strong style="color: #fff;">Grafica:</strong> Bianco e nero. Nessuno sfondo. Pura astrazione a 8-bit.</li>
+					</ul>
+					<div class="box" style="font-size: 0.5em;">
+						"Evita di farti sfuggire il quadratino luminoso."
+					</div>
+				</section>
+
+				<!-- Slide 3 -->
+				<section data-state="score-30-20">
+					<h2>LEVEL 3: IL SUCCESSO</h2>
+					<ul style="font-size: 0.6em;">
+						<li>Il prototipo fu installato nella "Andy Capp's Tavern".</li>
+						<li>Dopo pochi giorni, la macchina si bloccò improvvisamente...</li>
+						<li>...perché il contenitore delle monete era <strong style="color: #fff;">troppo pieno</strong>!</li>
+						<li>Ha letteralmente dato il via all'industria videoludica.</li>
+					</ul>
+				</section>
+
+				<!-- Game Over -->
+				<section data-state="score-99-99">
+					<h1 style="color: #ff3333; text-shadow: 4px 4px 0px #550000;">GAME OVER</h1>
+					<br>
+					<p class="blink" style="font-size: 0.6em;">CONTINUE? 9...</p>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- Script base di Reveal.js via CDN -->
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+		
+		<script>
+			Reveal.initialize({
+				hash: true,
+				// I vecchi giochi non avevano transizioni sfumate, 
+				// lo stacco "none" simula il cambio schermata hardware
+				transition: 'none', 
+				
+				// Nascondiamo le frecce per un look più pulito da cabinato
+				controls: false,    
+				
+				// Nascondiamo la barra di caricamento sotto
+				progress: false     
+			});
+
+			// TRUCCO RETROGAMING: Aggiorniamo i punteggi ai lati in base alla slide corrente!
+			Reveal.on('slidechanged', event => {
+				const state = event.currentSlide.getAttribute('data-state');
+				if(state && state.startsWith('score-')) {
+					const parts = state.split('-');
+					document.getElementById('score1').innerText = parts[1];
+					document.getElementById('score2').innerText = parts[2];
+				}
+			});
+		</script>
+	</body>
+</html>
