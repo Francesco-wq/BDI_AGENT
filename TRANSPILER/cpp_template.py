@@ -13,8 +13,7 @@ cpp_plan_template_logic = """
         {% for sub_arg in arg.args %}
             {% set sub_var = lit_var + "_" + loop.index|string %}
             {% if sub_arg.type == 'variable' %}
-                if (subst.count("{{ sub_arg.name }}")) {{ lit_var }}_args.push_back(subst.at("{{ sub_arg.name }}"));
-                else {{ lit_var }}_args.push_back(bdi::Term("{{ sub_arg.name }}", true));
+                {{ lit_var }}_args.push_back(bdi::find_root(bdi::Term("{{ sub_arg.name }}", true), subst));
             {% elif sub_arg.type == 'string' %}
                 {{ lit_var }}_args.push_back(bdi::Term("{{ sub_arg.value }}"));
             {% elif sub_arg.type == 'number' %}
@@ -31,7 +30,7 @@ cpp_plan_template_logic = """
 {% endmacro %}
 
 {% macro render_term(arg) %}
-    {% if arg.type == 'variable' %} if (subst.count("{{ arg.name }}")) args.push_back(subst.at("{{ arg.name }}")); else args.push_back(bdi::Term("{{ arg.name }}", true));
+    {% if arg.type == 'variable' %} args.push_back(bdi::find_root(bdi::Term("{{ arg.name }}", true), subst));
     {% elif arg.type == 'string' %} args.push_back(bdi::Term("{{ arg.value }}"));
     {% elif arg.type == 'number' %} args.push_back(bdi::Term({{ arg.value }}));
     {% elif arg.type == 'literal' %}
@@ -84,8 +83,7 @@ cpp_plan_template_logic = """
     {{ render_logic(expr.left, indent) }}
     {% elif expr.type == 'comparison' %}
     auto get_val = [&](bdi::Term t) -> bdi::Term {
-        if (t.is_variable() && current_subst.count(t.get_name())) return current_subst.at(t.get_name());
-        return t;
+        return bdi::find_root(t, current_subst);
     };
     bdi::Term left = get_val({{ render_term_inline(expr.left) }});
     bdi::Term right = get_val({{ render_term_inline(expr.right) }});
@@ -165,10 +163,7 @@ public:
                             std::vector<bdi::Term> result_list;
                             auto solutions = ctx.query_beliefs(args[1].get_literal());
                             for (auto& sol : solutions) {
-                                bdi::Term extracted = args[0];
-                                if (extracted.is_variable() && sol.count(extracted.get_name())) {
-                                    extracted = sol.at(extracted.get_name());
-                                }
+                                bdi::Term extracted = bdi::find_root(args[0], sol);
                                 result_list.push_back(extracted);
                             }
                             bdi::unify(args[2], bdi::Term(result_list), subst);
