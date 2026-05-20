@@ -53,18 +53,18 @@ struct Term {
     Term(const Literal& lit); 
 
     // Domande veloci per capire di che tipo di mattoncino si tratta
-    bool is_variable() const { return type == VARIABLE; }
-    bool is_list() const { return type == LIST; }
-    bool is_number() const { return type == NUMBER; }
-    bool is_compound() const { return type == COMPOUND; }
+    bool is_variable()   const { return type == VARIABLE; }
+    bool is_list()       const { return type == LIST; }
+    bool is_number()     const { return type == NUMBER; }
+    bool is_compound()   const { return type == COMPOUND; }
     
     // Funzioni per estrarre il contenuto (solo se si è sicuri del tipo!)
-    std::string get_name() const { return std::get<std::string>(term_value); }
-    const std::vector<Term>& get_list() const { return std::get<std::vector<Term>>(term_value); }
-    const Literal& get_literal() const { return *std::get<std::shared_ptr<Literal>>(term_value); }
+    std::string               get_name()               const { return std::get<std::string>(term_value); }
+    const std::vector<Term>&  get_list()               const { return std::get<std::vector<Term>>(term_value); }
+    const Literal&            get_literal()            const { return *std::get<std::shared_ptr<Literal>>(term_value); }
     
-    double as_double() const { return type == NUMBER ? std::get<double>(term_value) : 0.0; }
-    std::string as_string() const { return (type == STRING || type == VARIABLE) ? std::get<std::string>(term_value) : ""; }
+    double as_double()       const { return type == NUMBER ? std::get<double>(term_value) : 0.0; }
+    std::string as_string()  const { return (type == STRING || type == VARIABLE) ? std::get<std::string>(term_value) : ""; }
 
     // Converte il mattoncino in un testo leggibile
     std::string to_string() const; 
@@ -88,16 +88,21 @@ using Substitution = std::map<std::string, Term>;
  * questa funzione parte da X e continua a cercare finché non trova il vero valore finale (5).
  */
 inline Term find_root(const Term& t, Substitution& subst) {
-    if (!t.is_variable()) return t; // Se non è una variabile (es. è già 5), restituiscilo subito.
+    // Se non è una variabile (es. è già 5), restituiscilo subito.
+    if (!t.is_variable()) return t; 
     
-    // Cerca la variabile nel dizionario
+    // Cerca la variabile nel dizionario 
+    // Controlla se la variabile è presente o meno 
+    // all'interno del dizionario, nel caso in cui non dovesse 
+    // essere presente significa che deve ancora essere inserita 
+    // e quidni si ritorna il valore di default, ovvero la variabile stessa. 
     auto it = subst.find(t.get_name());
     if (it == subst.end()) return t; 
     
     // Se c'è, scava più a fondo chiamando se stessa (ricorsione)
     Term root = find_root(it->second, subst);
     
-    // Ottimizzazione: aggiorna il dizionario per accorciare il filo rosso la prossima volta
+    // Aggiorna il dizionario per accorciare il filo rosso la prossima volta
     if (root != it->second) subst[t.get_name()] = root;
     return root;
 }

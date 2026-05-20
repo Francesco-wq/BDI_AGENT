@@ -210,7 +210,6 @@ def compile_mas(file_paths):
     # Si apre un nuovo file in modalità scrittura ("w" sta per write)
     with open(os.path.join(output_dir, "generated_agent_plans.cpp"), "w") as f:
         # Si scrive l'intestazione del file C++ (le librerie di base che gli serviranno)
-        f.write("// --- CODICE GENERATO AUTOMATICAMENTE ---\n")
         f.write("#include <iostream>\n")
         f.write("#include \"../cppLibrary/bdi_core.hpp\"\n\n")
         
