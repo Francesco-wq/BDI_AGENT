@@ -160,8 +160,19 @@ public:
                         std::cout << "[" << ctx.get_agent_name() << "] ";
                         for (auto& a : args) std::cout << a.to_string() << " ";
                         std::cout << std::endl;
-                    } else if ("{{ step.functor }}" == "findall") {
-                        // findall logic...
+                    } else if ("{{ step.functor }}" == "findall" || "{{ step.functor }}" == ".findall") {
+                        if (args.size() == 3 && args[1].is_compound()) {
+                            std::vector<bdi::Term> result_list;
+                            auto solutions = ctx.query_beliefs(args[1].get_literal());
+                            for (auto& sol : solutions) {
+                                bdi::Term extracted = args[0];
+                                if (extracted.is_variable() && sol.count(extracted.get_name())) {
+                                    extracted = sol.at(extracted.get_name());
+                                }
+                                result_list.push_back(extracted);
+                            }
+                            bdi::unify(args[2], bdi::Term(result_list), subst);
+                        }
                     }
                     current_step = {{ loop.index }};
                     return bdi::ExecutionStatus::RUNNING;

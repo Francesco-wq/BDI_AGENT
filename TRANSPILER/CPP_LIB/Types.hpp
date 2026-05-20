@@ -15,7 +15,6 @@
 #include <vector>
 #include <map>
 #include <variant>
-#include <iostream>
 #include <memory>
 
 namespace bdi {
@@ -107,9 +106,6 @@ inline Term find_root(const Term& t, Substitution& subst) {
     return root;
 }
 
-/**
- * @brief Promessa che più giù ci sarà la funzione magica per incastrare due cose.
- */
 inline bool unify(Term t1, Term t2, Substitution& subst);
 
 /**
@@ -149,6 +145,10 @@ struct Literal {
             if (!unify(args[i], other.args[i], temp_subst)) return false;
         }
         
+        // Eseguo il ciclo sulle annotazioni per provare 
+        // ad incastrare le annotazioni. 
+        // In questo caso le annotazioni vengono provate a far 
+        // coincidere con le annotazioni di other. 
         for (const auto& our_annot : annotations) {
             bool found = false;
             for (const auto& their_annot : other.annotations) {
@@ -167,19 +167,30 @@ struct Literal {
         return true;
     }
 
-    // Converte la frase in testo (utile per i messaggi a schermo)
+    // Converte il literal in questione in testo 
+    // per farlo chiama in modo iterativo sia i
+    // vari elementi presenti in args che quelli 
+    // presenti in annotations
     std::string to_string() const {
         std::string s = functor;
         if (!args.empty()) {
             s += "(";
-            for (size_t i = 0; i < args.size(); ++i) {
+            for (size_t i = 0; i < args.size(); ++i) 
                 s += args[i].to_string() + (i == args.size() - 1 ? "" : ",");
-            }
             s += ")";
+        }
+        if (!annotations.empty()) {
+            s += "[";
+            for (size_t i = 0; i < annotations.size(); ++i) 
+                s += annotations[i].to_string() + (i == annotations.size() - 1 ? "" : ",");
+            s += "]";
         }
         return s;
     }
 
+    // Override del metodo di uguaglianza per i 
+    // vari Literal, se il funtore, gli argomenti e le annotazioni
+    // del Literal sono uguali, allora i due literal sono uguali.
     bool operator==(const Literal& other) const {
         return functor == other.functor && args == other.args && annotations == other.annotations;
     }
@@ -218,6 +229,9 @@ inline std::string Term::to_string() const {
     return "";
 }
 
+// Override del metodo di uguaglianza per i 
+// vari Term, se il tipo e il valore del termine sono uguali, 
+// allora i due termini sono uguali, altrimenti non lo sono.
 inline bool Term::operator==(const Term& other) const {
     if (type != other.type) return false;
     if (type == COMPOUND) return get_literal() == other.get_literal();
@@ -226,6 +240,9 @@ inline bool Term::operator==(const Term& other) const {
 
 /**
  * @brief La vera e propria magia dell'Incastro (Unificazione tra due mattoncini).
+ * @param t1: il primo termine
+ * @param t2: il secondo termine
+ * @param subst: il dizionario che contiene i legami tra le variabili 
  * 
  * Guarda i due mattoncini e decide se possono combaciare. Se uno dei due è 
  * una variabile vuota, la riempie con l'altro mattoncino.
@@ -235,25 +252,28 @@ inline bool unify(Term t1, Term t2, Substitution& subst) {
     t1 = find_root(t1, subst);
     t2 = find_root(t2, subst);
     
-    // Se sono già identici, abbiamo finito!
-    if (t1 == t2) return true;
-    
-    // Se il primo è una variabile vuota, si trasforma nel secondo (e lo salviamo nel dizionario)
-    if (t1.is_variable()) { subst[t1.get_name()] = t2; return true; }
-    // Se il secondo è una variabile vuota, si trasforma nel primo
-    if (t2.is_variable()) { subst[t2.get_name()] = t1; return true; }
-    
+    // Se i due termini sono identici tra di loro, si ritorna true 
+    // e si finisce così l'unificazione. 
+    // Se il primo termine è una variabile vuota, 
+    // si trasforma nel secondo e lo salviamo nel dizionario.
+    // Se il secondo termine è una variabile vuota, 
+    // si trasforma nel primo e lo salviamo nel dizionario.
     // Se hanno tipi diversi e non sono variabili, l'incastro fallisce.
+    if (t1 == t2) return true;
+    if (t1.is_variable()) { subst[t1.get_name()] = t2; return true; }
+    if (t2.is_variable()) { subst[t2.get_name()] = t1; return true; }
     if (t1.type != t2.type) return false;
     
-    // Se sono entrambe liste, incastriamo gli elementi uno ad uno.
+    // Se sono entrambe liste, incastriamo gli elementi uno ad uno. 
+    // Se le liste non hanno la stessa dimensione l'unificazione fallisce.
+    // Se almento uno degli elementi delle liste non è unificabile  
+    // allora l'unificazione fallisce.
     if (t1.type == Term::LIST) {
         const auto& l1 = t1.get_list();
         const auto& l2 = t2.get_list();
         if (l1.size() != l2.size()) return false;
-        for (size_t i = 0; i < l1.size(); ++i) {
-            if (!unify(l1[i], l2[i], subst)) return false;
-        }
+        for (size_t i = 0; i < l1.size(); ++i) if (!unify(l1[i], l2[i], subst)) return false;
+        
         return true;
     }
     

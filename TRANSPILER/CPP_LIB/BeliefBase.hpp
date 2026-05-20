@@ -51,9 +51,7 @@ public:
         auto range = facts.equal_range(q.functor);
         for (auto it = range.first; it != range.second; ++it) {
             Substitution s = initial_subst;
-            if (q.unify_with(it->second, s)) {
-                results.push_back(s);
-            }
+            if (q.unify_with(it->second, s)) results.push_back(s);
         }
         return results;
     }
@@ -68,18 +66,19 @@ public:
     }
 
     /**
-     * @brief Rimuove i fatti che corrispondono esattamente agli argomenti forniti.
-     * @param functor Il nome del fatto da rimuovere.
-     * @param target_args Gli argomenti esatti da cercare per l'eliminazione.
+     * @brief Rimuove i fatti che corrispondono esattamente al letterale fornito.
+     * @param target_literal Il letterale da rimuovere (specifica nome e argomenti).
      */
-    void remove(const std::string& functor, const std::vector<Term>& target_args) {
-        auto range = facts.equal_range(functor);
+    void remove(const Literal& target_literal) {
+        auto range = facts.equal_range(target_literal.functor);
         for (auto it = range.first; it != range.second; ) {
-            if (it->second.args == target_args) {
-                it = facts.erase(it);
-            } else {
-                ++it;
-            }
+            // Creo e uso un dizionario vuoto provvisorio 
+            // per far avvenire l'unificazione con il letterale dato 
+            // in input, in questo modo tengo separati i letterali 
+            // precedentemente unificati 
+            Substitution temp_subst;
+            if (target_literal.unify_with(it->second, temp_subst)) it = facts.erase(it);
+            else ++it;
         }
     }
 };

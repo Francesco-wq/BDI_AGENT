@@ -7,18 +7,13 @@ trasformarli in un albero sintattico (AST) e infine generare il codice C++
 corrispondente utilizzando dei template Jinja2.
 """
 
-# Importiamo "lark" che è una libreria potentissima che serve a leggere il testo 
-# e capirne la grammatica (come fare l'analisi logica a scuola).
 from lark import Lark, Transformer
-
-# Importiamo "jinja2" che serve a creare file di testo partendo da "modelli" (template) predefiniti
 from jinja2 import Template
-
-# Strumenti base di Python per parlare col sistema operativo (es. leggere argomenti, creare cartelle)
 import sys
 import os
 
-# Importiamo le regole della lingua AgentSpeak e i modelli per il codice C++
+# importazione di grammatica per il linguaggio AgentSpeak 
+# e dei vari template per il codice C++ che verranno prodotti
 from grammar import agentspeak_grammar
 from cpp_template import cpp_plan_template_logic, cpp_main_template
 
@@ -28,11 +23,14 @@ class AgentSpeakToData(Transformer):
     @class AgentSpeakToData
     @brief Trasformatore Lark che converte i nodi dell'albero grammaticale in dizionari Python.
     
-    Quando lark legge il codice, crea un albero complicato. 
-    Questa classe converte i vari pezzi (es. variabili, numeri) in semplici elenchi di dati.
+    Quando lark legge il codice, crea un albero. 
+    Questa classe converte i vari elementi che compongono il codice AgentSpeak (es. variabili, numeri) 
+    in dizionari Python per renderli facilmente manipolabili.
     """
     
-    # Se trova qualcosa di semplice, lo converte nel tipo corretto
+    # il matches contiene tutte le cose che la grammatica ha riconosciuto 
+    # la posizione degli elementi nel matches e già definita all'interno 
+    # della grammatica stessa per questo non è necessario specificarla
     def functor(self, matches): return str(matches[0])
     def var(self, matches): return {"type": "variable", "name": str(matches[0])}
     def string_const(self, matches): return {"type": "string", "value": str(matches[0]).strip('"')}
@@ -44,23 +42,31 @@ class AgentSpeakToData(Transformer):
     def literal(self, matches):
         """
         Trasforma un letterale (es. `predicato(arg1)[annotazione]`) in un dizionario.
-        Un letterale è come un'affermazione. Qui la smontiamo per renderla facile da usare.
+        Un letterale è come un'affermazione. 
+        Un letterale è composto da: 
+        --> functor: il nome del letterale
+        --> args: gli argomenti tra parentesi
+        --> annotations: note aggiuntive opzionali tra parentesi quadre
         """
-        functor = matches[0] # Il nome del letterale (es: predicato)
-        args = []            # Lista degli argomenti (variabili, stringhe, ecc.)
-        annots = []          # Lista delle annotazioni
+        functor = matches[0] 
+        args = []            
+        annots = []          
         
-        # Qui un ciclo scorre tutti gli argomenti e li mette nelle liste giuste
+        # ciclo che scorre tutti gli argomenti e li mette nelle liste giuste
+        # non viene preso in considerazione l'indice 0 in quanto lì viene salvato
+        # il funtore del letterale
         for m in matches[1:]:
+
+            # controlla di che tipo di elemento si tratta e se l'elemento 
+            # in questione è una lista viene salvato in annot, se è un dizionario
+            # viene salvato in args, se è diverso da none viene salvato in args
             if isinstance(m, list): 
-                annots = m   # Se è una lista, sono le annotazioni
+                annots = m 
             elif isinstance(m, dict):
-                args.append(m) # Se è un dizionario, è un argomento già elaborato
+                args.append(m) 
             elif m is not None:
-                # Caso di riserva: stringa semplice
                 args.append({"type": "literal", "functor": str(m), "args": [], "annotations": []})
         
-        # Restituiamo il pacchetto completo e pulito
         return {"type": "literal", "functor": functor, "args": args, "annotations": annots}
 
     def trigger(self, matches):
@@ -89,19 +95,18 @@ class AgentSpeakToData(Transformer):
     def mental_update(self, matches):
         return {"type": "mental_update", "op": str(matches[0]), "functor": matches[1], "args": [m for m in matches[2:] if m is not None]}
 
-    # Gestione delle liste
     def list_expr(self, matches):
         return {"type": "list", "elements": matches[0] if matches else []}
     def list_head_tail(self, matches):
         return {"type": "list_head_tail", "head": matches[0], "tail": matches[1]}
 
-    # Azioni del corpo del piano
+    # viene preso il "funtore" che in realtà è 
+    # il nome dell'azione che verrà eseguita
     def internal_action(self, matches):
         return {"type": "internal_action", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
     def external_action(self, matches):
         return {"type": "external_action", "functor": matches[0], "args": [m for m in matches[1:] if m is not None]}
     
-    # Strutture principali
     def body(self, matches): return list(matches)
     def plan(self, matches): return {"type": "plan", "trigger": matches[0], "context": matches[1], "body": matches[2]}
     def belief(self, matches): 
