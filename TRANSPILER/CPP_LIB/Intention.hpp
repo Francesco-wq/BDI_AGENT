@@ -74,6 +74,9 @@ public:
     void add_belief(const std::string& functor, const std::vector<Term>& args) override;
     /** @brief Rimuove una credenza dall'agente proprietario. */
     void remove_belief(const std::string& functor, const std::vector<Term>& args) override;
+
+    /** @brief Esegue una funzione custom tramite l'agente proprietario. */
+    bool execute_custom_action(const std::string& name, const std::vector<Term>& args, Substitution& subst) override;
 };
 
 } // namespace bdi

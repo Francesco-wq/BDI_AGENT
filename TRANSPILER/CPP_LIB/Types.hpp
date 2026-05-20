@@ -282,12 +282,7 @@ struct Literal {
     }
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Implementazioni inline di Term
-// ─────────────────────────────────────────────────────────────────────────────
-
-inline Term::Term(const Literal& lit)
-    : type(COMPOUND), term_value(std::make_shared<Literal>(lit)) {}
+inline Term::Term(const Literal& lit) : type(COMPOUND), term_value(std::make_shared<Literal>(lit)) {}
 
 inline std::string Term::to_string() const {
     if (type == STRING || type == VARIABLE) return std::get<std::string>(term_value);
@@ -314,21 +309,15 @@ inline bool Term::operator==(const Term& other) const {
     return term_value == other.term_value;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// unify  ← CUORE DELL'ALGORITMO, riscritto con Union-Find
-// ─────────────────────────────────────────────────────────────────────────────
-
 /**
  * @brief Unificazione Union-Find tra due termini.
  *
- * Regole implementate (come Martelli-Montanari):
+ * Regole implementate:
  *   DELETE    — t1 == t2                              → true
  *   ELIMINATE — t1 è variabile libera                 → lega t1 a t2
  *   ORIENT    — t2 è variabile libera                 → lega t2 a t1
  *   CONFLICT  — tipi o funtori diversi                → false
  *   DECOMPOSE — lista o composto                      → ricorsione sugli argomenti
- *
- * Occur check: assente (stessa scelta della versione originale).
  */
 inline bool unify(Term t1, Term t2, Substitution& uf) {
     // Risolvi le variabili seguendo i puntatori Union-Find (con path compression)

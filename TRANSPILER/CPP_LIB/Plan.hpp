@@ -6,9 +6,9 @@
 #ifndef BDI_PLAN_HPP
 #define BDI_PLAN_HPP
 
+#include <memory>
 #include "AgentContext.hpp"
 #include "BeliefBase.hpp"
-#include <memory>
 
 namespace bdi {
 

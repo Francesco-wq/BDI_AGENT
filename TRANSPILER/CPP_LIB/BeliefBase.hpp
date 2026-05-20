@@ -10,6 +10,7 @@
 #define BDI_BELIEF_BASE_HPP
 
 #include "Types.hpp"
+#include <map>
 
 namespace bdi {
 

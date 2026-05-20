@@ -168,7 +168,10 @@ public:
                             }
                             bdi::unify(args[2], bdi::Term(result_list), subst);
                         }
-                    }
+                    } else {
+                        if (!ctx.execute_custom_action("{{ step.functor }}", args, subst)) {
+                            return bdi::ExecutionStatus::FAILED;
+                        }                    }
                     current_step = {{ loop.index }};
                     return bdi::ExecutionStatus::RUNNING;
 

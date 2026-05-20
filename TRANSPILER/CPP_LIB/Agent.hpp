@@ -19,6 +19,8 @@
 #include <vector>
 #include <memory>
 #include <iostream>
+#include <unordered_map>
+#include <functional>
 
 namespace bdi {
 
@@ -47,6 +49,9 @@ private:
     std::vector<std::unique_ptr<Intention>> intentions; 
     // Un segnalibro che gli ricorda quale lavoro deve portare avanti in questo turno.
     size_t next_intention_idx = 0;                    
+    
+    // Registro delle funzioni custom dell'utente
+    std::unordered_map<std::string, CustomAction> custom_actions;
 
 public:
     /** 
@@ -77,6 +82,21 @@ public:
      */
     BeliefBase& getBeliefBase() { return belief_base; }
 
+    /** @brief Registra una funzione custom associandola a un funtore (es. ".somma"). */
+    void registerCustomAction(const std::string& action_name, CustomAction action) {
+        custom_actions[action_name] = std::move(action);
+    }
+
+    /** @brief Tenta di eseguire una funzione custom registrata. */
+    bool executeCustomAction(const std::string& action_name, AgentContext& ctx, const std::vector<Term>& args, Substitution& subst) {
+        auto it = custom_actions.find(action_name);
+        if (it != custom_actions.end()) {
+            return it->second(ctx, args, subst);
+        }
+        std::cerr << "[Warning] Azione interna custom non trovata: " << action_name << std::endl;
+        return false;
+    }
+
     /**
      * @brief Il "Battito Cardiaco" dell'agente. Esegue un singolo ciclo di pensiero/azione.
      * 
@@ -93,7 +113,7 @@ public:
 
             // Ora sfoglia tutto il suo "manuale di istruzioni" (plan_library)
             for (const auto& p : plan_library) {
-                Substitution subst; // La scatola dove salverà le variabili (es: M = macchina_1)
+                Substitution subst;
                 
                 // Cerca di "incastrare" l'evento con il piano (match) 
                 // E controlla se la situazione lo permette (check_context)
@@ -151,7 +171,8 @@ inline void Intention::post_event(const Event& e) { owner->postEvent(e); }
 inline bool Intention::check_belief(const Literal& query) const { return owner->getBeliefBase().contains(query); }
 inline std::vector<Substitution> Intention::query_beliefs(const Literal& query) const { return owner->getBeliefBase().query(query); }
 inline void Intention::add_belief(const std::string& functor, const std::vector<Term>& args) { owner->getBeliefBase().add(functor, args); }
-inline void Intention::remove_belief(const std::string& functor, const std::vector<Term>& args) { owner->getBeliefBase().remove(functor, args); }
+inline void Intention::remove_belief(const std::string& functor, const std::vector<Term>& args) { owner->getBeliefBase().remove(Literal(functor, args)); }
+inline bool Intention::execute_custom_action(const std::string& name, const std::vector<Term>& args, Substitution& subst) { return owner->executeCustomAction(name, *this, args, subst); }
 
 } // namespace bdi
 

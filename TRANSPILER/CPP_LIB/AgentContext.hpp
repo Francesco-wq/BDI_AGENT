@@ -11,6 +11,7 @@
 
 #include "Types.hpp"
 #include "Event.hpp"
+#include <functional>
 
 namespace bdi {
 
@@ -20,6 +21,11 @@ enum class ExecutionStatus {
     SUCCESS, /**< Il piano è terminato con successo. */
     FAILED   /**< Il piano è fallito. */
 };
+
+class AgentContext;
+
+/** @brief Definizione di una funzione custom per l'utente. */
+using CustomAction = std::function<bool(AgentContext&, const std::vector<Term>&, Substitution&)>;
 
 /**
  * @class AgentContext
@@ -64,6 +70,9 @@ public:
     
     /** @brief Rimuove internamente una credenza esistente. */
     virtual void remove_belief(const std::string& functor, const std::vector<Term>& args) = 0;
+
+    /** @brief Esegue una funzione custom registrata dal programmatore. */
+    virtual bool execute_custom_action(const std::string& name, const std::vector<Term>& args, Substitution& subst) = 0;
 };
 
 } // namespace bdi

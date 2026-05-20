@@ -44,8 +44,4 @@ Sebbene non sia un algoritmo di unificazione pura, è fondamentale nei motori a 
 
 ---
 
-## 6. Scelte Progettuali nel nostro Progetto
-Per il tuo motore BDI abbiamo scelto l'approccio **Union-Find con Path Compression** per i seguenti motivi:
-
----
 *Documentazione generata per la tesi di laurea sul sistema BDI Agent.*
