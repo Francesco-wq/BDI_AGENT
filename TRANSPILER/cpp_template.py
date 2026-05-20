@@ -210,7 +210,7 @@ cpp_main_template = """
 #include <iostream>
 #include <vector>
 #include <unistd.h>
-#include "../cppLibrary/bdi_core.hpp"
+#include "../CPP_LIB/bdi_core.hpp"
 #include "generated_agent_plans.cpp"
 
 int main() {
