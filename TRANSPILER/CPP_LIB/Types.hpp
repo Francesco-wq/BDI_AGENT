@@ -64,32 +64,28 @@ struct Term {
 
 /**
  * @struct UnionFind
- * @brief Struttura Union-Find per l'unificazione efficiente.
+ * @brief Union-Find data structure for efficient term unification.
  *
- * Ogni variabile viene mappata a un intero (il suo "id").
- * I nodi sono organizzati in una foresta; ogni albero rappresenta
- * una classe di equivalenza (cioè un insieme di termini unificati).
- *
- * Operazioni:
- *   - get_or_create : recupera/crea l'id di una variabile   O(1) medio
- *   - find          : trova la radice della classe           O(α(n)) ammortizzato
- *   - unite         : unisce due classi                      O(α(n)) ammortizzato
- *   - resolve       : restituisce il termine legato (se c'è) O(α(n)) ammortizzato
- *   - trail/rollback: annulla le modifiche fatte da un certo punto
+ * The structure maps each variable to an integer identifier and organizes nodes
+ * into a forest where each tree represents an equivalence class of unified
+ * terms. It provides near-constant-time operations thanks to path compression
+ * and union-by-rank, and it supports backtracking via a lightweight trail.
  */
 struct UnionFind {
     struct Node {
-        int  parent;   // indice del nodo padre (-1 = radice)
-        int  rank;     // altezza stimata dell'albero (per union by rank)
-        Term value;    // termine legato a questo nodo (variabile libera se ancora non legato)
+        int  parent;   ///< Index of the parent node (self if root)
+        int  rank;     ///< Approximate tree height for union-by-rank
+        Term value;    ///< Term bound to this node (free variable if unbound)
 
         Node(int id, Term t) : parent(id), rank(0), value(std::move(t)) {}
     };
 
-    std::unordered_map<std::string, int> var_to_id;  // nome variabile -> id nodo
-    std::vector<Node> nodes;                          // tutti i nodi
+    std::unordered_map<std::string, int> var_to_id;  // unordered_map che prende una string e ritorna l'id del nodo
+    std::vector<Node> nodes;                         // vettore dei nodi
 
     // Trail: registra (id_nodo, vecchio_parent, vecchio_rank, vecchio_value)
+    // il trail è una lista di tuple che registrano le modifiche fatte ai nodi
+    // in modo da poterle annullare in caso di fallimento del backtracking
     using TrailEntry = std::tuple<int, int, int, Term>;
     std::vector<TrailEntry> trail;
 
@@ -99,7 +95,11 @@ struct UnionFind {
      */
     int get_or_create(const std::string& name) {
         auto it = var_to_id.find(name);
+
+        // Se esiste la variabile, ritorna il suo id
         if (it != var_to_id.end()) return it->second;
+
+        // Altrimenti crea un nuovo nodo
         int id = static_cast<int>(nodes.size());
         var_to_id[name] = id;
         nodes.emplace_back(id, Term(name, true));
@@ -127,9 +127,10 @@ struct UnionFind {
     void unite(int x, int y) {
         int rx = find(x);
         int ry = find(y);
-        if (rx == ry) return; // già nella stessa classe
-
+        if (rx == ry) return;
+        
         // union by rank: l'albero di rango minore diventa figlio
+        // questo serve a mantenere bilanciato l'albero 
         if (nodes[rx].rank < nodes[ry].rank) std::swap(rx, ry);
 
         // salva lo stato di ry sul trail prima di modificarlo

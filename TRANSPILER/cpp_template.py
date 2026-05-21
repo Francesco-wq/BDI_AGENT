@@ -8,6 +8,8 @@ Questo modulo contiene i template utilizzati per generare:
 """
 
 cpp_plan_template_logic = """
+{# render_literal_internal: renderizza la creazione di un termine, atomico o composto, in modo ricorsivo #}
+{# argomenti passati: lit_var nome della variabile che conterrà il termine, arg termine da renderizzare #}
 {% macro render_literal_internal(lit_var, arg) %}
         std::vector<bdi::Term> {{ lit_var }}_args;
         {% for sub_arg in arg.args %}
@@ -29,6 +31,9 @@ cpp_plan_template_logic = """
         {% endfor %}
 {% endmacro %}
 
+{# render_term: renderizza la creazione di un termine, atomico o composto, in modo ricorsivo #}
+{# argomenti passati: arg termine da renderizzare #}
+{# nota bene: questa macro NON crea una nuova variabile, ma aggiunge il termine alla lista degli argomenti #}
 {% macro render_term(arg) %}
     {% if arg.type == 'variable' %} args.push_back(bdi::find_root(bdi::Term("{{ arg.name }}", true), subst));
     {% elif arg.type == 'string' %} args.push_back(bdi::Term("{{ arg.value }}"));
@@ -45,16 +50,21 @@ cpp_plan_template_logic = """
     {% endif %}
 {% endmacro %}
 
+{# render_term_inline: Genera il codice C++ per istanziare un termine direttamente "in riga". #}
+{# Usato per creare letterali complessi dentro le chiamate, senza dichiarare variabili intermedie. #}
 {% macro render_term_inline(arg) %}
-{% if arg.type == 'variable' %} bdi::Term("{{ arg.name }}", true) 
-{% elif arg.type == 'string' %} bdi::Term("{{ arg.value }}") 
-{% elif arg.type == 'number' %} bdi::Term({{ arg.value }}) 
-{% elif arg.type == 'literal' and arg.args|length == 0 %} bdi::Term("{{ arg.functor }}") 
-{% elif arg.type == 'literal' %} bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_term_inline(sub) }}{{ "," if not loop.last }}{% endfor %} })) 
-{% else %} bdi::Term(bdi::Literal("{{ arg.functor }}", {})) 
-{% endif %}
-
+    {% if arg.type == 'variable' %} bdi::Term("{{ arg.name }}", true) 
+    {% elif arg.type == 'string' %} bdi::Term("{{ arg.value }}") 
+    {% elif arg.type == 'number' %} bdi::Term({{ arg.value }}) 
+    {% elif arg.type == 'literal' and arg.args|length == 0 %} bdi::Term("{{ arg.functor }}") 
+    {% elif arg.type == 'literal' %} bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_term_inline(sub) }}{{ "," if not loop.last }}{% endfor %} })) 
+    {% else %} bdi::Term(bdi::Literal("{{ arg.functor }}", {})) 
+    {% endif %}
 {% endmacro %}
+
+{# render_logic_next: Gestisce l'avanzamento nella valutazione logica (Backtracking e concatenazione). #}
+{# Se siamo all'interno di un operazione AND (es. A & B), passa alla valutazione di B. #}
+{# Se abbiamo finito, salva i legami delle variabili trovati e restituisce true (contesto soddisfatto). #}
 {% macro render_logic_next(expr, indent) %}
     {% if expr._parent_and %}
         {{ render_logic(expr._parent_and.right, indent) }}
@@ -63,6 +73,9 @@ cpp_plan_template_logic = """
     {% endif %}
 {% endmacro %}
 
+{# render_logic: Il motore di valutazione del contesto (Pre-condizioni del piano). #}
+{# Traduce in C++ le espressioni AgentSpeak: query alla memoria (belief_check), AND, NOT, e comparazioni (>, <, ==). #}
+{# Crea cicli annidati per esplorare tutte le possibili combinazioni di variabili (Backtracking logico). #}
 {% macro render_logic(expr, indent="") %}
 {
     {% if expr.type == 'belief_check' %}
