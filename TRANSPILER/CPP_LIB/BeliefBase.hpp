@@ -73,6 +73,7 @@ public:
     void remove(const Literal& target_literal) {
         auto range = facts.equal_range(target_literal.functor);
         for (auto it = range.first; it != range.second; ) {
+
             // Creo e uso un dizionario vuoto provvisorio 
             // per far avvenire l'unificazione con il letterale dato 
             // in input, in questo modo tengo separati i letterali 

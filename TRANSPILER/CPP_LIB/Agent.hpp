@@ -82,7 +82,7 @@ public:
      */
     BeliefBase& getBeliefBase() { return belief_base; }
 
-    /** @brief Registra una funzione custom associandola a un funtore (es. ".somma"). */
+    /** @brief Registra una funzione custom associandola a un funtore. */
     void registerCustomAction(const std::string& action_name, CustomAction action) {
         custom_actions[action_name] = std::move(action);
     }

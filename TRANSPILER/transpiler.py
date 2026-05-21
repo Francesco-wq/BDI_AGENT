@@ -66,7 +66,6 @@ class AgentSpeakToData(Transformer):
                 args.append(m) 
             elif m is not None:
                 args.append({"type": "literal", "functor": str(m), "args": [], "annotations": []})
-        
         return {"type": "literal", "functor": functor, "args": args, "annotations": annots}
 
     def trigger(self, matches):
@@ -216,7 +215,7 @@ def compile_mas(file_paths):
     with open(os.path.join(output_dir, "generated_agent_plans.cpp"), "w") as f:
         # Si scrive l'intestazione del file C++ (le librerie di base che gli serviranno)
         f.write("#include <iostream>\n")
-        f.write("#include \"../cppLibrary/bdi_core.hpp\"\n\n")
+        f.write("#include \"../CPP_LIB/bdi_core.hpp\"\n\n")
         
         # Carica il "modello" (template) per i piani
         # Un template è come un modulo cartaceo pre-stampato con degli spazi vuoti da riempire

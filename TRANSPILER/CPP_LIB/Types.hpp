@@ -72,7 +72,7 @@ struct UnionFind {
     std::unordered_map<std::string, int> var_to_id;  // unordered_map che prende una string e ritorna l'id del nodo
     std::vector<Node> nodes;                         // vettore dei nodi
 
-    // Trail: registra (id_nodo, vecchio_parent, vecchio_rank, vecchio_value)
+    // Trail: registra (id_nodo, parent, vecchio_rank, vecchio_value)
     // il trail è una lista di tuple che registrano le modifiche fatte ai nodi
     // in modo da poterle annullare in caso di fallimento del backtracking
     using TrailEntry = std::tuple<int, int, int, Term>;

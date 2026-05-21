@@ -71,4 +71,3 @@ Nei sistemi multi-agente, gli agenti devono prendere decisioni in tempo reale. L
 3.  Il sistema sia scalabile anche con migliaia di credenze.
 
 ---
-*Documentazione prodotta per l'approfondimento tecnico della tesi sul sistema BDI Agent.*

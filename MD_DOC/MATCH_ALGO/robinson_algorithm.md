@@ -96,4 +96,3 @@ Unifichiamo $P(x, g(x))$ con $P(y, y)$:
 Sebbene l'algoritmo di Robinson sia concettualmente perfetto, la sua inefficienza computazionale ha portato allo sviluppo di algoritmi basati su grafi e **Union-Find** (come quello di Martelli-Montanari), che evitano la riscrittura continua dei termini e raggiungono una complessità quasi-lineare.
 
 ---
-*Documentazione prodotta per l'approfondimento teorico della tesi.*

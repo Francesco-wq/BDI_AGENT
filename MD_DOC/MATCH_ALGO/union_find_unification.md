@@ -40,4 +40,3 @@ L'algoritmo è integrato direttamente nella struct `bdi::Term` e viene utilizzat
 - L'estrazione di dati tramite query alla Belief Base.
 
 ---
-*Parte della documentazione tecnica per il sistema BDI Agent.*

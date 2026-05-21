@@ -184,7 +184,8 @@ public:
                     } else {
                         if (!ctx.execute_custom_action("{{ step.functor }}", args, subst)) {
                             return bdi::ExecutionStatus::FAILED;
-                        }                    }
+                        }                    
+                    }
                     current_step = {{ loop.index }};
                     return bdi::ExecutionStatus::RUNNING;
 

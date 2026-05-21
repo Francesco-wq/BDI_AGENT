@@ -44,4 +44,3 @@ Sebbene non sia un algoritmo di unificazione pura, è fondamentale nei motori a 
 
 ---
 
-*Documentazione generata per la tesi di laurea sul sistema BDI Agent.*
