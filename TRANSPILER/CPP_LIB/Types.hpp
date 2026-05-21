@@ -53,24 +53,13 @@ struct Term {
     const Literal&           get_literal() const { return *std::get<std::shared_ptr<Literal>>(term_value); }
 
     double      as_double() const { return type == NUMBER ? std::get<double>(term_value) : 0.0; }
-    std::string as_string() const {
-        return (type == STRING || type == VARIABLE) ? std::get<std::string>(term_value) : "";
-    }
+    std::string as_string() const { return (type == STRING || type == VARIABLE) ? std::get<std::string>(term_value) : ""; }
 
     std::string to_string() const;
     bool operator==(const Term& other) const;
     bool operator!=(const Term& other) const { return !(*this == other); }
 };
 
-/**
- * @struct UnionFind
- * @brief Union-Find data structure for efficient term unification.
- *
- * The structure maps each variable to an integer identifier and organizes nodes
- * into a forest where each tree represents an equivalence class of unified
- * terms. It provides near-constant-time operations thanks to path compression
- * and union-by-rank, and it supports backtracking via a lightweight trail.
- */
 struct UnionFind {
     struct Node {
         int  parent;   ///< Index of the parent node (self if root)

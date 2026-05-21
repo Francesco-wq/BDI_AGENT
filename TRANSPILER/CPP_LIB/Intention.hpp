@@ -24,11 +24,11 @@ class Agent; // Dichiarazione preventiva per evitare inclusione circolare
  */
 class Intention : public AgentContext {
 private:
-    std::string agent_name;      /**< Nome dell'agente proprietario. */
-    std::unique_ptr<Plan> plan;  /**< Il codice del piano in esecuzione. */
-    Agent* owner;                /**< Puntatore all'agente per l'accesso a BB e coda eventi. */
-    bool action_started = false;   /**< Stato interno per la gestione delle azioni asincrone. */
-    bool action_completed = false; /**< Stato interno per la gestione delle azioni asincrone. */
+    std::string agent_name;       /**< Nome dell'agente proprietario. */
+    std::unique_ptr<Plan> plan;   /**< Il codice del piano in esecuzione. */
+    Agent* owner;                 /**< Puntatore all'agente per l'accesso a BB e coda eventi. */
+    bool action_started = false;  /**< Stato interno per la gestione delle azioni asincrone. */
+    bool action_completed = false;/**< Stato interno per la gestione delle azioni asincrone. */
 
 public:
     /** @var subst Lo stack delle variabili locali a questa intenzione. */
