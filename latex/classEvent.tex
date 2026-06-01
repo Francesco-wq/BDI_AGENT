@@ -1,0 +1,64 @@
+\doxysection{Event Class Reference}
+\hypertarget{classEvent}{}\label{classEvent}\index{Event@{Event}}
+
+
+Represents an event generated within the BDI architecture.  
+
+
+
+
+{\ttfamily \#include $<$Event.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEvent_af1878f8284de616f217f58775fc9cbbc}{Event}} (Event\+Type event\+Type, std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ action)
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{classEvent}{Event} object. \end{DoxyCompactList}\item 
+Event\+Type \mbox{\hyperlink{classEvent_a101ed9ca90b93470ac94a568e235a7d4}{Get\+Event\+Type}} () const
+\begin{DoxyCompactList}\small\item\em Gets the type of the event. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents an event generated within the BDI architecture. 
+
+An event consists of an Event\+Type and an associated \doxylink{classAction}{Action}. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classEvent_af1878f8284de616f217f58775fc9cbbc}\label{classEvent_af1878f8284de616f217f58775fc9cbbc} 
+\index{Event@{Event}!Event@{Event}}
+\index{Event@{Event}!Event@{Event}}
+\doxysubsubsection{\texorpdfstring{Event()}{Event()}}
+{\footnotesize\ttfamily Event\+::\+Event (\begin{DoxyParamCaption}\item[{Event\+Type}]{event\+Type,  }\item[{std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$}]{action }\end{DoxyParamCaption})}
+
+
+
+Constructs a new \doxylink{classEvent}{Event} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event\+Type} & The type of the event. \\
+\hline
+{\em action} & A shared pointer to the action associated with this event. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEvent_a101ed9ca90b93470ac94a568e235a7d4}\label{classEvent_a101ed9ca90b93470ac94a568e235a7d4} 
+\index{Event@{Event}!GetEventType@{GetEventType}}
+\index{GetEventType@{GetEventType}!Event@{Event}}
+\doxysubsubsection{\texorpdfstring{GetEventType()}{GetEventType()}}
+{\footnotesize\ttfamily Event\+Type Event\+::\+Get\+Event\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the type of the event. 
+
+\begin{DoxyReturn}{Returns}
+Event\+Type The event type. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+cpp\+Library/\+Agent/\+Event/Event.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,77 @@
+\doxysection{Action.\+h}
+\hypertarget{Action_8h_source}{}\label{Action_8h_source}\index{cppLibrary/Agent/Action/Action.h@{cppLibrary/Agent/Action/Action.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <SWI-\/cpp2.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAgent}{Agent}};\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classFact}{Fact}};\ \ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlan}{Plan}};\ \ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEvent}{Event}};\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAction}{Action}}\ :\ \textcolor{keyword}{public}\ std::enable\_shared\_from\_this<Action>\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{classAction_a05f9159240060ec89f97ac8d41c222ac}{Action}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ :\ \mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00025\ \ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classAction_abfc040fdc62410622a0e3835a713740f}{\string~Action}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{virtual}\ std::shared\_ptr<Event>\ \mbox{\hyperlink{classAction_a531dbe58222461d8a72bee3d3d223771}{Execute}}()\ =\ 0;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_adeb9034ddbfd1e9b6a1ba0c3ed6a70d5}{GetAgent}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}};\ \}}
+\DoxyCodeLine{00044\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}};\ }
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAddFact}{AddFact}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00053\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00060\ \ \ \ \ \mbox{\hyperlink{classAddFact_afd92d504f22d2c738207b691eb8da92e}{AddFact}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}},\ \mbox{\hyperlink{classFact}{Fact}}*\ fact)\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}}),\ fact(fact)\ \{\}}
+\DoxyCodeLine{00061\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classAddFact_a7da058b259001cfe7cb1884ed29bd73f}{Execute}}();}
+\DoxyCodeLine{00062\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00063\ \ \ \ \ \mbox{\hyperlink{classFact}{Fact}}*\ fact;\ }
+\DoxyCodeLine{00064\ \};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDelFact}{DelFact}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00071\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{classDelFact_abcd46feefdffa1fb815afbe532cab77c}{DelFact}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}},\ \mbox{\hyperlink{classFact}{Fact}}*\ fact)\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}}),\ fact(fact)\{\}}
+\DoxyCodeLine{00079\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classDelFact_a8c186135227917ea8d3407dd53aab563}{Execute}}();}
+\DoxyCodeLine{00080\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00081\ \ \ \ \ \mbox{\hyperlink{classFact}{Fact}}*\ fact;\ }
+\DoxyCodeLine{00082\ \};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAddGoal}{AddGoal}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00089\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{classAddGoal_a221086b32d3a6c77a18f109a34be4aed}{AddGoal}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}},\ \mbox{\hyperlink{classPlan}{Plan}}*\ plan)\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00097\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classAddGoal_afb5cb0c89e13d6ab3e5a4641784a48ca}{Execute}}();}
+\DoxyCodeLine{00098\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00099\ \ \ \ \ \mbox{\hyperlink{classPlan}{Plan}}*\ plan;\ }
+\DoxyCodeLine{00100\ \};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDelGoal}{DelGoal}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00107\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00114\ \ \ \ \ \mbox{\hyperlink{classDelGoal_a9e750ddb2a2c349a343a09e066a4cbf7}{DelGoal}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}},\ \mbox{\hyperlink{classPlan}{Plan}}*\ plan)\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00115\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classDelGoal_a456e2b7c96938f39be256e7815cd7423}{Execute}}();}
+\DoxyCodeLine{00116\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{classPlan}{Plan}}*\ plan;\ }
+\DoxyCodeLine{00118\ \};}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00124\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTestGoal}{TestGoal}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00125\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00131\ \ \ \ \ \mbox{\hyperlink{classTestGoal_a7a60c6ec9cd10b4dafb966ed27e3f3b7}{TestGoal}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00132\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classTestGoal_ac3b9b00bfd8e8706f22c2fbc9cb9ba2c}{Execute}}();}
+\DoxyCodeLine{00133\ \};}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00139\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classExcIntAction}{ExcIntAction}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00140\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00146\ \ \ \ \ \mbox{\hyperlink{classExcIntAction_a04c6095b88d61fc13bf4a6b147cbf68a}{ExcIntAction}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00147\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classExcIntAction_a1d4527c5090c5390e2f267e49b3c70a6}{Execute}}();}
+\DoxyCodeLine{00148\ \};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00154\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classExcExtAction}{ExcExtAction}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00155\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00161\ \ \ \ \ \mbox{\hyperlink{classExcExtAction_aae76cd45d57c8b3c237c779e8d1dcef2}{ExcExtAction}}(\mbox{\hyperlink{classAgent}{Agent}}\ *\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ :\ \mbox{\hyperlink{classAction}{Action}}(\mbox{\hyperlink{classAction_a4568d1e31a6831f12edbafd5ae709295}{agente}})\ \{\}}
+\DoxyCodeLine{00162\ \ \ \ \ std::shared\_ptr<Event>\ \mbox{\hyperlink{classExcExtAction_a3268aea75b11453cef3aa2caf0f43a1d}{Execute}}();}
+\DoxyCodeLine{00163\ \};}
+
+\end{DoxyCode}
