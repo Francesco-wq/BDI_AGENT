@@ -1,15 +1,16 @@
-\doxysection{transpiler\+\_\+python/cpp\+Library/\+Types.hpp File Reference}
-\hypertarget{Types_8hpp}{}\label{Types_8hpp}\index{transpiler\_python/cppLibrary/Types.hpp@{transpiler\_python/cppLibrary/Types.hpp}}
+\doxysection{TRANSPILER/\+CPP\+\_\+\+LIB/\+Types.hpp File Reference}
+\hypertarget{Types_8hpp}{}\label{Types_8hpp}\index{TRANSPILER/CPP\_LIB/Types.hpp@{TRANSPILER/CPP\_LIB/Types.hpp}}
 
 
-Definizioni dei tipi base per la logica BDI.  
+Definizioni dei tipi base per la logica dell\textquotesingle{}agente (Il suo Vocabolario).  
 
 
 {\ttfamily \#include $<$string$>$}\newline
 {\ttfamily \#include $<$vector$>$}\newline
-{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
 {\ttfamily \#include $<$variant$>$}\newline
-{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
 Include dependency graph for Types.\+hpp\+:
 \nopagebreak
 \begin{figure}[H]
@@ -30,49 +31,63 @@ This graph shows which files directly or indirectly include this file\+:
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structbdi_1_1Term}{bdi\+::\+Term}}
-\begin{DoxyCompactList}\small\item\em Rappresenta un termine logico nel sistema BDI. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Il mattoncino base del ragionamento. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structbdi_1_1UnionFind}{bdi\+::\+Union\+Find}}
+\item 
+struct \mbox{\hyperlink{structbdi_1_1UnionFind_1_1Node}{bdi\+::\+Union\+Find\+::\+Node}}
+\item 
 struct \mbox{\hyperlink{structbdi_1_1Literal}{bdi\+::\+Literal}}
-\begin{DoxyCompactList}\small\item\em Rappresenta un letterale logico\+: funtore(argomenti)\mbox{[}annotazioni\mbox{]}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Typedefs}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}\label{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3} 
-using {\bfseries bdi\+::\+Substitution} = std\+::map$<$ std\+::string, \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$
-\begin{DoxyCompactList}\small\item\em Tipo alias per rappresentare una mappa di sostituzione (Variable Name -\/\texorpdfstring{$>$}{>} Value). \end{DoxyCompactList}\end{DoxyCompactItemize}
+using \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} = \mbox{\hyperlink{structbdi_1_1UnionFind}{Union\+Find}}
+\begin{DoxyCompactList}\small\item\em Substitution è ora un alias per \doxylink{structbdi_1_1UnionFind}{Union\+Find}. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-bool \mbox{\hyperlink{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32}{bdi\+::unify}} (const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t1, const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t2, \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&subst)
-\begin{DoxyCompactList}\small\item\em Algoritmo di unificazione ricorsiva. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\Hypertarget{Types_8hpp_abb2703264a7ed52579b3e687a476aa85}\label{Types_8hpp_abb2703264a7ed52579b3e687a476aa85} 
+\mbox{\hyperlink{structbdi_1_1Term}{Term}} {\bfseries bdi\+::find\+\_\+root} (const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&uf)
+\begin{DoxyCompactList}\small\item\em Segue il filo rosso delle variabili fino al valore finale. Ora delega semplicemente alla struttura Union-\/\+Find. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{Types_8hpp_a19486652b56b5f294c442b6b2edce91a}{bdi\+::unify}} (\mbox{\hyperlink{structbdi_1_1Term}{Term}} t1, \mbox{\hyperlink{structbdi_1_1Term}{Term}} t2, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&uf)
+\begin{DoxyCompactList}\small\item\em Unificazione Union-\/\+Find tra due termini. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Definizioni dei tipi base per la logica BDI. 
+Definizioni dei tipi base per la logica dell\textquotesingle{}agente (Il suo Vocabolario). 
 
-Questo file definisce le strutture dati fondamentali come Termini, Letterali e il motore di unificazione necessario per il ragionamento simbolico. 
+Rispetto alla versione originale, l\textquotesingle{}unificazione è stata riscritta usando una struttura Union-\/\+Find con\+:
+\begin{DoxyItemize}
+\item path compression in find()
+\item union by rank in unite()
+\item unordered\+\_\+map per lookup O(1) medio invece di O(log n)
+\item trailing per il rollback (niente copie intere della mappa)
+\end{DoxyItemize}
+
+Attenzione\+: l\textquotesingle{}occur check rimane volutamente assente per le stesse ragioni di performance della versione originale. 
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}\label{Types_8hpp_ae607b0252f0024e2928840dca6ca2990} 
+\index{Types.hpp@{Types.hpp}!Substitution@{Substitution}}
+\index{Substitution@{Substitution}!Types.hpp@{Types.hpp}}
+\doxysubsubsection{\texorpdfstring{Substitution}{Substitution}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} = typedef Union\+Find}
+
+
+
+Substitution è ora un alias per Union\+Find. 
+
+Tutto il codice che usava {\ttfamily Substitution} (Belief\+Base, Plan, ecc.) continua a funzionare senza modifiche\+: basta aggiornare questo alias. 
 
 \doxysubsection{Function Documentation}
-\Hypertarget{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32}\label{Types_8hpp_a1bd7b9fa454e25e3696a0eb067e13d32} 
+\Hypertarget{Types_8hpp_a19486652b56b5f294c442b6b2edce91a}\label{Types_8hpp_a19486652b56b5f294c442b6b2edce91a} 
 \index{Types.hpp@{Types.hpp}!unify@{unify}}
 \index{unify@{unify}!Types.hpp@{Types.hpp}}
 \doxysubsubsection{\texorpdfstring{unify()}{unify()}}
-{\footnotesize\ttfamily bool bdi\+::unify (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&}]{t1,  }\item[{const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&}]{t2,  }\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+{\footnotesize\ttfamily bool bdi\+::unify (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structbdi_1_1Term}{Term}}}]{t1,  }\item[{\mbox{\hyperlink{structbdi_1_1Term}{Term}}}]{t2,  }\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&}]{uf }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
-Algoritmo di unificazione ricorsiva. 
+Unificazione Union-\/\+Find tra due termini. 
 
-Tenta di rendere uguali due termini aggiornando la mappa delle sostituzioni. Gestisce variabili libere, costanti e liste annidate.
-
-
-\begin{DoxyParams}{Parameters}
-{\em t1} & Primo termine. \\
-\hline
-{\em t2} & Secondo termine. \\
-\hline
-{\em subst} & Mappa delle sostituzioni (verrà aggiornata in caso di successo). \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-true Se l\textquotesingle{}unificazione ha avuto successo, false altrimenti. 
-\end{DoxyReturn}
+Regole implementate\+: DELETE — t1 == t2 → true ELIMINATE — t1 è variabile libera → lega t1 a t2 ORIENT — t2 è variabile libera → lega t2 a t1 CONFLICT — tipi o funtori diversi → false DECOMPOSE — lista o composto → ricorsione sugli argomenti 

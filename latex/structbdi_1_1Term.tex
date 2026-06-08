@@ -2,7 +2,7 @@
 \hypertarget{structbdi_1_1Term}{}\label{structbdi_1_1Term}\index{bdi::Term@{bdi::Term}}
 
 
-Rappresenta un termine logico nel sistema BDI.  
+Il mattoncino base del ragionamento.  
 
 
 
@@ -12,101 +12,84 @@ Rappresenta un termine logico nel sistema BDI.
 \doxysubsubsection*{Public Types}
 \begin{DoxyCompactItemize}
 \item 
-enum \mbox{\hyperlink{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b}{Type}} \{ {\bfseries STRING}
+\Hypertarget{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b}\label{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b} 
+enum {\bfseries Type} \{ \newline
+{\bfseries STRING}
 , {\bfseries NUMBER}
 , {\bfseries VARIABLE}
 , {\bfseries LIST}
+, \newline
+{\bfseries COMPOUND}
  \}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{structbdi_1_1Term_a41918786bb221a0ceda4cbd6c088934a}\label{structbdi_1_1Term_a41918786bb221a0ceda4cbd6c088934a} 
-{\bfseries Term} ()
-\begin{DoxyCompactList}\small\item\em Costruttore di default (crea una stringa vuota). \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structbdi_1_1Term_ad9aca74ef02d53b09ad4aba55aabef47}{Term}} (std\+::string s, bool is\+\_\+var=false)
-\begin{DoxyCompactList}\small\item\em Costruttore per stringhe o variabili. \end{DoxyCompactList}\item 
+\Hypertarget{structbdi_1_1Term_ad9aca74ef02d53b09ad4aba55aabef47}\label{structbdi_1_1Term_ad9aca74ef02d53b09ad4aba55aabef47} 
+{\bfseries Term} (std\+::string s, bool is\+\_\+var=false)
+\item 
 \Hypertarget{structbdi_1_1Term_a67c845d5b1242907e2a78259c04f1f90}\label{structbdi_1_1Term_a67c845d5b1242907e2a78259c04f1f90} 
 {\bfseries Term} (double n)
-\begin{DoxyCompactList}\small\item\em Costruttore per valori numerici. \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a8e420528e0dea8642179502ee503cb3b}\label{structbdi_1_1Term_a8e420528e0dea8642179502ee503cb3b} 
 {\bfseries Term} (const char \texorpdfstring{$\ast$}{*}s)
-\begin{DoxyCompactList}\small\item\em Costruttore per costanti stringa letterali. \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_acd0daf871c1a30b4a3d327b47e9aaf97}\label{structbdi_1_1Term_acd0daf871c1a30b4a3d327b47e9aaf97} 
 {\bfseries Term} (std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ l)
-\begin{DoxyCompactList}\small\item\em Costruttore per liste di termini. \end{DoxyCompactList}\item 
+\item 
+\Hypertarget{structbdi_1_1Term_a711e55e81c983a9d00c888bdb46e2532}\label{structbdi_1_1Term_a711e55e81c983a9d00c888bdb46e2532} 
+{\bfseries Term} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&lit)
+\item 
 \Hypertarget{structbdi_1_1Term_ad8cb1301750174a22854781a95b54d0b}\label{structbdi_1_1Term_ad8cb1301750174a22854781a95b54d0b} 
 bool {\bfseries is\+\_\+variable} () const
-\begin{DoxyCompactList}\small\item\em Verifica se il termine è una variabile. \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a4d879fe5ed3fb91b747e2b7d77d91f44}\label{structbdi_1_1Term_a4d879fe5ed3fb91b747e2b7d77d91f44} 
 bool {\bfseries is\+\_\+list} () const
-\begin{DoxyCompactList}\small\item\em Verifica se il termine è una lista. \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a2aec592216c7f4e544891f18db8e5503}\label{structbdi_1_1Term_a2aec592216c7f4e544891f18db8e5503} 
 bool {\bfseries is\+\_\+number} () const
-\begin{DoxyCompactList}\small\item\em Verifica se il termine è un numero. \end{DoxyCompactList}\item 
+\item 
+\Hypertarget{structbdi_1_1Term_a31254037e408b3c991526e064c57f0f9}\label{structbdi_1_1Term_a31254037e408b3c991526e064c57f0f9} 
+bool {\bfseries is\+\_\+compound} () const
+\item 
 \Hypertarget{structbdi_1_1Term_af73dfdcb194ef736ec3de19973f37f27}\label{structbdi_1_1Term_af73dfdcb194ef736ec3de19973f37f27} 
 std\+::string {\bfseries get\+\_\+name} () const
-\begin{DoxyCompactList}\small\item\em Restituisce il nome della variabile (valido solo se type == VARIABLE). \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a7d70d5d6f8cc5c5ccdad863eaf64f788}\label{structbdi_1_1Term_a7d70d5d6f8cc5c5ccdad863eaf64f788} 
 const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \& {\bfseries get\+\_\+list} () const
-\begin{DoxyCompactList}\small\item\em Restituisce la lista di termini (valido solo se type == LIST). \end{DoxyCompactList}\item 
+\item 
+\Hypertarget{structbdi_1_1Term_ae2cfc506d367041d27e33bb698499fb0}\label{structbdi_1_1Term_ae2cfc506d367041d27e33bb698499fb0} 
+const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \& {\bfseries get\+\_\+literal} () const
+\item 
 \Hypertarget{structbdi_1_1Term_a13e6284a65a2506785c39b689d03f5c9}\label{structbdi_1_1Term_a13e6284a65a2506785c39b689d03f5c9} 
 double {\bfseries as\+\_\+double} () const
-\begin{DoxyCompactList}\small\item\em Converte in double (restituisce 0.\+0 se non è un numero). \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a604732d74c4b4a253b2abfed989d5080}\label{structbdi_1_1Term_a604732d74c4b4a253b2abfed989d5080} 
 std\+::string {\bfseries as\+\_\+string} () const
-\begin{DoxyCompactList}\small\item\em Converte in stringa (restituisce "{}"{} se non è una stringa). \end{DoxyCompactList}\item 
+\item 
+\Hypertarget{structbdi_1_1Term_a0337ad57591f6a83c0644633ee1a3131}\label{structbdi_1_1Term_a0337ad57591f6a83c0644633ee1a3131} 
+std\+::string {\bfseries to\+\_\+string} () const
+\item 
 \Hypertarget{structbdi_1_1Term_aa3f688b8fc49f15257796deac636c59a}\label{structbdi_1_1Term_aa3f688b8fc49f15257796deac636c59a} 
 bool {\bfseries operator==} (const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&other) const
-\begin{DoxyCompactList}\small\item\em Operatore di uguaglianza strutturale. \end{DoxyCompactList}\item 
+\item 
 \Hypertarget{structbdi_1_1Term_a0cb26c26b4f0dae4b92ade3f46cd73b3}\label{structbdi_1_1Term_a0cb26c26b4f0dae4b92ade3f46cd73b3} 
 bool {\bfseries operator!=} (const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&other) const
-\begin{DoxyCompactList}\small\item\em Operatore di disuguaglianza strutturale. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{structbdi_1_1Term_acc2591801e3b58f1f79846fcb26ffa52}\label{structbdi_1_1Term_acc2591801e3b58f1f79846fcb26ffa52} 
-enum \mbox{\hyperlink{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b}{bdi\+::\+Term\+::\+Type}} {\bfseries type}
+enum bdi\+::\+Term\+::\+Type {\bfseries type}
 \item 
-\Hypertarget{structbdi_1_1Term_a001eed46504589427cd06210413c22a5}\label{structbdi_1_1Term_a001eed46504589427cd06210413c22a5} 
-std\+::variant$<$ std\+::string, double, std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ $>$ {\bfseries value}
+\Hypertarget{structbdi_1_1Term_a8c6357bc8f92d36ffb8257aafaad522f}\label{structbdi_1_1Term_a8c6357bc8f92d36ffb8257aafaad522f} 
+std\+::variant$<$ std\+::string, double, std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$, std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} $>$ $>$ {\bfseries term\+\_\+value}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Rappresenta un termine logico nel sistema BDI. 
-
-Un termine può essere una stringa costante, un numero, una variabile (usata per l\textquotesingle{}unificazione) o una lista ricorsiva di altri termini. 
-
-\doxysubsection{Member Enumeration Documentation}
-\Hypertarget{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b}\label{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b} 
-\index{bdi::Term@{bdi::Term}!Type@{Type}}
-\index{Type@{Type}!bdi::Term@{bdi::Term}}
-\doxysubsubsection{\texorpdfstring{Type}{Type}}
-{\footnotesize\ttfamily enum \mbox{\hyperlink{structbdi_1_1Term_a837f198b67a0983b4c4d2327e676104b}{bdi\+::\+Term\+::\+Type}}}
-
-Specifica il tipo di dato contenuto nel termine. 
-
-\doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{structbdi_1_1Term_ad9aca74ef02d53b09ad4aba55aabef47}\label{structbdi_1_1Term_ad9aca74ef02d53b09ad4aba55aabef47} 
-\index{bdi::Term@{bdi::Term}!Term@{Term}}
-\index{Term@{Term}!bdi::Term@{bdi::Term}}
-\doxysubsubsection{\texorpdfstring{Term()}{Term()}}
-{\footnotesize\ttfamily bdi\+::\+Term\+::\+Term (\begin{DoxyParamCaption}\item[{std\+::string}]{s,  }\item[{bool}]{is\+\_\+var = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
-
-
-
-Costruttore per stringhe o variabili. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em s} & Il valore testuale o il nome della variabile. \\
-\hline
-{\em is\+\_\+var} & Se true, il termine viene trattato come variabile logica. \\
-\hline
-\end{DoxyParams}
-
+Il mattoncino base del ragionamento. 
 
 The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Types_8hpp}{Types.\+hpp}}\end{DoxyCompactItemize}
+TRANSPILER/\+CPP\+\_\+\+LIB/\mbox{\hyperlink{Types_8hpp}{Types.\+hpp}}\end{DoxyCompactItemize}

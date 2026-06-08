@@ -1,14 +1,14 @@
 \doxysection{Plan.\+hpp}
-\hypertarget{Plan_8hpp_source}{}\label{Plan_8hpp_source}\index{transpiler\_python/cppLibrary/Plan.hpp@{transpiler\_python/cppLibrary/Plan.hpp}}
+\hypertarget{Plan_8hpp_source}{}\label{Plan_8hpp_source}\index{TRANSPILER/CPP\_LIB/Plan.hpp@{TRANSPILER/CPP\_LIB/Plan.hpp}}
 \mbox{\hyperlink{Plan_8hpp}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ }
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ BDI\_PLAN\_HPP}}
 \DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BDI\_PLAN\_HPP}}
 \DoxyCodeLine{00008\ }
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{AgentContext_8hpp}{AgentContext.hpp}}"{}}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{BeliefBase_8hpp}{BeliefBase.hpp}}"{}}}
-\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{AgentContext_8hpp}{AgentContext.hpp}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{BeliefBase_8hpp}{BeliefBase.hpp}}"{}}}
 \DoxyCodeLine{00012\ }
 \DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }bdi\ \{}
 \DoxyCodeLine{00014\ }
@@ -16,11 +16,11 @@
 \DoxyCodeLine{00023\ \textcolor{keyword}{public}:}
 \DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classbdi_1_1Plan}{\string~Plan}}()\ =\ \textcolor{keywordflow}{default};}
 \DoxyCodeLine{00025\ }
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d}{match}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Event}{Event}}\&\ event,\ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}\&\ subst)\ =\ 0;}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d}{match}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Event}{Event}}\&\ event,\ \mbox{\hyperlink{structbdi_1_1UnionFind}{Substitution}}\&\ subst)\ =\ 0;}
 \DoxyCodeLine{00033\ }
-\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9}{check\_context}}(\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}\&\ subst,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classbdi_1_1BeliefBase}{BeliefBase}}\&\ bb)\ =\ 0;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9}{check\_context}}(\mbox{\hyperlink{structbdi_1_1UnionFind}{Substitution}}\&\ subst,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classbdi_1_1BeliefBase}{BeliefBase}}\&\ bb)\ =\ 0;}
 \DoxyCodeLine{00041\ }
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{ExecutionStatus}}\ \mbox{\hyperlink{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd}{execute\_step}}(\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}\&\ subst,\ \mbox{\hyperlink{classbdi_1_1AgentContext}{AgentContext}}\&\ ctx)\ =\ 0;}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{ExecutionStatus}}\ \mbox{\hyperlink{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd}{execute\_step}}(\mbox{\hyperlink{structbdi_1_1UnionFind}{Substitution}}\&\ subst,\ \mbox{\hyperlink{classbdi_1_1AgentContext}{AgentContext}}\&\ ctx)\ =\ 0;}
 \DoxyCodeLine{00049\ }
 \DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<Plan>\ \mbox{\hyperlink{classbdi_1_1Plan_a4b2edaee6645a39245d374bb58f0232d}{clone}}()\ \textcolor{keyword}{const}\ =\ 0;}
 \DoxyCodeLine{00052\ \};}

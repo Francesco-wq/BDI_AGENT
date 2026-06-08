@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>VESNA PRO C++: transpiler_python/cppLibrary/Types.hpp Source File</title>
+<title>VESNA PRO C++: TRANSPILER/CPP_LIB/Types.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -74,7 +74,7 @@ $(document).ready(function() { init_codefold(0); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_b4b90ecd1a35fa95229d34e7c1413b94.html">transpiler_python</a></li><li class="navelem"><a class="el" href="dir_bbd2d74739f28d562d6e2832bba70682.html">cppLibrary</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_7d6a4cb1046015bfe515323edd429ec7.html">TRANSPILER</a></li><li class="navelem"><a class="el" href="dir_1197219dc0773a1a168c2b06b42b966b.html">CPP_LIB</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -82,162 +82,389 @@ $(document).ready(function() { init_codefold(0); });
 </div><!--header-->
 <div class="contents">
 <a href="Types_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef BDI_TYPES_HPP</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define BDI_TYPES_HPP</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;map&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;variant&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>bdi {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html">   27</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a837f198b67a0983b4c4d2327e676104b">   29</a></span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="structbdi_1_1Term.html#a837f198b67a0983b4c4d2327e676104b">Type</a> { STRING, NUMBER, VARIABLE, LIST } type;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::variant&lt;std::string, double, std::vector&lt;Term&gt;&gt; value;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a41918786bb221a0ceda4cbd6c088934a">   35</a></span>    <a class="code hl_function" href="structbdi_1_1Term.html#a41918786bb221a0ceda4cbd6c088934a">Term</a>() : type(STRING), value(<span class="stringliteral">&quot;&quot;</span>) {}</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#ad9aca74ef02d53b09ad4aba55aabef47">   42</a></span>    <a class="code hl_function" href="structbdi_1_1Term.html#ad9aca74ef02d53b09ad4aba55aabef47">Term</a>(std::string s, <span class="keywordtype">bool</span> is_var = <span class="keyword">false</span>) : type(is_var ? VARIABLE : STRING), value(std::move(s)) {}</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a67c845d5b1242907e2a78259c04f1f90">   45</a></span>    <a class="code hl_function" href="structbdi_1_1Term.html#a67c845d5b1242907e2a78259c04f1f90">Term</a>(<span class="keywordtype">double</span> n) : type(NUMBER), value(n) {}</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a8e420528e0dea8642179502ee503cb3b">   48</a></span>    <a class="code hl_function" href="structbdi_1_1Term.html#a8e420528e0dea8642179502ee503cb3b">Term</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* s) : type(STRING), value(std::string(s)) {}</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#acd0daf871c1a30b4a3d327b47e9aaf97">   51</a></span>    <a class="code hl_function" href="structbdi_1_1Term.html#acd0daf871c1a30b4a3d327b47e9aaf97">Term</a>(std::vector&lt;Term&gt; l) : type(LIST), value(std::move(l)) {}</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#ad8cb1301750174a22854781a95b54d0b">   54</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Term.html#ad8cb1301750174a22854781a95b54d0b">is_variable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == VARIABLE; }</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a4d879fe5ed3fb91b747e2b7d77d91f44">   56</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Term.html#a4d879fe5ed3fb91b747e2b7d77d91f44">is_list</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == LIST; }</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a2aec592216c7f4e544891f18db8e5503">   58</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Term.html#a2aec592216c7f4e544891f18db8e5503">is_number</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == NUMBER; }</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#af73dfdcb194ef736ec3de19973f37f27">   61</a></span>    std::string <a class="code hl_function" href="structbdi_1_1Term.html#af73dfdcb194ef736ec3de19973f37f27">get_name</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> std::get&lt;std::string&gt;(value); }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a7d70d5d6f8cc5c5ccdad863eaf64f788">   63</a></span>    <span class="keyword">const</span> std::vector&lt;Term&gt;&amp; <a class="code hl_function" href="structbdi_1_1Term.html#a7d70d5d6f8cc5c5ccdad863eaf64f788">get_list</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> std::get&lt;std::vector&lt;Term&gt;&gt;(value); }</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    </div>
-<div class="foldopen" id="foldopen00066" data-start="{" data-end="}">
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a13e6284a65a2506785c39b689d03f5c9">   66</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="structbdi_1_1Term.html#a13e6284a65a2506785c39b689d03f5c9">as_double</a>()<span class="keyword"> const </span>{ </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> type == NUMBER ? std::get&lt;double&gt;(value) : 0.0; </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef BDI_TYPES_HPP</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define BDI_TYPES_HPP</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;variant&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">namespace </span>bdi {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">struct </span>Literal; <span class="comment">// forward declaration</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html">   34</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">enum</span> Type { STRING, NUMBER, VARIABLE, LIST, COMPOUND } type;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    std::variant&lt;std::string, double, std::vector&lt;Term&gt;, std::shared_ptr&lt;Literal&gt;&gt; term_value;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>() : type(STRING), term_value(<span class="stringliteral">&quot;&quot;</span>) {}</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(std::string s, <span class="keywordtype">bool</span> is_var = <span class="keyword">false</span>) : type(is_var ? VARIABLE : STRING), term_value(std::move(s)) {}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(<span class="keywordtype">double</span> n) : type(NUMBER),   term_value(n) {}</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* s) : type(STRING),   term_value(std::string(s)) {}</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(std::vector&lt;Term&gt; l) : type(LIST),  term_value(std::move(l)) {}</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>&amp; lit);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">bool</span> is_variable()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == VARIABLE; }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">bool</span> is_list()<span class="keyword">     const </span>{ <span class="keywordflow">return</span> type == LIST; }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">bool</span> is_number()<span class="keyword">   const </span>{ <span class="keywordflow">return</span> type == NUMBER; }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">bool</span> is_compound()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == COMPOUND; }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    std::string              get_name()<span class="keyword">    const </span>{ <span class="keywordflow">return</span> std::get&lt;std::string&gt;(term_value); }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> std::vector&lt;Term&gt;&amp; get_list()<span class="keyword">    const </span>{ <span class="keywordflow">return</span> std::get&lt;std::vector&lt;Term&gt;&gt;(term_value); }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>&amp;           get_literal()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *std::get&lt;std::shared_ptr&lt;Literal&gt;&gt;(term_value); }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">double</span>      as_double()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> type == NUMBER ? std::get&lt;double&gt;(term_value) : 0.0; }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    std::string as_string()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (type == STRING || type == VARIABLE) ? std::get&lt;std::string&gt;(term_value) : <span class="stringliteral">&quot;&quot;</span>; }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    std::string to_string() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == other); }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
 </div>
-<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a604732d74c4b4a253b2abfed989d5080">   70</a></span>    std::string <a class="code hl_function" href="structbdi_1_1Term.html#a604732d74c4b4a253b2abfed989d5080">as_string</a>()<span class="keyword"> const </span>{ </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> type == STRING ? std::get&lt;std::string&gt;(value) : <span class="stringliteral">&quot;&quot;</span>; </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="};">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html">   63</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1UnionFind.html">UnionFind</a> {</div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind_1_1Node.html">   64</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1UnionFind_1_1Node.html">Node</a> {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind_1_1Node.html#abff1c01e934ac875ae883e5965981d27">   65</a></span>        <span class="keywordtype">int</span>  <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#abff1c01e934ac875ae883e5965981d27">parent</a>;   </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind_1_1Node.html#a69913526a70c1e9a1f53ffc8c33eaaf2">   66</a></span>        <span class="keywordtype">int</span>  <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#a69913526a70c1e9a1f53ffc8c33eaaf2">rank</a>;     </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind_1_1Node.html#a08345183a453cb76eda46c752ecd4355">   67</a></span>        <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#a08345183a453cb76eda46c752ecd4355">value</a>;    </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <a class="code hl_struct" href="structbdi_1_1UnionFind_1_1Node.html">Node</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> t) : <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#abff1c01e934ac875ae883e5965981d27">parent</a>(id), <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#a69913526a70c1e9a1f53ffc8c33eaaf2">rank</a>(0), <a class="code hl_variable" href="structbdi_1_1UnionFind_1_1Node.html#a08345183a453cb76eda46c752ecd4355">value</a>(std::move(t)) {}</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    };</div>
 </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#aa3f688b8fc49f15257796deac636c59a">   75</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Term.html#aa3f688b8fc49f15257796deac636c59a">operator==</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; other)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">return</span> type == other.type &amp;&amp; value == other.value;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    std::unordered_map&lt;std::string, int&gt; var_to_id;  <span class="comment">// unordered_map che prende una string e ritorna l&#39;id del nodo</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    std::vector&lt;Node&gt; nodes;                         <span class="comment">// vettore dei nodi</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">// Trail: registra (id_nodo, parent, vecchio_rank, vecchio_value)</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">// il trail è una lista di tuple che registrano le modifiche fatte ai nodi</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">// in modo da poterle annullare in caso di fallimento del backtracking</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">using </span>TrailEntry = std::tuple&lt;int, int, int, Term&gt;;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    std::vector&lt;TrailEntry&gt; trail;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#a2abc226449405ee2998994ca35f39f5c">   85</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#a2abc226449405ee2998994ca35f39f5c">get_or_create</a>(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keyword">auto</span> it = var_to_id.find(name);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="comment">// Se esiste la variabile, ritorna il suo id</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">if</span> (it != var_to_id.end()) <span class="keywordflow">return</span> it-&gt;second;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="comment">// Altrimenti crea un nuovo nodo</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordtype">int</span> <span class="keywordtype">id</span> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(nodes.size());</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        var_to_id[name] = id;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        nodes.emplace_back(<span class="keywordtype">id</span>, <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(name, <span class="keyword">true</span>));</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">return</span> id;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structbdi_1_1Term.html#a0cb26c26b4f0dae4b92ade3f46cd73b3">   80</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Term.html#a0cb26c26b4f0dae4b92ade3f46cd73b3">operator!=</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == other); }</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>};</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">  102</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(<span class="keywordtype">int</span> x) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">if</span> (nodes[x].parent == x) <span class="keywordflow">return</span> x;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordtype">int</span> root = <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(nodes[x].parent);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">if</span> (nodes[x].parent != root) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            trail.emplace_back(x, nodes[x].parent, nodes[x].rank, nodes[x].value);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            nodes[x].parent = root;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span> root;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
 </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">   84</a></span><span class="keyword">using </span><a class="code hl_typedef" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> = std::map&lt;std::string, Term&gt;;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="foldopen" id="foldopen00097" data-start="{" data-end="}">
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">   97</a></span><span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; t1, <span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; t2, <a class="code hl_typedef" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a>&amp; subst) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (t1.<a class="code hl_function" href="structbdi_1_1Term.html#ad8cb1301750174a22854781a95b54d0b">is_variable</a>()) {</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keyword">auto</span> it = subst.find(t1.<a class="code hl_function" href="structbdi_1_1Term.html#af73dfdcb194ef736ec3de19973f37f27">get_name</a>());</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">if</span> (it != subst.end()) <span class="keywordflow">return</span> <a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(it-&gt;second, t2, subst);</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        subst[t1.<a class="code hl_function" href="structbdi_1_1Term.html#af73dfdcb194ef736ec3de19973f37f27">get_name</a>()] = t2;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span> (t2.<a class="code hl_function" href="structbdi_1_1Term.html#ad8cb1301750174a22854781a95b54d0b">is_variable</a>()) <span class="keywordflow">return</span> <a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(t2, t1, subst);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">if</span> (t1.type != t2.type) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">if</span> (t1.type == Term::LIST) {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; l1 = t1.<a class="code hl_function" href="structbdi_1_1Term.html#a7d70d5d6f8cc5c5ccdad863eaf64f788">get_list</a>();</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; l2 = t2.<a class="code hl_function" href="structbdi_1_1Term.html#a7d70d5d6f8cc5c5ccdad863eaf64f788">get_list</a>();</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keywordflow">if</span> (l1.size() != l2.size()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; l1.size(); ++i) {</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(l1[i], l2[i], subst)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">return</span> t1.value == t2.value;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>}</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#a966da2d3b048ac708452668284edafd1">  116</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#a966da2d3b048ac708452668284edafd1">unite</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y) {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordtype">int</span> rx = <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(x);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordtype">int</span> ry = <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(y);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">if</span> (rx == ry) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="comment">// union by rank: l&#39;albero di rango minore diventa figlio</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="comment">// questo serve a mantenere bilanciato l&#39;albero </span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (nodes[rx].rank &lt; nodes[ry].rank) std::swap(rx, ry);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="comment">// salva lo stato di ry sul trail prima di modificarlo</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        trail.emplace_back(ry, nodes[ry].parent, nodes[ry].rank, nodes[ry].value);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        nodes[ry].parent = rx;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">if</span> (nodes[rx].rank == nodes[ry].rank) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            trail.emplace_back(rx, nodes[rx].parent, nodes[rx].rank, nodes[rx].value);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            nodes[rx].rank++;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
 </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="foldopen" id="foldopen00124" data-start="{" data-end="};">
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html">  124</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a> {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">  125</a></span>    std::string <a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a>;             </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">  126</a></span>    std::vector&lt;Term&gt; <a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>;          </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">  127</a></span>    std::vector&lt;Term&gt; <a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a>;   </div>
-<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a7037735118ce01327df04ac0d72319af">  130</a></span>    <a class="code hl_function" href="structbdi_1_1Literal.html#a7037735118ce01327df04ac0d72319af">Literal</a>(std::string f, std::vector&lt;Term&gt; a = {}, std::vector&lt;Term&gt; ann = {}) </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        : <a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a>(std::move(f)), <a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>(std::move(a)), <a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a>(std::move(ann)) {}</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#ab836686cdd912b952cd3d35ab2bf75ce">  139</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#ab836686cdd912b952cd3d35ab2bf75ce">bind</a>(<span class="keywordtype">int</span> var_id, <span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; t) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordtype">int</span> root = <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(var_id);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        trail.emplace_back(root, nodes[root].parent, nodes[root].rank, nodes[root].value);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        nodes[root].value = t;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
 </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="foldopen" id="foldopen00140" data-start="{" data-end="}">
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a1a85b43cb5284e67dd5941f46475091a">  140</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Literal.html#a1a85b43cb5284e67dd5941f46475091a">unify_with</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>&amp; other, <a class="code hl_typedef" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a>&amp; subst)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a> != other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a> || <a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>.size() != other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>.size()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <a class="code hl_typedef" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> temp_subst = subst;</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>.size(); ++i) {</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(<a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>[i], other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a>[i], temp_subst)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        }</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="comment">// Verifica delle annotazioni come sottoinsieme</span></div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; our_annot : <a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a>) {</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            <span class="keywordtype">bool</span> found = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; their_annot : other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a>) {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                <a class="code hl_typedef" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> annot_subst = temp_subst;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">unify</a>(our_annot, their_annot, annot_subst)) {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                    temp_subst = std::move(annot_subst);</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                    found = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            }</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <span class="keywordflow">if</span> (!found) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        }</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        subst = std::move(temp_subst);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#afdbd489f40c3e2cde31d95c7e6795bfe">  149</a></span>    <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> <a class="code hl_function" href="structbdi_1_1UnionFind.html#afdbd489f40c3e2cde31d95c7e6795bfe">resolve</a>(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keyword">auto</span> it = var_to_id.find(name);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">if</span> (it == var_to_id.end()) <span class="keywordflow">return</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>(name, <span class="keyword">true</span>);   <span class="comment">// mai vista: libera</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordtype">int</span> root = <a class="code hl_function" href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">find</a>(it-&gt;second);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">return</span> nodes[root].value;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    }</div>
 </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
-<div class="foldopen" id="foldopen00167" data-start="{" data-end="}">
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a869d936d6648e06b8952d528a375c4dc">  167</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Literal.html#a869d936d6648e06b8952d528a375c4dc">operator==</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>&amp; other)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a> == other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a> &amp;&amp; <a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a> == other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a> &amp;&amp; <a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a> == other.<a class="code hl_variable" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a>;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="foldopen" id="foldopen00160" data-start="{" data-end="}">
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#ad019afb44b59a745592fd1231fbbf52e">  160</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#ad019afb44b59a745592fd1231fbbf52e">save_point</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">return</span> trail.size();</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
 </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>};</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">  168</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">rollback</a>(<span class="keywordtype">size_t</span> checkpoint) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="keywordflow">while</span> (trail.size() &gt; checkpoint) {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            <span class="keyword">auto</span>&amp; [id, old_parent, old_rank, old_value] = trail.back();</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            nodes[id].parent = old_parent;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            nodes[id].rank   = old_rank;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            nodes[id].value  = old_value;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            trail.pop_back();</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    }</div>
 </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>} <span class="comment">// namespace bdi</span></div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aTypes_8hpp_html_a1bd7b9fa454e25e3696a0eb067e13d32"><div class="ttname"><a href="Types_8hpp.html#a1bd7b9fa454e25e3696a0eb067e13d32">bdi::unify</a></div><div class="ttdeci">bool unify(const Term &amp;t1, const Term &amp;t2, Substitution &amp;subst)</div><div class="ttdoc">Algoritmo di unificazione ricorsiva.</div><div class="ttdef"><b>Definition</b> Types.hpp:97</div></div>
-<div class="ttc" id="aTypes_8hpp_html_a29be181eaa2ab0affa7bf40ee2072cd3"><div class="ttname"><a href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">bdi::Substitution</a></div><div class="ttdeci">std::map&lt; std::string, Term &gt; Substitution</div><div class="ttdoc">Tipo alias per rappresentare una mappa di sostituzione (Variable Name -&gt; Value).</div><div class="ttdef"><b>Definition</b> Types.hpp:84</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html"><div class="ttname"><a href="structbdi_1_1Literal.html">bdi::Literal</a></div><div class="ttdoc">Rappresenta un letterale logico: funtore(argomenti)[annotazioni].</div><div class="ttdef"><b>Definition</b> Types.hpp:124</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a1a85b43cb5284e67dd5941f46475091a"><div class="ttname"><a href="structbdi_1_1Literal.html#a1a85b43cb5284e67dd5941f46475091a">bdi::Literal::unify_with</a></div><div class="ttdeci">bool unify_with(const Literal &amp;other, Substitution &amp;subst) const</div><div class="ttdoc">Tenta di unificare questo letterale con un altro.</div><div class="ttdef"><b>Definition</b> Types.hpp:140</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a3ac3a6c178150b808bc93d0ce5496431"><div class="ttname"><a href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">bdi::Literal::annotations</a></div><div class="ttdeci">std::vector&lt; Term &gt; annotations</div><div class="ttdef"><b>Definition</b> Types.hpp:127</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a4ce944c644b22336d33e5927577d8c8f"><div class="ttname"><a href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">bdi::Literal::functor</a></div><div class="ttdeci">std::string functor</div><div class="ttdef"><b>Definition</b> Types.hpp:125</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a573b1ce4fffc85108393acd2293915a4"><div class="ttname"><a href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">bdi::Literal::args</a></div><div class="ttdeci">std::vector&lt; Term &gt; args</div><div class="ttdef"><b>Definition</b> Types.hpp:126</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a7037735118ce01327df04ac0d72319af"><div class="ttname"><a href="structbdi_1_1Literal.html#a7037735118ce01327df04ac0d72319af">bdi::Literal::Literal</a></div><div class="ttdeci">Literal(std::string f, std::vector&lt; Term &gt; a={}, std::vector&lt; Term &gt; ann={})</div><div class="ttdoc">Costruttore completo.</div><div class="ttdef"><b>Definition</b> Types.hpp:130</div></div>
-<div class="ttc" id="astructbdi_1_1Literal_html_a869d936d6648e06b8952d528a375c4dc"><div class="ttname"><a href="structbdi_1_1Literal.html#a869d936d6648e06b8952d528a375c4dc">bdi::Literal::operator==</a></div><div class="ttdeci">bool operator==(const Literal &amp;other) const</div><div class="ttdoc">Operatore di uguaglianza esatta (non usa unificazione).</div><div class="ttdef"><b>Definition</b> Types.hpp:167</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html"><div class="ttname"><a href="structbdi_1_1Term.html">bdi::Term</a></div><div class="ttdoc">Rappresenta un termine logico nel sistema BDI.</div><div class="ttdef"><b>Definition</b> Types.hpp:27</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a0cb26c26b4f0dae4b92ade3f46cd73b3"><div class="ttname"><a href="structbdi_1_1Term.html#a0cb26c26b4f0dae4b92ade3f46cd73b3">bdi::Term::operator!=</a></div><div class="ttdeci">bool operator!=(const Term &amp;other) const</div><div class="ttdoc">Operatore di disuguaglianza strutturale.</div><div class="ttdef"><b>Definition</b> Types.hpp:80</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a13e6284a65a2506785c39b689d03f5c9"><div class="ttname"><a href="structbdi_1_1Term.html#a13e6284a65a2506785c39b689d03f5c9">bdi::Term::as_double</a></div><div class="ttdeci">double as_double() const</div><div class="ttdoc">Converte in double (restituisce 0.0 se non è un numero).</div><div class="ttdef"><b>Definition</b> Types.hpp:66</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a2aec592216c7f4e544891f18db8e5503"><div class="ttname"><a href="structbdi_1_1Term.html#a2aec592216c7f4e544891f18db8e5503">bdi::Term::is_number</a></div><div class="ttdeci">bool is_number() const</div><div class="ttdoc">Verifica se il termine è un numero.</div><div class="ttdef"><b>Definition</b> Types.hpp:58</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a41918786bb221a0ceda4cbd6c088934a"><div class="ttname"><a href="structbdi_1_1Term.html#a41918786bb221a0ceda4cbd6c088934a">bdi::Term::Term</a></div><div class="ttdeci">Term()</div><div class="ttdoc">Costruttore di default (crea una stringa vuota).</div><div class="ttdef"><b>Definition</b> Types.hpp:35</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a4d879fe5ed3fb91b747e2b7d77d91f44"><div class="ttname"><a href="structbdi_1_1Term.html#a4d879fe5ed3fb91b747e2b7d77d91f44">bdi::Term::is_list</a></div><div class="ttdeci">bool is_list() const</div><div class="ttdoc">Verifica se il termine è una lista.</div><div class="ttdef"><b>Definition</b> Types.hpp:56</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a604732d74c4b4a253b2abfed989d5080"><div class="ttname"><a href="structbdi_1_1Term.html#a604732d74c4b4a253b2abfed989d5080">bdi::Term::as_string</a></div><div class="ttdeci">std::string as_string() const</div><div class="ttdoc">Converte in stringa (restituisce &quot;&quot; se non è una stringa).</div><div class="ttdef"><b>Definition</b> Types.hpp:70</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a67c845d5b1242907e2a78259c04f1f90"><div class="ttname"><a href="structbdi_1_1Term.html#a67c845d5b1242907e2a78259c04f1f90">bdi::Term::Term</a></div><div class="ttdeci">Term(double n)</div><div class="ttdoc">Costruttore per valori numerici.</div><div class="ttdef"><b>Definition</b> Types.hpp:45</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a7d70d5d6f8cc5c5ccdad863eaf64f788"><div class="ttname"><a href="structbdi_1_1Term.html#a7d70d5d6f8cc5c5ccdad863eaf64f788">bdi::Term::get_list</a></div><div class="ttdeci">const std::vector&lt; Term &gt; &amp; get_list() const</div><div class="ttdoc">Restituisce la lista di termini (valido solo se type == LIST).</div><div class="ttdef"><b>Definition</b> Types.hpp:63</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a837f198b67a0983b4c4d2327e676104b"><div class="ttname"><a href="structbdi_1_1Term.html#a837f198b67a0983b4c4d2327e676104b">bdi::Term::Type</a></div><div class="ttdeci">Type</div><div class="ttdef"><b>Definition</b> Types.hpp:29</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_a8e420528e0dea8642179502ee503cb3b"><div class="ttname"><a href="structbdi_1_1Term.html#a8e420528e0dea8642179502ee503cb3b">bdi::Term::Term</a></div><div class="ttdeci">Term(const char *s)</div><div class="ttdoc">Costruttore per costanti stringa letterali.</div><div class="ttdef"><b>Definition</b> Types.hpp:48</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_aa3f688b8fc49f15257796deac636c59a"><div class="ttname"><a href="structbdi_1_1Term.html#aa3f688b8fc49f15257796deac636c59a">bdi::Term::operator==</a></div><div class="ttdeci">bool operator==(const Term &amp;other) const</div><div class="ttdoc">Operatore di uguaglianza strutturale.</div><div class="ttdef"><b>Definition</b> Types.hpp:75</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_acd0daf871c1a30b4a3d327b47e9aaf97"><div class="ttname"><a href="structbdi_1_1Term.html#acd0daf871c1a30b4a3d327b47e9aaf97">bdi::Term::Term</a></div><div class="ttdeci">Term(std::vector&lt; Term &gt; l)</div><div class="ttdoc">Costruttore per liste di termini.</div><div class="ttdef"><b>Definition</b> Types.hpp:51</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_ad8cb1301750174a22854781a95b54d0b"><div class="ttname"><a href="structbdi_1_1Term.html#ad8cb1301750174a22854781a95b54d0b">bdi::Term::is_variable</a></div><div class="ttdeci">bool is_variable() const</div><div class="ttdoc">Verifica se il termine è una variabile.</div><div class="ttdef"><b>Definition</b> Types.hpp:54</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_ad9aca74ef02d53b09ad4aba55aabef47"><div class="ttname"><a href="structbdi_1_1Term.html#ad9aca74ef02d53b09ad4aba55aabef47">bdi::Term::Term</a></div><div class="ttdeci">Term(std::string s, bool is_var=false)</div><div class="ttdoc">Costruttore per stringhe o variabili.</div><div class="ttdef"><b>Definition</b> Types.hpp:42</div></div>
-<div class="ttc" id="astructbdi_1_1Term_html_af73dfdcb194ef736ec3de19973f37f27"><div class="ttname"><a href="structbdi_1_1Term.html#af73dfdcb194ef736ec3de19973f37f27">bdi::Term::get_name</a></div><div class="ttdeci">std::string get_name() const</div><div class="ttdoc">Restituisce il nome della variabile (valido solo se type == VARIABLE).</div><div class="ttdef"><b>Definition</b> Types.hpp:61</div></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>};</div>
+</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">// Substitution (compatibilità con il resto del sistema)</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">  186</a></span><span class="keyword">using </span><a class="code hl_struct" href="structbdi_1_1UnionFind.html">Substitution</a> = <a class="code hl_struct" href="structbdi_1_1UnionFind.html">UnionFind</a>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="Types_8hpp.html#abb2703264a7ed52579b3e687a476aa85">  192</a></span><span class="keyword">inline</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> <a class="code hl_function" href="Types_8hpp.html#abb2703264a7ed52579b3e687a476aa85">find_root</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a>&amp; t, <a class="code hl_struct" href="structbdi_1_1UnionFind.html">Substitution</a>&amp; uf) {</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordflow">if</span> (!t.is_variable()) <span class="keywordflow">return</span> t;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">return</span> uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#afdbd489f40c3e2cde31d95c7e6795bfe">resolve</a>(t.get_name());</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>}</div>
+</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> unify(Term t1, Term t2, Substitution&amp; uf);  <span class="comment">// forward declaration</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="};">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html">  202</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a> {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    std::string       functor;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    std::vector&lt;Term&gt; args;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    std::vector&lt;Term&gt; annotations;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>(std::string f, std::vector&lt;Term&gt; a = {}, std::vector&lt;Term&gt; ann = {})</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        : functor(std::move(f)), args(std::move(a)), annotations(std::move(ann)) {}</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="foldopen" id="foldopen00216" data-start="{" data-end="}">
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="structbdi_1_1Literal.html#a7c483479170224090222467564e6c410">  216</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structbdi_1_1Literal.html#a7c483479170224090222467564e6c410">unify_with</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structbdi_1_1Literal.html">Literal</a>&amp; other, <a class="code hl_struct" href="structbdi_1_1UnionFind.html">Substitution</a>&amp; uf)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keywordflow">if</span> (functor != other.functor || args.size() != other.args.size()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="comment">// Salva il punto di checkpoint prima di qualsiasi modifica</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="keywordtype">size_t</span> cp = uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#ad019afb44b59a745592fd1231fbbf52e">save_point</a>();</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="comment">// Prova a unificare gli argomenti uno ad uno</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; args.size(); ++i) {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            <span class="comment">// annulla tutto, nessuna copia necessaria</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">unify</a>(args[i], other.args[i], uf)) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">rollback</a>(cp);   </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            }</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="comment">// Prova a unificare le annotazioni, ognuna della quali deve matchare</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="comment">// almeno una annotazione presente nell&#39;altro letterale non importa l&#39;ordine </span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="comment">// nel contesto delle annotazioni </span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; our_ann : annotations) {</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            <span class="keywordtype">bool</span> found = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; their_ann : other.annotations) {</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                <span class="comment">// Salva il punto di checkpoint prima di tentare di unificare </span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                <span class="comment">// le annotazioni, prova da unificarle e poi ricomincia</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                <span class="comment">// Se l&#39;unificazione ha successo allora si esce dal ciclo</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                <span class="comment">// e si passa all&#39;annotazione successiva sennò si fa il rollback </span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                <span class="comment">// e si ritorna allo stato precedente all&#39;unificazione</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                <span class="comment">// del pair di annotazioni e si prova con quello successivo</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                <span class="keywordtype">size_t</span> ann_cp = uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#ad019afb44b59a745592fd1231fbbf52e">save_point</a>();</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">unify</a>(our_ann, their_ann, uf)) {</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>                    found = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>                }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                <span class="comment">// Incaso di fallimento si ripristina il punto di checkpoint precedente</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">rollback</a>(ann_cp);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            </div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            <span class="comment">// Se non ho trovato nessuna annotazione che unifica con la corrente</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            <span class="comment">// allora si annulla il checkpoint iniziale e si ritorna fallimento</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            <span class="comment">// A differenza del rollback precedente questo è definitivo, non si riprova più</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>            <span class="keywordflow">if</span> (!found) {</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>                uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">rollback</a>(cp);</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        }</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    }</div>
+</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    std::string to_string()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="comment">// Se il letterale è formato solo da un funtore senza argomenti</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="comment">// e senza annotazioni, allora lo ritorna direttamente senza fare </span></div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        std::string s = functor;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        </div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="comment">// Se invece ha argomenti allora li aggiunge alla stringa separati</span></div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="comment">// da virgole e racchiusi tra parentesi tonde</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        <span class="keywordflow">if</span> (!args.empty()) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>            s += <span class="stringliteral">&quot;(&quot;</span>;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; args.size(); ++i)</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>                s += args[i].to_string() + (i == args.size() - 1 ? <span class="stringliteral">&quot;&quot;</span> : <span class="stringliteral">&quot;,&quot;</span>);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            s += <span class="stringliteral">&quot;)&quot;</span>;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        </div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="comment">// Se invece ha annotazioni allora le aggiunge alla stringa separate</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="comment">// da virgole e racchiusi tra parentesi quadre per differenziarle</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        <span class="comment">// dagli argomenti</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <span class="keywordflow">if</span> (!annotations.empty()) {</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>            s += <span class="stringliteral">&quot;[&quot;</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; annotations.size(); ++i)</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>                s += annotations[i].to_string() + (i == annotations.size() - 1 ? <span class="stringliteral">&quot;&quot;</span> : <span class="stringliteral">&quot;,&quot;</span>);</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            s += <span class="stringliteral">&quot;]&quot;</span>;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        }</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="comment">// Semplice override dell&#39;operatore di uguaglianza per permettere di</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="comment">// confrontare due letterali in modo efficiente e per via dell&#39;unificazione</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="comment">// non serve annullare checkpoint multipli</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> Literal&amp; other)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <span class="keywordflow">return</span> functor == other.functor &amp;&amp; args == other.args &amp;&amp; annotations == other.annotations;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    }</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>};</div>
+</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="keyword">inline</span> Term::Term(<span class="keyword">const</span> Literal&amp; lit) : type(COMPOUND), term_value(std::make_shared&lt;Literal&gt;(lit)) {}</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="keyword">inline</span> std::string Term::to_string()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="comment">// Se è uno stringa o una variabile normale ritorna </span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="comment">// direttamente il suo valore</span></div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="keywordflow">if</span> (type == STRING || type == VARIABLE) <span class="keywordflow">return</span> std::get&lt;std::string&gt;(term_value);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    </div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="comment">// Se è un numero lo convert in stringa e rimuove </span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="comment">// la parte decimale inutile</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keywordflow">if</span> (type == NUMBER) {</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        std::string s = std::to_string(std::get&lt;double&gt;(term_value));</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        s.erase(s.find_last_not_of(<span class="charliteral">&#39;0&#39;</span>) + 1, std::string::npos);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        <span class="keywordflow">if</span> (!s.empty() &amp;&amp; s.back() == <span class="charliteral">&#39;.&#39;</span>) s.pop_back();</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    }</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="comment">// Se è una lista la devo convertire in stringa</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="comment">// prendendo tutti gli elementi delal lista e applicarci</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="comment">// il loro to_string() ricorsivamente.</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keywordflow">if</span> (type == LIST) {</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        std::string s = <span class="stringliteral">&quot;[&quot;</span>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; l = get_list();</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; l.size(); ++i)</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            s += l[i].to_string() + (i == l.size() - 1 ? <span class="stringliteral">&quot;&quot;</span> : <span class="stringliteral">&quot;,&quot;</span>);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        <span class="keywordflow">return</span> s + <span class="stringliteral">&quot;]&quot;</span>;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    }</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="comment">// Se è un composto, applica ricorsivamente il to_string() al letterale</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="comment">// che contiene</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keywordflow">if</span> (type == COMPOUND) <span class="keywordflow">return</span> get_literal().to_string();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>}</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> Term::operator==(<span class="keyword">const</span> Term&amp; other)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="comment">// Se i due termini sono di tipo diverso tra di loro</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="comment">// ritorna false</span></div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordflow">if</span> (type != other.type) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <span class="comment">// Se i due termini sono composti, confronta i letterali che contengono</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="keywordflow">if</span> (type == COMPOUND) <span class="keywordflow">return</span> get_literal() == other.get_literal();</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    </div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="comment">// Altrimenti confronta i valori</span></div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keywordflow">return</span> term_value == other.term_value;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>}</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
+<div class="foldopen" id="foldopen00355" data-start="{" data-end="}">
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno"><a class="line" href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">  355</a></span><span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">unify</a>(<a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> t1, <a class="code hl_struct" href="structbdi_1_1Term.html">Term</a> t2, <a class="code hl_struct" href="structbdi_1_1UnionFind.html">Substitution</a>&amp; uf) {</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="comment">// Risolvi le variabili seguendo i puntatori Union-Find (con path compression)</span></div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    t1 = <a class="code hl_function" href="Types_8hpp.html#abb2703264a7ed52579b3e687a476aa85">find_root</a>(t1, uf);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    t2 = <a class="code hl_function" href="Types_8hpp.html#abb2703264a7ed52579b3e687a476aa85">find_root</a>(t2, uf);</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="comment">// Verifica che le i due termini siano uguali</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="comment">// In caso affermativo ritorna vero</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="comment">// In questo script il confronto si esegue in questo modo, se i due termini</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="comment">// sono uguali, significa che sono stati unificati con successo</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="comment">// e quindi possiamo passare al prossimo passo</span></div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keywordflow">if</span> (t1 == t2) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <span class="comment">// Se t1 è una variabile libera, lega t1 a t2</span></div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    <span class="keywordflow">if</span> (t1.is_variable()) {</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="keywordtype">int</span> <span class="keywordtype">id</span> = uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#a2abc226449405ee2998994ca35f39f5c">get_or_create</a>(t1.get_name());</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#ab836686cdd912b952cd3d35ab2bf75ce">bind</a>(<span class="keywordtype">id</span>, t2); </div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    }</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> </div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="comment">// Se t2 è una variabile libera, lega t2 a t1</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">if</span> (t2.is_variable()) {</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        <span class="keywordtype">int</span> <span class="keywordtype">id</span> = uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#a2abc226449405ee2998994ca35f39f5c">get_or_create</a>(t2.get_name());</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        uf.<a class="code hl_function" href="structbdi_1_1UnionFind.html#ab836686cdd912b952cd3d35ab2bf75ce">bind</a>(<span class="keywordtype">id</span>, t1);</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    }</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    <span class="comment">// Se i due tipi dei termini sono diversi ritorna falso</span></div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    <span class="keywordflow">if</span> (t1.type != t2.type) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="comment">// Se il tipo dei termini è una lista allora anche l&#39;altro</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="comment">// termine deve essere una lista, sennò avrebbe già fatto </span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    <span class="comment">// return false. In questo caso se entrambi sono liste si verifica</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <span class="comment">// che le due liste siano unificabili e per fare ciò si eseguono </span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="comment">// i seguenti passi:</span></div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    <span class="comment">// 1. Si controlla che le dimensioni delle due liste siano uguali</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    <span class="comment">// 2. Si scorrono le liste elemento per elemento e si unificano i termini</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">if</span> (t1.type == Term::LIST) {</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; l1 = t1.get_list();</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; l2 = t2.get_list();</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        <span class="keywordflow">if</span> (l1.size() != l2.size()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; l1.size(); ++i)</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">unify</a>(l1[i], l2[i], uf)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    }</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="comment">// Se il tipo dei termini è un composto allora anche l&#39;altro</span></div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="comment">// termine deve essere un composto, sennò avrebbe già fatto </span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <span class="comment">// return false. </span></div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    <span class="comment">// In questo caso se entrambi sono composti si verifica</span></div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="comment">// che i due composti siano unificabili e per fare ciò si usa il metodo </span></div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="comment">// unify_with della classe Literal</span></div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keywordflow">if</span> (t1.type == Term::COMPOUND)</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>        <span class="keywordflow">return</span> t1.get_literal().<a class="code hl_function" href="structbdi_1_1Literal.html#a7c483479170224090222467564e6c410">unify_with</a>(t2.get_literal(), uf);</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span> </div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keywordflow">return</span> t1.term_value == t2.term_value;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>}</div>
+</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span> </div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>} <span class="comment">// namespace bdi</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span> </div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aTypes_8hpp_html_a19486652b56b5f294c442b6b2edce91a"><div class="ttname"><a href="Types_8hpp.html#a19486652b56b5f294c442b6b2edce91a">bdi::unify</a></div><div class="ttdeci">bool unify(Term t1, Term t2, Substitution &amp;uf)</div><div class="ttdoc">Unificazione Union-Find tra due termini.</div><div class="ttdef"><b>Definition</b> Types.hpp:355</div></div>
+<div class="ttc" id="aTypes_8hpp_html_abb2703264a7ed52579b3e687a476aa85"><div class="ttname"><a href="Types_8hpp.html#abb2703264a7ed52579b3e687a476aa85">bdi::find_root</a></div><div class="ttdeci">Term find_root(const Term &amp;t, Substitution &amp;uf)</div><div class="ttdoc">Segue il filo rosso delle variabili fino al valore finale. Ora delega semplicemente alla struttura Un...</div><div class="ttdef"><b>Definition</b> Types.hpp:192</div></div>
+<div class="ttc" id="astructbdi_1_1Literal_html"><div class="ttname"><a href="structbdi_1_1Literal.html">bdi::Literal</a></div><div class="ttdef"><b>Definition</b> Types.hpp:202</div></div>
+<div class="ttc" id="astructbdi_1_1Literal_html_a7c483479170224090222467564e6c410"><div class="ttname"><a href="structbdi_1_1Literal.html#a7c483479170224090222467564e6c410">bdi::Literal::unify_with</a></div><div class="ttdeci">bool unify_with(const Literal &amp;other, Substitution &amp;uf) const</div><div class="ttdoc">Prova a unificare questo letterale con un altro.</div><div class="ttdef"><b>Definition</b> Types.hpp:216</div></div>
+<div class="ttc" id="astructbdi_1_1Term_html"><div class="ttname"><a href="structbdi_1_1Term.html">bdi::Term</a></div><div class="ttdoc">Il mattoncino base del ragionamento.</div><div class="ttdef"><b>Definition</b> Types.hpp:34</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_1_1Node_html"><div class="ttname"><a href="structbdi_1_1UnionFind_1_1Node.html">bdi::UnionFind::Node</a></div><div class="ttdef"><b>Definition</b> Types.hpp:64</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_1_1Node_html_a08345183a453cb76eda46c752ecd4355"><div class="ttname"><a href="structbdi_1_1UnionFind_1_1Node.html#a08345183a453cb76eda46c752ecd4355">bdi::UnionFind::Node::value</a></div><div class="ttdeci">Term value</div><div class="ttdoc">Term bound to this node (free variable if unbound)</div><div class="ttdef"><b>Definition</b> Types.hpp:67</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_1_1Node_html_a69913526a70c1e9a1f53ffc8c33eaaf2"><div class="ttname"><a href="structbdi_1_1UnionFind_1_1Node.html#a69913526a70c1e9a1f53ffc8c33eaaf2">bdi::UnionFind::Node::rank</a></div><div class="ttdeci">int rank</div><div class="ttdoc">Approximate tree height for union-by-rank.</div><div class="ttdef"><b>Definition</b> Types.hpp:66</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_1_1Node_html_abff1c01e934ac875ae883e5965981d27"><div class="ttname"><a href="structbdi_1_1UnionFind_1_1Node.html#abff1c01e934ac875ae883e5965981d27">bdi::UnionFind::Node::parent</a></div><div class="ttdeci">int parent</div><div class="ttdoc">Index of the parent node (self if root)</div><div class="ttdef"><b>Definition</b> Types.hpp:65</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html"><div class="ttname"><a href="structbdi_1_1UnionFind.html">bdi::UnionFind</a></div><div class="ttdef"><b>Definition</b> Types.hpp:63</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_a2abc226449405ee2998994ca35f39f5c"><div class="ttname"><a href="structbdi_1_1UnionFind.html#a2abc226449405ee2998994ca35f39f5c">bdi::UnionFind::get_or_create</a></div><div class="ttdeci">int get_or_create(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> Types.hpp:85</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_a491e9c7003ccc5b1e2ba66594bd467f5"><div class="ttname"><a href="structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5">bdi::UnionFind::rollback</a></div><div class="ttdeci">void rollback(size_t checkpoint)</div><div class="ttdef"><b>Definition</b> Types.hpp:168</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_a8a9cc2a64d32b64890b65b539614a92c"><div class="ttname"><a href="structbdi_1_1UnionFind.html#a8a9cc2a64d32b64890b65b539614a92c">bdi::UnionFind::find</a></div><div class="ttdeci">int find(int x)</div><div class="ttdef"><b>Definition</b> Types.hpp:102</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_a966da2d3b048ac708452668284edafd1"><div class="ttname"><a href="structbdi_1_1UnionFind.html#a966da2d3b048ac708452668284edafd1">bdi::UnionFind::unite</a></div><div class="ttdeci">void unite(int x, int y)</div><div class="ttdef"><b>Definition</b> Types.hpp:116</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_ab836686cdd912b952cd3d35ab2bf75ce"><div class="ttname"><a href="structbdi_1_1UnionFind.html#ab836686cdd912b952cd3d35ab2bf75ce">bdi::UnionFind::bind</a></div><div class="ttdeci">void bind(int var_id, const Term &amp;t)</div><div class="ttdef"><b>Definition</b> Types.hpp:139</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_ad019afb44b59a745592fd1231fbbf52e"><div class="ttname"><a href="structbdi_1_1UnionFind.html#ad019afb44b59a745592fd1231fbbf52e">bdi::UnionFind::save_point</a></div><div class="ttdeci">size_t save_point() const</div><div class="ttdef"><b>Definition</b> Types.hpp:160</div></div>
+<div class="ttc" id="astructbdi_1_1UnionFind_html_afdbd489f40c3e2cde31d95c7e6795bfe"><div class="ttname"><a href="structbdi_1_1UnionFind.html#afdbd489f40c3e2cde31d95c7e6795bfe">bdi::UnionFind::resolve</a></div><div class="ttdeci">Term resolve(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> Types.hpp:149</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

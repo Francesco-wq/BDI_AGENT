@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['id_0',['id',['../classFact.html#a1282857664c2b76fc0ecd491f2f6b8db',1,'Fact']]]
+  ['value_0',['value',['../structbdi_1_1UnionFind_1_1Node.html#a08345183a453cb76eda46c752ecd4355',1,'bdi::UnionFind::Node']]]
 ];

@@ -1,0 +1,92 @@
+\doxysection{bdi\+::Union\+Find Struct Reference}
+\hypertarget{structbdi_1_1UnionFind}{}\label{structbdi_1_1UnionFind}\index{bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structbdi_1_1UnionFind_1_1Node}{Node}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structbdi_1_1UnionFind_a7b568eac69acaf551c900493401afad3}\label{structbdi_1_1UnionFind_a7b568eac69acaf551c900493401afad3} 
+using {\bfseries Trail\+Entry} = std\+::tuple$<$ int, int, int, \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structbdi_1_1UnionFind_a2abc226449405ee2998994ca35f39f5c}{get\+\_\+or\+\_\+create}} (const std\+::string \&name)
+\item 
+int \mbox{\hyperlink{structbdi_1_1UnionFind_a8a9cc2a64d32b64890b65b539614a92c}{find}} (int x)
+\item 
+void \mbox{\hyperlink{structbdi_1_1UnionFind_a966da2d3b048ac708452668284edafd1}{unite}} (int x, int y)
+\item 
+void \mbox{\hyperlink{structbdi_1_1UnionFind_ab836686cdd912b952cd3d35ab2bf75ce}{bind}} (int var\+\_\+id, const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&t)
+\item 
+\mbox{\hyperlink{structbdi_1_1Term}{Term}} \mbox{\hyperlink{structbdi_1_1UnionFind_afdbd489f40c3e2cde31d95c7e6795bfe}{resolve}} (const std\+::string \&name)
+\item 
+size\+\_\+t \mbox{\hyperlink{structbdi_1_1UnionFind_ad019afb44b59a745592fd1231fbbf52e}{save\+\_\+point}} () const
+\item 
+void \mbox{\hyperlink{structbdi_1_1UnionFind_a491e9c7003ccc5b1e2ba66594bd467f5}{rollback}} (size\+\_\+t checkpoint)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structbdi_1_1UnionFind_a68ce9cdb2e9c6f67cffaae803524e8bc}\label{structbdi_1_1UnionFind_a68ce9cdb2e9c6f67cffaae803524e8bc} 
+std\+::unordered\+\_\+map$<$ std\+::string, int $>$ {\bfseries var\+\_\+to\+\_\+id}
+\item 
+\Hypertarget{structbdi_1_1UnionFind_a6f1ea1ff1339a0cc519f79447fc28134}\label{structbdi_1_1UnionFind_a6f1ea1ff1339a0cc519f79447fc28134} 
+std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1UnionFind_1_1Node}{Node}} $>$ {\bfseries nodes}
+\item 
+\Hypertarget{structbdi_1_1UnionFind_a5d2030eb2ee063df6926d69d6afcfbd0}\label{structbdi_1_1UnionFind_a5d2030eb2ee063df6926d69d6afcfbd0} 
+std\+::vector$<$ Trail\+Entry $>$ {\bfseries trail}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structbdi_1_1UnionFind_ab836686cdd912b952cd3d35ab2bf75ce}\label{structbdi_1_1UnionFind_ab836686cdd912b952cd3d35ab2bf75ce} 
+\index{bdi::UnionFind@{bdi::UnionFind}!bind@{bind}}
+\index{bind@{bind}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}}
+{\footnotesize\ttfamily void bdi\+::\+Union\+Find\+::bind (\begin{DoxyParamCaption}\item[{int}]{var\+\_\+id,  }\item[{const \mbox{\hyperlink{structbdi_1_1Term}{Term}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Lega la radice della classe di {\ttfamily var\+\_\+id} al termine {\ttfamily t}. (Corrisponde all\textquotesingle{}ELIMINATE di Robinson/\+Martelli-\/\+Montanari) \Hypertarget{structbdi_1_1UnionFind_a8a9cc2a64d32b64890b65b539614a92c}\label{structbdi_1_1UnionFind_a8a9cc2a64d32b64890b65b539614a92c} 
+\index{bdi::UnionFind@{bdi::UnionFind}!find@{find}}
+\index{find@{find}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}}
+{\footnotesize\ttfamily int bdi\+::\+Union\+Find\+::find (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+FIND con path compression. Segue i puntatori parent fino alla radice, poi li accorcia tutti. \Hypertarget{structbdi_1_1UnionFind_a2abc226449405ee2998994ca35f39f5c}\label{structbdi_1_1UnionFind_a2abc226449405ee2998994ca35f39f5c} 
+\index{bdi::UnionFind@{bdi::UnionFind}!get\_or\_create@{get\_or\_create}}
+\index{get\_or\_create@{get\_or\_create}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{get\_or\_create()}{get\_or\_create()}}
+{\footnotesize\ttfamily int bdi\+::\+Union\+Find\+::get\+\_\+or\+\_\+create (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Restituisce l\textquotesingle{}id del nodo per la variabile {\ttfamily name}, creandolo se non esiste ancora. \Hypertarget{structbdi_1_1UnionFind_afdbd489f40c3e2cde31d95c7e6795bfe}\label{structbdi_1_1UnionFind_afdbd489f40c3e2cde31d95c7e6795bfe} 
+\index{bdi::UnionFind@{bdi::UnionFind}!resolve@{resolve}}
+\index{resolve@{resolve}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{resolve()}{resolve()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structbdi_1_1Term}{Term}} bdi\+::\+Union\+Find\+::resolve (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Restituisce il termine al quale la variabile {\ttfamily name} è legata, oppure la variabile stessa se è ancora libera. \Hypertarget{structbdi_1_1UnionFind_a491e9c7003ccc5b1e2ba66594bd467f5}\label{structbdi_1_1UnionFind_a491e9c7003ccc5b1e2ba66594bd467f5} 
+\index{bdi::UnionFind@{bdi::UnionFind}!rollback@{rollback}}
+\index{rollback@{rollback}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{rollback()}{rollback()}}
+{\footnotesize\ttfamily void bdi\+::\+Union\+Find\+::rollback (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{checkpoint }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Annulla tutte le modifiche fatte dopo {\ttfamily checkpoint}. Molto più veloce di copiare l\textquotesingle{}intera mappa. \Hypertarget{structbdi_1_1UnionFind_ad019afb44b59a745592fd1231fbbf52e}\label{structbdi_1_1UnionFind_ad019afb44b59a745592fd1231fbbf52e} 
+\index{bdi::UnionFind@{bdi::UnionFind}!save\_point@{save\_point}}
+\index{save\_point@{save\_point}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{save\_point()}{save\_point()}}
+{\footnotesize\ttfamily size\+\_\+t bdi\+::\+Union\+Find\+::save\+\_\+point (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Restituisce la posizione attuale nel trail. Salvala prima di tentare un\textquotesingle{}unificazione; usala per rollback in caso di fallimento. \Hypertarget{structbdi_1_1UnionFind_a966da2d3b048ac708452668284edafd1}\label{structbdi_1_1UnionFind_a966da2d3b048ac708452668284edafd1} 
+\index{bdi::UnionFind@{bdi::UnionFind}!unite@{unite}}
+\index{unite@{unite}!bdi::UnionFind@{bdi::UnionFind}}
+\doxysubsubsection{\texorpdfstring{unite()}{unite()}}
+{\footnotesize\ttfamily void bdi\+::\+Union\+Find\+::unite (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+UNITE con union by rank. Unisce le classi di x e y; l\textquotesingle{}albero più basso diventa figlio di quello più alto. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+TRANSPILER/\+CPP\+\_\+\+LIB/\mbox{\hyperlink{Types_8hpp}{Types.\+hpp}}\end{DoxyCompactItemize}

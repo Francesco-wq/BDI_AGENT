@@ -146,12 +146,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8ca8d0f710a0c4b3d41d618df69cfcb8" id="r_a8ca8d0f710a0c4b3d41d618df69cfcb8"><td class="memItemLeft" align="right" valign="top"><a id="a8ca8d0f710a0c4b3d41d618df69cfcb8" name="a8ca8d0f710a0c4b3d41d618df69cfcb8"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>achievement_goal</b> (self, matches)</td></tr>
 <tr class="separator:a8ca8d0f710a0c4b3d41d618df69cfcb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bb9ab5250a48bd07b902221574baa12" id="r_a4bb9ab5250a48bd07b902221574baa12"><td class="memItemLeft" align="right" valign="top"><a id="a4bb9ab5250a48bd07b902221574baa12" name="a4bb9ab5250a48bd07b902221574baa12"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>parallel_goal</b> (self, matches)</td></tr>
+<tr class="separator:a4bb9ab5250a48bd07b902221574baa12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5194445441fb20ff05645050f5c68adf" id="r_a5194445441fb20ff05645050f5c68adf"><td class="memItemLeft" align="right" valign="top"><a id="a5194445441fb20ff05645050f5c68adf" name="a5194445441fb20ff05645050f5c68adf"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>test_goal</b> (self, matches)</td></tr>
 <tr class="separator:a5194445441fb20ff05645050f5c68adf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addea4736535be283030e383259eb4461" id="r_addea4736535be283030e383259eb4461"><td class="memItemLeft" align="right" valign="top"><a id="addea4736535be283030e383259eb4461" name="addea4736535be283030e383259eb4461"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>mental_update</b> (self, matches)</td></tr>
 <tr class="separator:addea4736535be283030e383259eb4461"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7965bbe8cb9211dfe13328d017f86d4d" id="r_a7965bbe8cb9211dfe13328d017f86d4d"><td class="memItemLeft" align="right" valign="top"><a id="a7965bbe8cb9211dfe13328d017f86d4d" name="a7965bbe8cb9211dfe13328d017f86d4d"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>list_expr</b> (self, matches)</td></tr>
+<tr class="separator:a7965bbe8cb9211dfe13328d017f86d4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa650438d065d37275b5af0b53e76bd2" id="r_aaa650438d065d37275b5af0b53e76bd2"><td class="memItemLeft" align="right" valign="top"><a id="aaa650438d065d37275b5af0b53e76bd2" name="aaa650438d065d37275b5af0b53e76bd2"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>list_head_tail</b> (self, matches)</td></tr>
+<tr class="separator:aaa650438d065d37275b5af0b53e76bd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77778ec6884fc1736d1cc64f162d50d3" id="r_a77778ec6884fc1736d1cc64f162d50d3"><td class="memItemLeft" align="right" valign="top"><a id="a77778ec6884fc1736d1cc64f162d50d3" name="a77778ec6884fc1736d1cc64f162d50d3"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>internal_action</b> (self, matches)</td></tr>
 <tr class="separator:a77778ec6884fc1736d1cc64f162d50d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -173,9 +182,11 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><pre class="fragment">@class AgentSpeakToData
-@brief Trasformatore Lark che converte i nodi dell'AST in dizionari Python.
+@brief Trasformatore Lark che converte i nodi dell'albero grammaticale in dizionari Python.
 
-Ogni metodo corrisponde a una regola della grammatica definita in grammar.py.
+Quando lark legge il codice, crea un albero. 
+Questa classe converte i vari elementi che compongono il codice AgentSpeak (es. variabili, numeri) 
+in dizionari Python per renderli facilmente manipolabili.
 </pre> </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a8e369b03dfc708c9934b3677683a9058" name="a8e369b03dfc708c9934b3677683a9058"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e369b03dfc708c9934b3677683a9058">&#9670;&#160;</a></span>literal()</h2>
@@ -202,11 +213,17 @@ Ogni metodo corrisponde a una regola della grammatica definita in grammar.py.
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment"> Trasforma un letterale in un dizionario strutturato con argomenti e annotazioni. </pre> 
+<pre class="fragment">Trasforma un letterale (es. `predicato(arg1)[annotazione]`) in un dizionario.
+Un letterale è come un'affermazione. 
+Un letterale è composto da: 
+--&gt; functor: il nome del letterale
+--&gt; args: gli argomenti tra parentesi
+--&gt; annotations: note aggiuntive opzionali tra parentesi quadre
+</pre> 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>transpiler_python/<b>transpiler.py</b></li>
+<li>TRANSPILER/<b>transpiler.py</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

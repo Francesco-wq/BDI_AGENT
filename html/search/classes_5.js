@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['plan_0',['Plan',['../classbdi_1_1Plan.html',1,'bdi']]]
+  ['node_0',['Node',['../structbdi_1_1UnionFind_1_1Node.html',1,'bdi::UnionFind']]]
 ];

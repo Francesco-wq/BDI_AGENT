@@ -2,8 +2,7 @@
 \hypertarget{classtranspiler_1_1AgentSpeakToData}{}\label{classtranspiler_1_1AgentSpeakToData}\index{transpiler.AgentSpeakToData@{transpiler.AgentSpeakToData}}
 
 
-Inheritance diagram for transpiler.\+Agent\+Speak\+To\+Data\+:
-\nopagebreak
+Inheritance diagram for transpiler.\+Agent\+Speak\+To\+Data\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -12,8 +11,7 @@ Inheritance diagram for transpiler.\+Agent\+Speak\+To\+Data\+:
 \end{figure}
 
 
-Collaboration diagram for transpiler.\+Agent\+Speak\+To\+Data\+:
-\nopagebreak
+Collaboration diagram for transpiler.\+Agent\+Speak\+To\+Data\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -67,11 +65,20 @@ Collaboration diagram for transpiler.\+Agent\+Speak\+To\+Data\+:
 \Hypertarget{classtranspiler_1_1AgentSpeakToData_a8ca8d0f710a0c4b3d41d618df69cfcb8}\label{classtranspiler_1_1AgentSpeakToData_a8ca8d0f710a0c4b3d41d618df69cfcb8} 
 {\bfseries achievement\+\_\+goal} (self, matches)
 \item 
+\Hypertarget{classtranspiler_1_1AgentSpeakToData_a4bb9ab5250a48bd07b902221574baa12}\label{classtranspiler_1_1AgentSpeakToData_a4bb9ab5250a48bd07b902221574baa12} 
+{\bfseries parallel\+\_\+goal} (self, matches)
+\item 
 \Hypertarget{classtranspiler_1_1AgentSpeakToData_a5194445441fb20ff05645050f5c68adf}\label{classtranspiler_1_1AgentSpeakToData_a5194445441fb20ff05645050f5c68adf} 
 {\bfseries test\+\_\+goal} (self, matches)
 \item 
 \Hypertarget{classtranspiler_1_1AgentSpeakToData_addea4736535be283030e383259eb4461}\label{classtranspiler_1_1AgentSpeakToData_addea4736535be283030e383259eb4461} 
 {\bfseries mental\+\_\+update} (self, matches)
+\item 
+\Hypertarget{classtranspiler_1_1AgentSpeakToData_a7965bbe8cb9211dfe13328d017f86d4d}\label{classtranspiler_1_1AgentSpeakToData_a7965bbe8cb9211dfe13328d017f86d4d} 
+{\bfseries list\+\_\+expr} (self, matches)
+\item 
+\Hypertarget{classtranspiler_1_1AgentSpeakToData_aaa650438d065d37275b5af0b53e76bd2}\label{classtranspiler_1_1AgentSpeakToData_aaa650438d065d37275b5af0b53e76bd2} 
+{\bfseries list\+\_\+head\+\_\+tail} (self, matches)
 \item 
 \Hypertarget{classtranspiler_1_1AgentSpeakToData_a77778ec6884fc1736d1cc64f162d50d3}\label{classtranspiler_1_1AgentSpeakToData_a77778ec6884fc1736d1cc64f162d50d3} 
 {\bfseries internal\+\_\+action} (self, matches)
@@ -95,9 +102,11 @@ Collaboration diagram for transpiler.\+Agent\+Speak\+To\+Data\+:
 
 \doxysubsection{Detailed Description}
 \begin{DoxyVerb}@class AgentSpeakToData
-@brief Trasformatore Lark che converte i nodi dell'AST in dizionari Python.
+@brief Trasformatore Lark che converte i nodi dell'albero grammaticale in dizionari Python.
 
-Ogni metodo corrisponde a una regola della grammatica definita in grammar.py.
+Quando lark legge il codice, crea un albero. 
+Questa classe converte i vari elementi che compongono il codice AgentSpeak (es. variabili, numeri) 
+in dizionari Python per renderli facilmente manipolabili.
 \end{DoxyVerb}
  
 
@@ -108,9 +117,15 @@ Ogni metodo corrisponde a una regola della grammatica definita in grammar.py.
 \doxysubsubsection{\texorpdfstring{literal()}{literal()}}
 {\footnotesize\ttfamily transpiler.\+Agent\+Speak\+To\+Data.\+literal (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{matches }\end{DoxyParamCaption})}
 
-\begin{DoxyVerb} Trasforma un letterale in un dizionario strutturato con argomenti e annotazioni. \end{DoxyVerb}
+\begin{DoxyVerb}Trasforma un letterale (es. `predicato(arg1)[annotazione]`) in un dizionario.
+Un letterale è come un'affermazione. 
+Un letterale è composto da: 
+--> functor: il nome del letterale
+--> args: gli argomenti tra parentesi
+--> annotations: note aggiuntive opzionali tra parentesi quadre
+\end{DoxyVerb}
  
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-transpiler\+\_\+python/transpiler.\+py\end{DoxyCompactItemize}
+TRANSPILER/transpiler.\+py\end{DoxyCompactItemize}

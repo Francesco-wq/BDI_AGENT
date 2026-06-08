@@ -11,8 +11,7 @@ Interfaccia astratta che fornisce l\textquotesingle{}accesso allo stato dell\tex
 
 
 
-Inheritance diagram for bdi\+::Agent\+Context\+:
-\nopagebreak
+Inheritance diagram for bdi\+::Agent\+Context\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -38,12 +37,14 @@ virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717ca
 \begin{DoxyCompactList}\small\item\em Inserisce un nuovo evento nella coda dell\textquotesingle{}agente (es\+: sotto-\/obiettivi). \end{DoxyCompactList}\item 
 virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23}{check\+\_\+belief}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const =0
 \begin{DoxyCompactList}\small\item\em Verifica se una credenza esiste nella Belief Base. \end{DoxyCompactList}\item 
-virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ \mbox{\hyperlink{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}{query\+\_\+beliefs}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const =0
+virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} $>$ \mbox{\hyperlink{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}{query\+\_\+beliefs}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const =0
 \begin{DoxyCompactList}\small\item\em Esegue una query complessa e restituisce tutte le possibili unificazioni. \end{DoxyCompactList}\item 
 virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_a8b32d95427cec8213fc1094969a5e127}{add\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args)=0
 \begin{DoxyCompactList}\small\item\em Aggiunge internamente una nuova credenza. \end{DoxyCompactList}\item 
 virtual void \mbox{\hyperlink{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945}{remove\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args)=0
-\begin{DoxyCompactList}\small\item\em Rimuove internamente una credenza esistente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Rimuove internamente una credenza esistente. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classbdi_1_1AgentContext_a3da8971a7442a42a79ccb1a802825072}{execute\+\_\+custom\+\_\+action}} (const std\+::string \&name, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&subst)=0
+\begin{DoxyCompactList}\small\item\em Esegue una funzione custom registrata dal programmatore. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -108,6 +109,20 @@ Verifica se l\textquotesingle{}ultima azione nell\textquotesingle{}ambiente è f
 
 Implemented in \mbox{\hyperlink{classbdi_1_1Intention_aaca56c86d9bd57b01ff998fb5b30bf3b}{bdi\+::\+Intention}}.
 
+\Hypertarget{classbdi_1_1AgentContext_a3da8971a7442a42a79ccb1a802825072}\label{classbdi_1_1AgentContext_a3da8971a7442a42a79ccb1a802825072} 
+\index{bdi::AgentContext@{bdi::AgentContext}!execute\_custom\_action@{execute\_custom\_action}}
+\index{execute\_custom\_action@{execute\_custom\_action}!bdi::AgentContext@{bdi::AgentContext}}
+\doxysubsubsection{\texorpdfstring{execute\_custom\_action()}{execute\_custom\_action()}}
+{\footnotesize\ttfamily virtual bool bdi\+::\+Agent\+Context\+::execute\+\_\+custom\+\_\+action (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&}]{args,  }\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Esegue una funzione custom registrata dal programmatore. 
+
+
+
+Implemented in \mbox{\hyperlink{classbdi_1_1Intention_af11f9e4fc37ae4749aa574c88b2ffd4c}{bdi\+::\+Intention}}.
+
 \Hypertarget{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501}\label{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501} 
 \index{bdi::AgentContext@{bdi::AgentContext}!get\_agent\_name@{get\_agent\_name}}
 \index{get\_agent\_name@{get\_agent\_name}!bdi::AgentContext@{bdi::AgentContext}}
@@ -168,7 +183,7 @@ Implemented in \mbox{\hyperlink{classbdi_1_1Intention_ada0b9440e2315f45f4ad0f906
 \index{bdi::AgentContext@{bdi::AgentContext}!query\_beliefs@{query\_beliefs}}
 \index{query\_beliefs@{query\_beliefs}!bdi::AgentContext@{bdi::AgentContext}}
 \doxysubsubsection{\texorpdfstring{query\_beliefs()}{query\_beliefs()}}
-{\footnotesize\ttfamily virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ bdi\+::\+Agent\+Context\+::query\+\_\+beliefs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+{\footnotesize\ttfamily virtual std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} $>$ bdi\+::\+Agent\+Context\+::query\+\_\+beliefs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
 
 
 
@@ -213,4 +228,4 @@ Implemented in \mbox{\hyperlink{classbdi_1_1Intention_ad3c2f393bc1205cce15efff78
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{AgentContext_8hpp}{Agent\+Context.\+hpp}}\end{DoxyCompactItemize}
+TRANSPILER/\+CPP\+\_\+\+LIB/\mbox{\hyperlink{AgentContext_8hpp}{Agent\+Context.\+hpp}}\end{DoxyCompactItemize}

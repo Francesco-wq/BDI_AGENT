@@ -1,5 +1,5 @@
 \doxysection{Agent\+Context.\+hpp}
-\hypertarget{AgentContext_8hpp_source}{}\label{AgentContext_8hpp_source}\index{transpiler\_python/cppLibrary/AgentContext.hpp@{transpiler\_python/cppLibrary/AgentContext.hpp}}
+\hypertarget{AgentContext_8hpp_source}{}\label{AgentContext_8hpp_source}\index{TRANSPILER/CPP\_LIB/AgentContext.hpp@{TRANSPILER/CPP\_LIB/AgentContext.hpp}}
 \mbox{\hyperlink{AgentContext_8hpp}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ }
@@ -8,41 +8,40 @@
 \DoxyCodeLine{00011\ }
 \DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Types_8hpp}{Types.hpp}}"{}}}
 \DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Event_8hpp}{Event.hpp}}"{}}}
-\DoxyCodeLine{00014\ }
-\DoxyCodeLine{00015\ \textcolor{keyword}{namespace\ }bdi\ \{}
-\DoxyCodeLine{00016\ }
-\DoxyCodeLine{00018\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{ExecutionStatus}}\ \{}
-\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd}{RUNNING}},\ }
-\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c}{SUCCESS}},\ }
-\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419}{FAILED}}\ \ \ }
-\DoxyCodeLine{00022\ \};}
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classbdi_1_1AgentContext}{AgentContext}}\ \{}
-\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classbdi_1_1AgentContext}{\string~AgentContext}}()\ =\ \textcolor{keywordflow}{default};}
-\DoxyCodeLine{00034\ }
-\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a31fd1883246958699a74d73b6ba0c101}{act\_on\_environment}}(\textcolor{keyword}{const}\ std::string\&\ action,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args)\ =\ 0;}
-\DoxyCodeLine{00037\ }
-\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac2c0d465a8b80c79e364e71d91eb9433}{is\_action\_started}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_adfd966a9f7940edaa68daba37f230fce}{is\_action\_completed}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd}{environment\_action\_failed}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d2ec5d4}{reset\_action\_status}}()\ =\ 0;}
-\DoxyCodeLine{00046\ \ \ \ \ }
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501}{get\_agent\_name}}()\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00049\ \ \ \ \ }
-\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe73ce33}{post\_event}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Event}{Event}}\&\ e)\ =\ 0;}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23}{check\_belief}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ query)\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{virtual}\ std::vector<Substitution>\ \mbox{\hyperlink{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}{query\_beliefs}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ query)\ \textcolor{keyword}{const}\ =\ 0;}
-\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{namespace\ }bdi\ \{}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{ExecutionStatus}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ RUNNING,\ \ \textcolor{comment}{//\ Il\ piano\ sta\ ancora\ eseguendo\ i\ suoi\ passi.\ }}
+\DoxyCodeLine{00021\ \ \ \ \ SUCCESS,\ \ \textcolor{comment}{//\ Il\ piano\ è\ terminato\ con\ successo.\ }}
+\DoxyCodeLine{00022\ \ \ \ \ FAILED\ \ \ \ \textcolor{comment}{//\ Il\ piano\ è\ fallito.\ }}
+\DoxyCodeLine{00023\ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }AgentContext;}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{using\ }\mbox{\hyperlink{AgentContext_8hpp_a423a8b4a35c968b0d3b07d901c95fee1}{CustomAction}}\ =\ std::function<bool(\mbox{\hyperlink{classbdi_1_1AgentContext}{AgentContext}}\&,\ \textcolor{keyword}{const}\ std::vector<Term>\&,\ \mbox{\hyperlink{structbdi_1_1UnionFind}{Substitution}}\&)>;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classbdi_1_1AgentContext}{AgentContext}}\ \{}
+\DoxyCodeLine{00038\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classbdi_1_1AgentContext}{\string~AgentContext}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a31fd1883246958699a74d73b6ba0c101}{act\_on\_environment}}(\textcolor{keyword}{const}\ std::string\&\ action,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args)\ =\ 0;}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac2c0d465a8b80c79e364e71d91eb9433}{is\_action\_started}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_adfd966a9f7940edaa68daba37f230fce}{is\_action\_completed}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd}{environment\_action\_failed}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d2ec5d4}{reset\_action\_status}}()\ =\ 0;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classbdi_1_1AgentContext_a5ac071e5bb963042f3974713b97db501}{get\_agent\_name}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe73ce33}{post\_event}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Event}{Event}}\&\ e)\ =\ 0;}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac6f2b3fa283b22eafd89f003bf865b23}{check\_belief}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ query)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{virtual}\ std::vector<Substitution>\ \mbox{\hyperlink{classbdi_1_1AgentContext_a345178c3a1f8c8088f8ec026814d31d3}{query\_beliefs}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbdi_1_1Literal}{Literal}}\&\ query)\ \textcolor{keyword}{const}\ =\ 0;}
 \DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a8b32d95427cec8213fc1094969a5e127}{add\_belief}}(\textcolor{keyword}{const}\ std::string\&\ functor,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args)\ =\ 0;}
-\DoxyCodeLine{00064\ \ \ \ \ }
-\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945}{remove\_belief}}(\textcolor{keyword}{const}\ std::string\&\ functor,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args)\ =\ 0;}
-\DoxyCodeLine{00067\ \};}
-\DoxyCodeLine{00068\ }
-\DoxyCodeLine{00069\ \}\ \textcolor{comment}{//\ namespace\ bdi}}
-\DoxyCodeLine{00070\ }
-\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classbdi_1_1AgentContext_ac810f511bf9936dbe4943fe4543a5945}{remove\_belief}}(\textcolor{keyword}{const}\ std::string\&\ functor,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args)\ =\ 0;}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classbdi_1_1AgentContext_a3da8971a7442a42a79ccb1a802825072}{execute\_custom\_action}}(\textcolor{keyword}{const}\ std::string\&\ name,\ \textcolor{keyword}{const}\ std::vector<Term>\&\ args,\ \mbox{\hyperlink{structbdi_1_1UnionFind}{Substitution}}\&\ subst)\ =\ 0;}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \}\ \textcolor{comment}{//\ namespace\ bdi}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

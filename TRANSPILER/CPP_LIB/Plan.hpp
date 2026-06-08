@@ -47,7 +47,7 @@ public:
      */
     virtual ExecutionStatus execute_step(Substitution& subst, AgentContext& ctx) = 0;
 
-    /** @brief Crea una copia profonda del piano (Pattern Prototype). */
+    /** @brief Crea una copia profonda del piano. */
     virtual std::unique_ptr<Plan> clone() const = 0;
 };
 

@@ -1,0 +1,127 @@
+\doxysection{Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0 Class Reference}
+\hypertarget{classPlan__Static__cleaner__robot__0}{}\label{classPlan__Static__cleaner__robot__0}\index{Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}}
+
+
+Inheritance diagram for Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{classPlan__Static__cleaner__robot__0__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{classPlan__Static__cleaner__robot__0__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classPlan__Static__cleaner__robot__0_aa2de048139f2daf8199f28e316525584}{match}} (const \mbox{\hyperlink{structbdi_1_1Event}{bdi\+::\+Event}} \&event, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&subst) override
+\begin{DoxyCompactList}\small\item\em Verifica se il piano è attivabile da un dato evento. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPlan__Static__cleaner__robot__0_acddd3daea8207551a79d201f379c3261}{check\+\_\+context}} (\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&subst, const \mbox{\hyperlink{classbdi_1_1BeliefBase}{bdi\+::\+Belief\+Base}} \&bb) override
+\begin{DoxyCompactList}\small\item\em Verifica se le pre-\/condizioni (context) del piano sono soddisfatte. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{bdi\+::\+Execution\+Status}} \mbox{\hyperlink{classPlan__Static__cleaner__robot__0_a512baabd48f1aa62c7679de110787d23}{execute\+\_\+step}} (\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&subst, \mbox{\hyperlink{classbdi_1_1AgentContext}{bdi\+::\+Agent\+Context}} \&ctx) override
+\begin{DoxyCompactList}\small\item\em Esegue un singolo passo del piano. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{bdi\+::\+Plan}} $>$ \mbox{\hyperlink{classPlan__Static__cleaner__robot__0_ae9183fea0f8dc3bab8b16979a43c31f6}{clone}} () const override
+\begin{DoxyCompactList}\small\item\em Crea una copia profonda del piano. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlan__Static__cleaner__robot__0_acddd3daea8207551a79d201f379c3261}\label{classPlan__Static__cleaner__robot__0_acddd3daea8207551a79d201f379c3261} 
+\index{Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}!check\_context@{check\_context}}
+\index{check\_context@{check\_context}!Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}}
+\doxysubsubsection{\texorpdfstring{check\_context()}{check\_context()}}
+{\footnotesize\ttfamily bool Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+::check\+\_\+context (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&}]{subst,  }\item[{const \mbox{\hyperlink{classbdi_1_1BeliefBase}{bdi\+::\+Belief\+Base}} \&}]{bb }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Verifica se le pre-\/condizioni (context) del piano sono soddisfatte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em subst} & Sostituzioni correnti (possono essere aggiornate dal contesto). \\
+\hline
+{\em bb} & La base di conoscenza dell\textquotesingle{}agente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se il contesto è logicamente vero. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classbdi_1_1Plan_ae3ce5acd8a5dedb3b22e504c9ff22bf9}{bdi\+::\+Plan}}.
+
+\Hypertarget{classPlan__Static__cleaner__robot__0_ae9183fea0f8dc3bab8b16979a43c31f6}\label{classPlan__Static__cleaner__robot__0_ae9183fea0f8dc3bab8b16979a43c31f6} 
+\index{Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}!clone@{clone}}
+\index{clone@{clone}!Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}}
+\doxysubsubsection{\texorpdfstring{clone()}{clone()}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{bdi\+::\+Plan}} $>$ Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+::clone (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Crea una copia profonda del piano. 
+
+
+
+Implements \mbox{\hyperlink{classbdi_1_1Plan_a4b2edaee6645a39245d374bb58f0232d}{bdi\+::\+Plan}}.
+
+\Hypertarget{classPlan__Static__cleaner__robot__0_a512baabd48f1aa62c7679de110787d23}\label{classPlan__Static__cleaner__robot__0_a512baabd48f1aa62c7679de110787d23} 
+\index{Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}!execute\_step@{execute\_step}}
+\index{execute\_step@{execute\_step}!Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}}
+\doxysubsubsection{\texorpdfstring{execute\_step()}{execute\_step()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{bdi\+::\+Execution\+Status}} Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+::execute\+\_\+step (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&}]{subst,  }\item[{\mbox{\hyperlink{classbdi_1_1AgentContext}{bdi\+::\+Agent\+Context}} \&}]{ctx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Esegue un singolo passo del piano. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em subst} & Variabili correnti dell\textquotesingle{}intenzione. \\
+\hline
+{\em ctx} & Contesto dell\textquotesingle{}agente per interagire con il mondo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Execution\+Status Lo stato dopo l\textquotesingle{}esecuzione del passo (RUNNING, SUCCESS, FAILED). 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classbdi_1_1Plan_abc9b88aa2b9abdc849b72239576546fd}{bdi\+::\+Plan}}.
+
+\Hypertarget{classPlan__Static__cleaner__robot__0_aa2de048139f2daf8199f28e316525584}\label{classPlan__Static__cleaner__robot__0_aa2de048139f2daf8199f28e316525584} 
+\index{Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}!match@{match}}
+\index{match@{match}!Plan\_Static\_cleaner\_robot\_0@{Plan\_Static\_cleaner\_robot\_0}}
+\doxysubsubsection{\texorpdfstring{match()}{match()}}
+{\footnotesize\ttfamily bool Plan\+\_\+\+Static\+\_\+cleaner\+\_\+robot\+\_\+0\+::match (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Event}{bdi\+::\+Event}} \&}]{event,  }\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{bdi\+::\+Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Verifica se il piano è attivabile da un dato evento. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}evento occorso. \\
+\hline
+{\em subst} & Mappa delle variabili da popolare in caso di match. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Se il trigger del piano unifica con l\textquotesingle{}evento. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classbdi_1_1Plan_a54566ea30a8200f8483e367f9df5749d}{bdi\+::\+Plan}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+TRANSPILER/generated\+\_\+cpp\+\_\+file/generated\+\_\+agent\+\_\+plans.\+cpp\end{DoxyCompactItemize}

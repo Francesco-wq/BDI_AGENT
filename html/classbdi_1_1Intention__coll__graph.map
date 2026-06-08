@@ -1,5 +1,7 @@
 <map id="bdi::Intention" name="bdi::Intention">
-<area shape="rect" id="Node000001" title="Rappresenta un&#39;istanza attiva di un piano in fase di esecuzione." alt="" coords="21,79,129,104"/>
+<area shape="rect" id="Node000001" title="Rappresenta un&#39;istanza attiva di un piano in fase di esecuzione." alt="" coords="95,93,203,119"/>
 <area shape="rect" id="Node000002" href="$classbdi_1_1AgentContext.html" title="Interfaccia astratta che fornisce l&#39;accesso allo stato dell&#39;agente e all&#39;ambiente." alt="" coords="5,5,144,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,44,77,79,72,79,72,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,39,141,91,137,95,92,43"/>
+<area shape="rect" id="Node000003" href="$structbdi_1_1UnionFind.html" title=" " alt="" coords="168,5,283,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,43,162,95,158,91,204,39"/>
 </map>

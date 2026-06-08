@@ -80,40 +80,37 @@ $(function() {
   <div class="headertitle"><div class="title">bdi::Literal Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Rappresenta un letterale logico: funtore(argomenti)[annotazioni].  
- <a href="structbdi_1_1Literal.html#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="Types_8hpp_source.html">Types.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7037735118ce01327df04ac0d72319af" id="r_a7037735118ce01327df04ac0d72319af"><td class="memItemLeft" align="right" valign="top"><a id="a7037735118ce01327df04ac0d72319af" name="a7037735118ce01327df04ac0d72319af"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Literal</b> (std::string f, std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; a={}, std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; ann={})</td></tr>
-<tr class="memdesc:a7037735118ce01327df04ac0d72319af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore completo. <br /></td></tr>
 <tr class="separator:a7037735118ce01327df04ac0d72319af"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1a85b43cb5284e67dd5941f46475091a" id="r_a1a85b43cb5284e67dd5941f46475091a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbdi_1_1Literal.html#a1a85b43cb5284e67dd5941f46475091a">unify_with</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;other, <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &amp;subst) const</td></tr>
-<tr class="memdesc:a1a85b43cb5284e67dd5941f46475091a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tenta di unificare questo letterale con un altro.  <br /></td></tr>
-<tr class="separator:a1a85b43cb5284e67dd5941f46475091a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c483479170224090222467564e6c410" id="r_a7c483479170224090222467564e6c410"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbdi_1_1Literal.html#a7c483479170224090222467564e6c410">unify_with</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;other, <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;uf) const</td></tr>
+<tr class="memdesc:a7c483479170224090222467564e6c410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prova a unificare questo letterale con un altro.  <br /></td></tr>
+<tr class="separator:a7c483479170224090222467564e6c410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a802080e56ba2a8457ecc4ae279b28fb2" id="r_a802080e56ba2a8457ecc4ae279b28fb2"><td class="memItemLeft" align="right" valign="top"><a id="a802080e56ba2a8457ecc4ae279b28fb2" name="a802080e56ba2a8457ecc4ae279b28fb2"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>to_string</b> () const</td></tr>
+<tr class="separator:a802080e56ba2a8457ecc4ae279b28fb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a869d936d6648e06b8952d528a375c4dc" id="r_a869d936d6648e06b8952d528a375c4dc"><td class="memItemLeft" align="right" valign="top"><a id="a869d936d6648e06b8952d528a375c4dc" name="a869d936d6648e06b8952d528a375c4dc"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator==</b> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;other) const</td></tr>
-<tr class="memdesc:a869d936d6648e06b8952d528a375c4dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operatore di uguaglianza esatta (non usa unificazione). <br /></td></tr>
 <tr class="separator:a869d936d6648e06b8952d528a375c4dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a4ce944c644b22336d33e5927577d8c8f" id="r_a4ce944c644b22336d33e5927577d8c8f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbdi_1_1Literal.html#a4ce944c644b22336d33e5927577d8c8f">functor</a></td></tr>
+<tr class="memitem:a4ce944c644b22336d33e5927577d8c8f" id="r_a4ce944c644b22336d33e5927577d8c8f"><td class="memItemLeft" align="right" valign="top"><a id="a4ce944c644b22336d33e5927577d8c8f" name="a4ce944c644b22336d33e5927577d8c8f"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>functor</b></td></tr>
 <tr class="separator:a4ce944c644b22336d33e5927577d8c8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a573b1ce4fffc85108393acd2293915a4" id="r_a573b1ce4fffc85108393acd2293915a4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4">args</a></td></tr>
+<tr class="memitem:a573b1ce4fffc85108393acd2293915a4" id="r_a573b1ce4fffc85108393acd2293915a4"><td class="memItemLeft" align="right" valign="top"><a id="a573b1ce4fffc85108393acd2293915a4" name="a573b1ce4fffc85108393acd2293915a4"></a>
+std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>args</b></td></tr>
 <tr class="separator:a573b1ce4fffc85108393acd2293915a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ac3a6c178150b808bc93d0ce5496431" id="r_a3ac3a6c178150b808bc93d0ce5496431"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431">annotations</a></td></tr>
+<tr class="memitem:a3ac3a6c178150b808bc93d0ce5496431" id="r_a3ac3a6c178150b808bc93d0ce5496431"><td class="memItemLeft" align="right" valign="top"><a id="a3ac3a6c178150b808bc93d0ce5496431" name="a3ac3a6c178150b808bc93d0ce5496431"></a>
+std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>annotations</b></td></tr>
 <tr class="separator:a3ac3a6c178150b808bc93d0ce5496431"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Rappresenta un letterale logico: funtore(argomenti)[annotazioni]. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a1a85b43cb5284e67dd5941f46475091a" name="a1a85b43cb5284e67dd5941f46475091a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a85b43cb5284e67dd5941f46475091a">&#9670;&#160;</a></span>unify_with()</h2>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7c483479170224090222467564e6c410" name="a7c483479170224090222467564e6c410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c483479170224090222467564e6c410">&#9670;&#160;</a></span>unify_with()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -130,8 +127,8 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &amp;&#160;</td>
-          <td class="paramname"><em>subst</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;&#160;</td>
+          <td class="paramname"><em>uf</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -146,66 +143,13 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tenta di unificare questo letterale con un altro. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">other</td><td>Il letterale con cui confrontarsi. </td></tr>
-    <tr><td class="paramname">subst</td><td>La mappa delle sostituzioni da aggiornare. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true Se i letterali unificano (funtore, argomenti e annotazioni compatibili). </dd></dl>
-
-</div>
-</div>
-<h2 class="groupheader">Member Data Documentation</h2>
-<a id="a3ac3a6c178150b808bc93d0ce5496431" name="a3ac3a6c178150b808bc93d0ce5496431"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ac3a6c178150b808bc93d0ce5496431">&#9670;&#160;</a></span>annotations</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="structbdi_1_1Term.html">Term</a>&gt; bdi::Literal::annotations</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Metadati opzionali (es: source(self)). </p>
-
-</div>
-</div>
-<a id="a573b1ce4fffc85108393acd2293915a4" name="a573b1ce4fffc85108393acd2293915a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a573b1ce4fffc85108393acd2293915a4">&#9670;&#160;</a></span>args</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="structbdi_1_1Term.html">Term</a>&gt; bdi::Literal::args</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Lista degli argomenti (es: X, "lontano"). </p>
-
-</div>
-</div>
-<a id="a4ce944c644b22336d33e5927577d8c8f" name="a4ce944c644b22336d33e5927577d8c8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ce944c644b22336d33e5927577d8c8f">&#9670;&#160;</a></span>functor</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string bdi::Literal::functor</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Nome della relazione (es: "nemico"). </p>
+<p>Prova a unificare questo letterale con un altro. </p>
+<p>Usa il trail di <a class="el" href="structbdi_1_1UnionFind.html">UnionFind</a> per il rollback: niente copie dell'intera struttura, solo le entry modificate. </p>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>transpiler_python/cppLibrary/<a class="el" href="Types_8hpp_source.html">Types.hpp</a></li>
+<li>TRANSPILER/CPP_LIB/<a class="el" href="Types_8hpp_source.html">Types.hpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

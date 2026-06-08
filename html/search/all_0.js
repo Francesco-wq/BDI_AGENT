@@ -10,9 +10,5 @@ var searchData=
   ['agent_2ehpp_7',['Agent.hpp',['../Agent_8hpp.html',1,'']]],
   ['agentcontext_8',['AgentContext',['../classbdi_1_1AgentContext.html',1,'bdi']]],
   ['agentcontext_2ehpp_9',['AgentContext.hpp',['../AgentContext_8hpp.html',1,'']]],
-  ['agentspeaktodata_10',['AgentSpeakToData',['../classtranspiler_1_1AgentSpeakToData.html',1,'transpiler']]],
-  ['annotations_11',['annotations',['../structbdi_1_1Literal.html#a3ac3a6c178150b808bc93d0ce5496431',1,'bdi::Literal']]],
-  ['args_12',['args',['../structbdi_1_1Literal.html#a573b1ce4fffc85108393acd2293915a4',1,'bdi::Literal']]],
-  ['as_5fdouble_13',['as_double',['../structbdi_1_1Term.html#a13e6284a65a2506785c39b689d03f5c9',1,'bdi::Term']]],
-  ['as_5fstring_14',['as_string',['../structbdi_1_1Term.html#a604732d74c4b4a253b2abfed989d5080',1,'bdi::Term']]]
+  ['agentspeaktodata_10',['AgentSpeakToData',['../classtranspiler_1_1AgentSpeakToData.html',1,'transpiler']]]
 ];

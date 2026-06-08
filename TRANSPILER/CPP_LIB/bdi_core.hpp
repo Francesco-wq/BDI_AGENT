@@ -4,7 +4,7 @@
  * 
  * @mainpage Libreria BDI Agent Core
  * 
- * Questa libreria fornisce un'implementazione leggera ed efficiente di un motore
+ * Questo insieme di file fornisce un'implementazione leggera ed efficiente di un motore
  * di ragionamento BDI (Belief-Desire-Intention) ispirato al linguaggio AgentSpeak.
  * 
  * @section features Caratteristiche principali:
@@ -18,15 +18,14 @@
  * - @ref bdi::BeliefBase : Gestione della conoscenza.
  * - @ref bdi::Intention : Esecuzione dei piani attivi.
  * - @ref bdi::Term : Rappresentazione dei dati logici.
- * 
- * @author Francesco
- * @date Maggio 2026
  */
 
 #ifndef BDI_CORE_HPP
 #define BDI_CORE_HPP
 
 #include "Types.hpp"
+#include "Stdlib.hpp"
+#include "Resolution.hpp"
 #include "AgentContext.hpp"
 #include "BeliefBase.hpp"
 #include "Plan.hpp"

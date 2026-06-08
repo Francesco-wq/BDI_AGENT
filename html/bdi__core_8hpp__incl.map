@@ -1,48 +1,56 @@
-<map id="transpiler_python/cppLibrary/bdi_core.hpp" name="transpiler_python/cppLibrary/bdi_core.hpp">
-<area shape="rect" id="Node000001" title="Master header della libreria Core per Agenti BDI." alt="" coords="53,5,261,45"/>
-<area shape="rect" id="Node000002" href="$Types_8hpp.html" title="Definizioni dei tipi base per la logica BDI." alt="" coords="291,460,378,485"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,48,82,70,46,99,19,135,11,156,8,178,8,327,10,348,16,366,37,397,68,421,107,439,151,452,196,461,278,468,277,474,195,466,149,457,105,444,65,426,33,401,11,368,5,349,3,327,3,178,6,155,14,133,42,95,79,65,115,43"/>
-<area shape="rect" id="Node000008" href="$AgentContext_8hpp.html" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="347,313,485,339"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="172,44,225,117,318,222,396,302,392,305,315,226,221,120,167,47"/>
-<area shape="rect" id="Node000009" href="$Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="271,387,358,412"/>
-<area shape="poly" id="edge30_Node000001_Node000009" title=" " alt="" coords="151,46,132,101,114,178,111,219,113,261,123,301,142,337,166,360,195,376,227,387,258,393,257,398,225,392,193,381,162,365,138,340,118,303,108,262,105,219,109,177,126,100,146,44"/>
-<area shape="rect" id="Node000010" href="$BeliefBase_8hpp.html" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="152,313,272,339"/>
-<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="152,47,139,88,128,144,126,205,131,236,141,264,157,286,179,304,176,308,154,290,136,267,126,237,121,206,122,143,134,87,147,45"/>
-<area shape="rect" id="Node000011" href="$Plan_8hpp.html" title="Definizione della classe base per i piani BDI." alt="" coords="378,240,457,265"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="178,43,246,110,336,190,390,230,387,234,333,194,242,114,174,47"/>
-<area shape="rect" id="Node000013" href="$Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="404,93,492,119"/>
-<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="228,43,393,87,392,92,226,48"/>
-<area shape="rect" id="Node000014" href="$Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="595,167,703,192"/>
-<area shape="poly" id="edge31_Node000001_Node000014" title=" " alt="" coords="262,35,380,55,444,71,505,91,570,123,624,156,621,161,568,127,503,96,442,76,379,60,261,40"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="393,533,452,559"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,483,399,522,396,527,347,487"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="482,533,545,559"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="364,483,473,526,471,531,362,488"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="225,533,276,559"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="323,487,277,526,273,522,319,483"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="301,533,369,559"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="337,486,337,520,332,520,332,486"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="660,533,740,559"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="379,480,647,532,646,537,378,485"/>
-<area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="412,340,372,413,351,449,346,447,367,411,407,338"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="401,341,344,381,341,376,398,336"/>
-<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="321,412,330,446,325,448,315,413"/>
-<area shape="poly" id="edge12_Node000010_Node000002" title=" " alt="" coords="219,338,235,372,261,410,283,432,306,450,303,454,279,436,257,414,231,375,214,340"/>
-<area shape="poly" id="edge14_Node000011_Node000008" title=" " alt="" coords="420,266,419,300,414,300,414,266"/>
-<area shape="poly" id="edge15_Node000011_Node000010" title=" " alt="" coords="385,268,259,311,257,306,383,263"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="560,313,637,339"/>
-<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="447,263,557,306,555,311,445,268"/>
-<area shape="poly" id="edge27_Node000013_Node000004" title=" " alt="" coords="454,118,476,199,500,313,512,428,516,519,510,520,506,429,495,314,471,200,449,120"/>
-<area shape="poly" id="edge29_Node000013_Node000007" title=" " alt="" coords="493,110,617,129,677,145,701,154,718,165,737,184,747,203,752,224,753,251,753,401,750,435,740,468,716,522,711,520,735,466,744,434,748,401,748,251,747,225,743,205,732,187,714,169,698,159,676,150,616,134,492,115"/>
-<area shape="poly" id="edge19_Node000013_Node000009" title=" " alt="" coords="405,121,368,139,351,152,337,168,323,193,314,220,306,277,307,331,312,373,307,374,302,331,301,277,309,219,319,191,332,165,347,148,365,135,403,116"/>
-<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="404,117,347,135,318,150,292,169,266,200,245,235,221,301,216,299,241,233,262,196,289,165,315,145,345,130,403,112"/>
-<area shape="poly" id="edge25_Node000013_Node000011" title=" " alt="" coords="448,120,425,227,420,226,443,119"/>
-<area shape="poly" id="edge28_Node000013_Node000012" title=" " alt="" coords="467,117,493,138,519,165,543,200,564,236,592,299,587,302,559,239,539,202,515,168,489,142,463,121"/>
-<area shape="poly" id="edge20_Node000013_Node000014" title=" " alt="" coords="481,116,605,159,603,165,479,121"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="347,167,410,192"/>
-<area shape="poly" id="edge26_Node000013_Node000015" title=" " alt="" coords="438,121,401,159,397,155,435,117"/>
-<area shape="poly" id="edge24_Node000014_Node000007" title=" " alt="" coords="659,191,686,247,698,285,703,325,703,401,703,520,697,520,697,401,697,325,693,286,681,249,654,193"/>
-<area shape="poly" id="edge21_Node000014_Node000008" title=" " alt="" coords="632,194,448,308,445,304,629,190"/>
-<area shape="poly" id="edge22_Node000014_Node000011" title=" " alt="" coords="613,195,469,239,467,233,611,189"/>
-<area shape="poly" id="edge23_Node000014_Node000012" title=" " alt="" coords="648,193,610,301,605,300,643,192"/>
+<map id="TRANSPILER/CPP_LIB/bdi_core.hpp" name="TRANSPILER/CPP_LIB/bdi_core.hpp">
+<area shape="rect" id="Node000001" title="Master header della libreria Core per Agenti BDI." alt="" coords="78,5,237,45"/>
+<area shape="rect" id="Node000002" href="$Types_8hpp.html" title="Definizioni dei tipi base per la logica dell&#39;agente (Il suo Vocabolario)." alt="" coords="373,460,459,485"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,48,82,70,46,99,19,135,11,156,8,178,8,327,11,340,18,352,46,375,89,396,141,414,257,443,359,461,359,466,256,448,139,419,86,401,43,380,14,356,6,342,3,328,3,178,6,155,14,133,42,95,79,65,115,43"/>
+<area shape="rect" id="Node000009" href="$AgentContext_8hpp.html" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="299,313,437,339"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="162,45,170,89,185,147,210,208,227,237,247,263,279,289,314,306,312,311,276,293,243,267,223,240,205,211,180,148,164,90,157,46"/>
+<area shape="rect" id="Node000010" href="$Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="323,387,410,412"/>
+<area shape="poly" id="edge35_Node000001_Node000010" title=" " alt="" coords="136,47,111,71,86,102,66,139,61,158,59,178,59,254,65,284,81,304,138,336,206,357,311,382,309,388,205,362,136,341,78,308,60,287,53,254,53,178,55,157,61,136,81,99,107,68,132,44"/>
+<area shape="rect" id="Node000012" href="$BeliefBase_8hpp.html" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="149,313,269,339"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="152,47,139,88,128,143,126,205,131,235,141,264,157,286,177,304,174,308,153,290,136,267,126,237,121,205,123,143,134,87,147,45"/>
+<area shape="rect" id="Node000014" href="$Plan_8hpp.html" title="Definizione della classe base per i piani BDI." alt="" coords="257,240,335,265"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="171,44,284,227,279,229,167,47"/>
+<area shape="rect" id="Node000015" href="$Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="519,93,607,119"/>
+<area shape="poly" id="edge20_Node000001_Node000015" title=" " alt="" coords="237,39,505,91,504,96,236,45"/>
+<area shape="rect" id="Node000016" href="$Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="347,167,455,192"/>
+<area shape="poly" id="edge36_Node000001_Node000016" title=" " alt="" coords="194,43,279,91,376,156,373,161,276,96,192,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="381,533,440,559"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="418,486,415,520,410,520,412,485"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="557,533,619,559"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="445,483,548,526,546,530,443,488"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="759,533,883,559"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="460,479,746,529,745,534,459,484"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="465,533,533,559"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="431,483,476,522,473,526,428,487"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="644,533,721,559"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="460,483,631,528,630,533,458,488"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="272,533,357,559"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="401,488,344,527,341,523,398,483"/>
+<area shape="poly" id="edge9_Node000009_Node000002" title=" " alt="" coords="386,337,407,358,425,386,430,418,426,447,421,447,425,418,420,388,403,361,382,341"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="370,339,370,373,364,373,365,339"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="553,387,639,412"/>
+<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="405,336,547,380,545,385,404,341"/>
+<area shape="poly" id="edge11_Node000010_Node000002" title=" " alt="" coords="377,411,402,447,398,450,373,414"/>
+<area shape="poly" id="edge14_Node000012_Node000002" title=" " alt="" coords="212,338,218,374,225,393,237,410,264,431,295,447,328,457,359,464,358,469,326,462,293,452,261,436,233,414,220,396,212,375,207,339"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="247,387,297,412"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="222,337,255,374,251,378,218,341"/>
+<area shape="poly" id="edge17_Node000014_Node000007" title=" " alt="" coords="336,261,392,281,451,311,481,335,500,358,518,382,543,410,662,522,658,526,539,414,514,385,496,361,477,339,448,316,390,286,335,266"/>
+<area shape="poly" id="edge18_Node000014_Node000009" title=" " alt="" coords="310,264,348,302,345,306,306,268"/>
+<area shape="poly" id="edge19_Node000014_Node000012" title=" " alt="" coords="284,267,236,307,232,302,280,263"/>
+<area shape="poly" id="edge30_Node000015_Node000004" title=" " alt="" coords="598,116,641,135,686,164,705,182,721,202,732,225,736,251,736,327,733,359,723,390,709,419,691,446,652,493,616,526,612,523,648,489,687,443,704,417,718,388,727,358,731,327,731,252,727,227,717,205,701,185,682,168,638,140,596,121"/>
+<area shape="poly" id="edge33_Node000015_Node000005" title=" " alt="" coords="607,108,676,120,714,130,751,144,784,162,812,186,831,215,837,251,837,401,834,465,828,520,822,519,829,465,832,401,832,252,826,217,808,189,781,167,749,149,712,135,675,125,607,113"/>
+<area shape="poly" id="edge31_Node000015_Node000007" title=" " alt="" coords="608,113,663,129,721,155,747,173,768,195,782,221,787,251,787,401,779,439,760,474,735,504,711,526,707,523,732,500,756,471,774,438,781,400,781,252,777,223,763,198,743,177,718,160,661,134,606,118"/>
+<area shape="poly" id="edge22_Node000015_Node000010" title=" " alt="" coords="553,120,536,141,523,168,520,179,523,191,530,205,539,214,548,224,556,239,559,253,556,266,527,307,489,340,449,365,412,384,409,379,446,360,486,335,523,303,551,264,554,253,551,241,544,227,535,218,525,208,517,193,515,179,517,166,532,138,549,117"/>
+<area shape="poly" id="edge34_Node000015_Node000011" title=" " alt="" coords="583,117,609,137,629,165,638,194,642,223,638,281,625,334,610,375,605,373,620,333,633,280,637,223,633,195,624,168,605,141,580,121"/>
+<area shape="poly" id="edge21_Node000015_Node000012" title=" " alt="" coords="519,112,473,118,420,128,364,144,312,169,278,197,252,233,232,269,220,301,215,299,228,267,247,230,274,193,309,164,362,139,419,123,472,112,518,107"/>
+<area shape="poly" id="edge28_Node000015_Node000014" title=" " alt="" coords="519,111,477,115,429,125,381,142,338,169,316,196,304,227,299,226,312,194,334,165,378,137,427,120,476,110,518,105"/>
+<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="538,121,441,163,439,159,536,116"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="461,240,541,265"/>
+<area shape="poly" id="edge32_Node000015_Node000017" title=" " alt="" coords="578,117,593,132,606,151,613,172,609,193,585,219,555,237,553,232,582,215,604,191,608,172,602,153,589,136,575,121"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="531,167,594,192"/>
+<area shape="poly" id="edge29_Node000015_Node000018" title=" " alt="" coords="565,119,565,153,560,153,560,119"/>
+<area shape="poly" id="edge26_Node000016_Node000007" title=" " alt="" coords="408,191,424,226,451,264,478,286,505,301,556,319,582,328,607,340,631,358,654,385,671,419,681,455,686,519,681,520,676,456,666,421,650,388,627,362,604,344,580,333,555,324,502,306,475,291,447,267,420,228,403,193"/>
+<area shape="poly" id="edge24_Node000016_Node000009" title=" " alt="" coords="401,193,376,301,371,299,396,192"/>
+<area shape="poly" id="edge25_Node000016_Node000014" title=" " alt="" coords="386,194,326,235,323,230,383,190"/>
+<area shape="poly" id="edge27_Node000016_Node000017" title=" " alt="" coords="419,190,475,230,472,234,416,194"/>
 </map>

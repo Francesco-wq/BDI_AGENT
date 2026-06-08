@@ -1,5 +1,5 @@
-\doxysection{transpiler\+\_\+python/cpp\+Library/\+Agent.hpp File Reference}
-\hypertarget{Agent_8hpp}{}\label{Agent_8hpp}\index{transpiler\_python/cppLibrary/Agent.hpp@{transpiler\_python/cppLibrary/Agent.hpp}}
+\doxysection{TRANSPILER/\+CPP\+\_\+\+LIB/\+Agent.hpp File Reference}
+\hypertarget{Agent_8hpp}{}\label{Agent_8hpp}\index{TRANSPILER/CPP\_LIB/Agent.hpp@{TRANSPILER/CPP\_LIB/Agent.hpp}}
 
 
 Definizione del motore principale dell\textquotesingle{}agente BDI.  
@@ -13,6 +13,8 @@ Definizione del motore principale dell\textquotesingle{}agente BDI.
 {\ttfamily \#include $<$vector$>$}\newline
 {\ttfamily \#include $<$memory$>$}\newline
 {\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
 Include dependency graph for Agent.\+hpp\+:
 \nopagebreak
 \begin{figure}[H]
@@ -26,7 +28,7 @@ This graph shows which files directly or indirectly include this file\+:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=236pt]{Agent_8hpp__dep__incl}
+\includegraphics[width=225pt]{Agent_8hpp__dep__incl}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Classes}
@@ -39,3 +41,4 @@ class \mbox{\hyperlink{classbdi_1_1Agent}{bdi\+::\+Agent}}
 \doxysubsection{Detailed Description}
 Definizione del motore principale dell\textquotesingle{}agente BDI. 
 
+Questo file contiene la classe "{}\+Agent"{}, che è letteralmente il cervello dell\textquotesingle{}agente. Immagina la classe Agent come il direttore d\textquotesingle{}orchestra che coordina tutte le altre parti\+: la memoria (Belief\+Base), la libreria di azioni (Piani), e le cose da fare (Eventi e Intenzioni). 

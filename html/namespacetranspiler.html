@@ -111,12 +111,10 @@ corrispondente utilizzando dei template Jinja2.
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Compila un sistema multi-agente partendo da una lista di file ASL.
-
-@param file_paths Lista di percorsi ai file .asl degli agenti.
-Genera i file:
-- generated_agent_plans.cpp: Contenente le classi dei piani.
-- main.cpp: Il punto di ingresso della simulazione.
+<pre class="fragment">@brief Il motore principale che unisce tutto.
+Prende i vari file che vengono passati in input li trasforma 
+ed infine li converte in file C++ pronti all'uso. 
+Tutti i file C++ vengono salvati nella cartella generated_cpp_file 
 </pre> 
 </div>
 </div>
@@ -145,11 +143,11 @@ Genera i file:
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Collega i nodi logici di una congiunzione per la generazione di codice.
+<pre class="fragment">@brief Collega i nodi logici (E, O, NON) per dire al programma "cosa fare dopo".
 
-Questa funzione attraversa l'albero sintattico del contesto per impostare
-i riferimenti ai nodi successivi, necessari al template C++ per implementare
-correttamente il backtracking durante l'esecuzione del piano.
+Nel codice C++ che genereremo, il programma dovrà valutare delle condizioni 
+logiche complesse. Questa funzione aggiunge delle "briciole di pane" (_parent_and)
+così il C++ saprà sempre qual è la prossima condizione da verificare.
 </pre> 
 </div>
 </div>

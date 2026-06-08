@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>VESNA PRO C++: transpiler_python/cppLibrary/AgentContext.hpp File Reference</title>
+<title>VESNA PRO C++: TRANSPILER/CPP_LIB/AgentContext.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,12 +69,13 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_b4b90ecd1a35fa95229d34e7c1413b94.html">transpiler_python</a></li><li class="navelem"><a class="el" href="dir_bbd2d74739f28d562d6e2832bba70682.html">cppLibrary</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_7d6a4cb1046015bfe515323edd429ec7.html">TRANSPILER</a></li><li class="navelem"><a class="el" href="dir_1197219dc0773a1a168c2b06b42b966b.html">CPP_LIB</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a>  </div>
   <div class="headertitle"><div class="title">AgentContext.hpp File Reference</div></div>
 </div><!--header-->
@@ -84,48 +85,55 @@ $(function() {
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="Types_8hpp_source.html">Types.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="Event_8hpp_source.html">Event.hpp</a>&quot;</code><br />
+<code>#include &lt;functional&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for AgentContext.hpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="AgentContext_8hpp__incl.png" border="0" usemap="#atranspiler__python_2cppLibrary_2AgentContext_8hpp" alt=""/></div>
-<map name="atranspiler__python_2cppLibrary_2AgentContext_8hpp" id="atranspiler__python_2cppLibrary_2AgentContext_8hpp">
-<area shape="rect" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="97,5,305,45"/>
-<area shape="rect" href="Types_8hpp.html" title="Definizioni dei tipi base per la logica BDI." alt="" coords="158,167,245,192"/>
-<area shape="poly" title=" " alt="" coords="198,46,190,80,189,118,196,153,191,154,184,119,185,79,193,45"/>
-<area shape="rect" href="Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="199,93,286,119"/>
-<area shape="poly" title=" " alt="" coords="214,44,232,80,228,82,209,47"/>
+<div class="center"><img src="AgentContext_8hpp__incl.png" border="0" usemap="#aTRANSPILER_2CPP__LIB_2AgentContext_8hpp" alt=""/></div>
+<map name="aTRANSPILER_2CPP__LIB_2AgentContext_8hpp" id="aTRANSPILER_2CPP__LIB_2AgentContext_8hpp">
+<area shape="rect" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="259,5,418,45"/>
+<area shape="rect" href="Types_8hpp.html" title="Definizioni dei tipi base per la logica dell&#39;agente (Il suo Vocabolario)." alt="" coords="254,167,341,192"/>
+<area shape="poly" title=" " alt="" coords="318,48,299,69,285,94,282,124,289,153,284,154,277,124,280,93,295,66,314,44"/>
+<area shape="rect" href="Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="295,93,382,119"/>
+<area shape="poly" title=" " alt="" coords="341,46,341,79,336,79,336,46"/>
+<area shape="rect" title=" " alt="" coords="406,93,493,119"/>
+<area shape="poly" title=" " alt="" coords="367,43,423,83,420,87,364,48"/>
 <area shape="rect" title=" " alt="" coords="5,240,64,265"/>
-<area shape="poly" title=" " alt="" coords="176,194,75,237,73,232,174,190"/>
+<area shape="poly" title=" " alt="" coords="255,195,78,242,76,237,254,190"/>
 <area shape="rect" title=" " alt="" coords="89,240,151,265"/>
-<area shape="poly" title=" " alt="" coords="190,194,145,233,142,229,187,190"/>
-<area shape="rect" title=" " alt="" coords="176,240,227,265"/>
-<area shape="poly" title=" " alt="" coords="204,192,204,226,199,226,199,192"/>
-<area shape="rect" title=" " alt="" coords="251,240,319,265"/>
-<area shape="poly" title=" " alt="" coords="217,190,263,229,259,233,213,194"/>
-<area shape="rect" title=" " alt="" coords="344,240,424,265"/>
-<area shape="poly" title=" " alt="" coords="232,190,342,232,340,237,230,195"/>
-<area shape="poly" title=" " alt="" coords="238,120,217,156,213,153,234,118"/>
+<area shape="poly" title=" " alt="" coords="270,194,162,237,160,232,268,190"/>
+<area shape="rect" title=" " alt="" coords="175,240,299,265"/>
+<area shape="poly" title=" " alt="" coords="289,194,258,231,254,228,285,191"/>
+<area shape="rect" title=" " alt="" coords="323,240,391,265"/>
+<area shape="poly" title=" " alt="" coords="309,191,341,228,337,231,305,194"/>
+<area shape="rect" title=" " alt="" coords="416,240,493,265"/>
+<area shape="poly" title=" " alt="" coords="324,190,418,232,416,237,322,194"/>
+<area shape="rect" title=" " alt="" coords="517,240,603,265"/>
+<area shape="poly" title=" " alt="" coords="340,189,505,234,503,239,339,195"/>
+<area shape="poly" title=" " alt="" coords="334,120,313,156,309,153,330,118"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><img src="AgentContext_8hpp__dep__incl.png" border="0" usemap="#atranspiler__python_2cppLibrary_2AgentContext_8hppdep" alt=""/></div>
-<map name="atranspiler__python_2cppLibrary_2AgentContext_8hppdep" id="atranspiler__python_2cppLibrary_2AgentContext_8hppdep">
-<area shape="rect" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="147,5,355,45"/>
-<area shape="rect" href="Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="5,181,213,221"/>
-<area shape="poly" title=" " alt="" coords="187,54,160,72,137,95,125,116,118,139,112,182,107,181,113,138,120,114,133,92,156,68,185,50"/>
-<area shape="rect" href="bdi__core_8hpp.html" title="Master header della libreria Core per Agenti BDI." alt="" coords="167,357,375,397"/>
-<area shape="poly" title=" " alt="" coords="322,49,348,67,369,92,385,125,390,144,391,166,387,192,377,224,338,311,320,337,297,359,294,355,315,334,334,308,372,222,382,191,385,165,385,145,380,127,364,95,345,71,319,54"/>
-<area shape="rect" href="Plan_8hpp.html" title="Definizione della classe base per i piani BDI." alt="" coords="147,93,355,133"/>
-<area shape="poly" title=" " alt="" coords="253,59,253,93,248,93,248,59"/>
-<area shape="rect" href="Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="96,269,304,309"/>
-<area shape="poly" title=" " alt="" coords="141,229,182,267,178,271,137,233"/>
-<area shape="poly" title=" " alt="" coords="93,234,79,272,79,291,86,308,102,326,122,340,167,360,165,365,119,345,99,330,82,311,74,292,74,271,88,232"/>
-<area shape="poly" title=" " alt="" coords="226,318,257,355,253,359,222,322"/>
-<area shape="poly" title=" " alt="" coords="209,143,142,184,139,179,207,138"/>
-<area shape="poly" title=" " alt="" coords="247,147,228,222,210,270,205,268,223,221,242,146"/>
-<area shape="poly" title=" " alt="" coords="270,144,297,201,319,269,322,289,319,310,306,337,290,359,286,356,302,334,313,309,317,289,313,270,292,203,266,146"/>
+<div class="center"><img src="AgentContext_8hpp__dep__incl.png" border="0" usemap="#aTRANSPILER_2CPP__LIB_2AgentContext_8hppdep" alt=""/></div>
+<map name="aTRANSPILER_2CPP__LIB_2AgentContext_8hppdep" id="aTRANSPILER_2CPP__LIB_2AgentContext_8hppdep">
+<area shape="rect" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="123,5,281,45"/>
+<area shape="rect" href="Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="5,181,164,221"/>
+<area shape="poly" title=" " alt="" coords="155,55,132,73,112,95,101,116,94,139,88,181,83,181,89,138,96,114,108,92,128,69,152,50"/>
+<area shape="rect" href="bdi__core_8hpp.html" title="Master header della libreria Core per Agenti BDI." alt="" coords="131,357,289,397"/>
+<area shape="poly" title=" " alt="" coords="257,51,279,69,296,92,310,127,313,168,300,226,266,311,250,337,232,358,228,355,246,334,261,308,295,224,308,168,305,128,292,95,275,73,254,55"/>
+<area shape="rect" href="Plan_8hpp.html" title="Definizione della classe base per i piani BDI." alt="" coords="123,93,281,133"/>
+<area shape="poly" title=" " alt="" coords="205,59,205,93,199,93,199,59"/>
+<area shape="rect" href="Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="72,269,231,309"/>
+<area shape="poly" title=" " alt="" coords="110,231,139,267,134,271,106,234"/>
+<area shape="poly" title=" " alt="" coords="68,235,55,272,55,291,62,308,75,324,92,338,132,357,129,362,89,342,72,328,57,311,50,292,50,271,63,233"/>
+<area shape="poly" title=" " alt="" coords="174,319,199,356,195,359,170,322"/>
+<area shape="rect" href="generated__agent__plans_8cpp_source.html" title=" " alt="" coords="113,445,307,500"/>
+<area shape="poly" title=" " alt="" coords="213,411,213,445,207,445,207,411"/>
+<area shape="poly" title=" " alt="" coords="166,144,112,183,109,179,163,140"/>
+<area shape="poly" title=" " alt="" coords="198,147,179,222,162,270,157,268,174,221,193,146"/>
+<area shape="poly" title=" " alt="" coords="220,145,233,179,244,220,250,265,246,310,237,336,225,358,220,356,232,334,241,309,245,265,239,221,228,180,215,147"/>
 </map>
 </div>
 </div>
@@ -137,11 +145,18 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interfaccia astratta che fornisce l'accesso allo stato dell'agente e all'ambiente.  <a href="classbdi_1_1AgentContext.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a423a8b4a35c968b0d3b07d901c95fee1" id="r_a423a8b4a35c968b0d3b07d901c95fee1"><td class="memItemLeft" align="right" valign="top"><a id="a423a8b4a35c968b0d3b07d901c95fee1" name="a423a8b4a35c968b0d3b07d901c95fee1"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>bdi::CustomAction</b> = std::function&lt; bool(<a class="el" href="classbdi_1_1AgentContext.html">AgentContext</a> &amp;, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;, <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a423a8b4a35c968b0d3b07d901c95fee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Definizione di una funzione custom per l'utente. <br /></td></tr>
+<tr class="separator:a423a8b4a35c968b0d3b07d901c95fee1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:a3dc9281afe37319200e05327c2e361be" id="r_a3dc9281afe37319200e05327c2e361be"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="AgentContext_8hpp.html#a3dc9281afe37319200e05327c2e361be">bdi::ExecutionStatus</a> { <a class="el" href="AgentContext_8hpp.html#a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd">RUNNING</a>
-, <a class="el" href="AgentContext_8hpp.html#a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c">SUCCESS</a>
-, <a class="el" href="AgentContext_8hpp.html#a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419">FAILED</a>
+<tr class="memitem:a3dc9281afe37319200e05327c2e361be" id="r_a3dc9281afe37319200e05327c2e361be"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="AgentContext_8hpp.html#a3dc9281afe37319200e05327c2e361be">bdi::ExecutionStatus</a> { <b>RUNNING</b>
+, <b>SUCCESS</b>
+, <b>FAILED</b>
  }</td></tr>
 <tr class="separator:a3dc9281afe37319200e05327c2e361be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -169,14 +184,6 @@ Enumerations</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Rappresenta lo stato di avanzamento di un'intenzione. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd" name="a3dc9281afe37319200e05327c2e361bea43491564ebcfd38568918efbd6e840fd"></a>RUNNING&#160;</td><td class="fielddoc"><p>Il piano sta ancora eseguendo i suoi passi. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c" name="a3dc9281afe37319200e05327c2e361bead0749aaba8b833466dfcbb0428e4f89c"></a>SUCCESS&#160;</td><td class="fielddoc"><p>Il piano è terminato con successo. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419" name="a3dc9281afe37319200e05327c2e361beab9e14d9b2886bcff408b85aefa780419"></a>FAILED&#160;</td><td class="fielddoc"><p>Il piano è fallito. </p>
-</td></tr>
-</table>
 
 </div>
 </div>

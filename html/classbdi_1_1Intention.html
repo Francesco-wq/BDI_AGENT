@@ -100,15 +100,17 @@ Collaboration diagram for bdi::Intention:</div>
 <div class="dyncontent">
 <div class="center"><img src="classbdi_1_1Intention__coll__graph.png" border="0" usemap="#abdi_1_1Intention_coll__map" alt="Collaboration graph"/></div>
 <map name="abdi_1_1Intention_coll__map" id="abdi_1_1Intention_coll__map">
-<area shape="rect" title="Rappresenta un&#39;istanza attiva di un piano in fase di esecuzione." alt="" coords="21,79,129,104"/>
+<area shape="rect" title="Rappresenta un&#39;istanza attiva di un piano in fase di esecuzione." alt="" coords="95,93,203,119"/>
 <area shape="rect" href="classbdi_1_1AgentContext.html" title="Interfaccia astratta che fornisce l&#39;accesso allo stato dell&#39;agente e all&#39;ambiente." alt="" coords="5,5,144,31"/>
-<area shape="poly" title=" " alt="" coords="77,44,77,79,72,79,72,44"/>
+<area shape="poly" title=" " alt="" coords="96,39,141,91,137,95,92,43"/>
+<area shape="rect" href="structbdi_1_1UnionFind.html" title=" " alt="" coords="168,5,283,31"/>
+<area shape="poly" title=" " alt="" coords="208,43,162,95,158,91,204,39"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a6c7f1d97b720de57c44860e53ff23b85" id="r_a6c7f1d97b720de57c44860e53ff23b85"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a6c7f1d97b720de57c44860e53ff23b85">Intention</a> (std::string name, std::unique_ptr&lt; <a class="el" href="classbdi_1_1Plan.html">Plan</a> &gt; p, <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> s, <a class="el" href="classbdi_1_1Agent.html">Agent</a> *a)</td></tr>
+<tr class="memitem:a6c7f1d97b720de57c44860e53ff23b85" id="r_a6c7f1d97b720de57c44860e53ff23b85"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a6c7f1d97b720de57c44860e53ff23b85">Intention</a> (std::string name, std::unique_ptr&lt; <a class="el" href="classbdi_1_1Plan.html">Plan</a> &gt; p, <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> s, <a class="el" href="classbdi_1_1Agent.html">Agent</a> *a)</td></tr>
 <tr class="memdesc:a6c7f1d97b720de57c44860e53ff23b85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore dell'intenzione.  <br /></td></tr>
 <tr class="separator:a6c7f1d97b720de57c44860e53ff23b85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab14ab4a42dd387335e8ded42aeba0109" id="r_ab14ab4a42dd387335e8ded42aeba0109"><td class="memItemLeft" align="right" valign="top"><a id="ab14ab4a42dd387335e8ded42aeba0109" name="ab14ab4a42dd387335e8ded42aeba0109"></a>
@@ -119,7 +121,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6f04cdcaac0abff2efe9eef87c17a3c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome identificativo dell'agente.  <br /></td></tr>
 <tr class="separator:a6f04cdcaac0abff2efe9eef87c17a3c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4e7d767a668319dec7c9b2df5b1af31d" id="r_a4e7d767a668319dec7c9b2df5b1af31d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a4e7d767a668319dec7c9b2df5b1af31d">act_on_environment</a> (const std::string &amp;action, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;args) override</td></tr>
-<tr class="memdesc:a4e7d767a668319dec7c9b2df5b1af31d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue un'azione nell'ambiente (implementazione mock).  <br /></td></tr>
+<tr class="memdesc:a4e7d767a668319dec7c9b2df5b1af31d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue un'azione nell'ambiente.  <br /></td></tr>
 <tr class="separator:a4e7d767a668319dec7c9b2df5b1af31d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a3967fc19a0b56a1905ad2c25f7c4db" id="r_a5a3967fc19a0b56a1905ad2c25f7c4db"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a5a3967fc19a0b56a1905ad2c25f7c4db">is_action_started</a> () const override</td></tr>
 <tr class="memdesc:a5a3967fc19a0b56a1905ad2c25f7c4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se l'azione corrente è iniziata.  <br /></td></tr>
@@ -139,7 +141,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a91ae01ac264a97a668f6fef459c4a72e" id="r_a91ae01ac264a97a668f6fef459c4a72e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a91ae01ac264a97a668f6fef459c4a72e">check_belief</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;query) const override</td></tr>
 <tr class="memdesc:a91ae01ac264a97a668f6fef459c4a72e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta la Belief Base dell'agente proprietario.  <br /></td></tr>
 <tr class="separator:a91ae01ac264a97a668f6fef459c4a72e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e27ca6d3dbfb89e1737c225bb440670" id="r_a4e27ca6d3dbfb89e1737c225bb440670"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a4e27ca6d3dbfb89e1737c225bb440670">query_beliefs</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;query) const override</td></tr>
+<tr class="memitem:a4e27ca6d3dbfb89e1737c225bb440670" id="r_a4e27ca6d3dbfb89e1737c225bb440670"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a4e27ca6d3dbfb89e1737c225bb440670">query_beliefs</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;query) const override</td></tr>
 <tr class="memdesc:a4e27ca6d3dbfb89e1737c225bb440670"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue una query sulla Belief Base dell'agente proprietario.  <br /></td></tr>
 <tr class="separator:a4e27ca6d3dbfb89e1737c225bb440670"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acfc89381f4fc4002dbb390c50fb2ac77" id="r_acfc89381f4fc4002dbb390c50fb2ac77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#acfc89381f4fc4002dbb390c50fb2ac77">add_belief</a> (const std::string &amp;functor, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;args) override</td></tr>
@@ -148,11 +150,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a846123ca650cbdaa143a6d47bcce83a5" id="r_a846123ca650cbdaa143a6d47bcce83a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#a846123ca650cbdaa143a6d47bcce83a5">remove_belief</a> (const std::string &amp;functor, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;args) override</td></tr>
 <tr class="memdesc:a846123ca650cbdaa143a6d47bcce83a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una credenza dall'agente proprietario.  <br /></td></tr>
 <tr class="separator:a846123ca650cbdaa143a6d47bcce83a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af11f9e4fc37ae4749aa574c88b2ffd4c" id="r_af11f9e4fc37ae4749aa574c88b2ffd4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1Intention.html#af11f9e4fc37ae4749aa574c88b2ffd4c">execute_custom_action</a> (const std::string &amp;name, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;args, <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;subst) override</td></tr>
+<tr class="memdesc:af11f9e4fc37ae4749aa574c88b2ffd4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue una funzione custom tramite l'agente proprietario.  <br /></td></tr>
+<tr class="separator:af11f9e4fc37ae4749aa574c88b2ffd4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a66481480d3d4d61d04f0874436efea4b" id="r_a66481480d3d4d61d04f0874436efea4b"><td class="memItemLeft" align="right" valign="top"><a id="a66481480d3d4d61d04f0874436efea4b" name="a66481480d3d4d61d04f0874436efea4b"></a>
-<a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a>&#160;</td><td class="memItemRight" valign="bottom"><b>subst</b></td></tr>
+<a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a>&#160;</td><td class="memItemRight" valign="bottom"><b>subst</b></td></tr>
 <tr class="separator:a66481480d3d4d61d04f0874436efea4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -183,7 +188,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a>&#160;</td>
           <td class="paramname"><em>s</em>, </td>
         </tr>
         <tr>
@@ -253,7 +258,7 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Esegue un'azione nell'ambiente (implementazione mock). </p>
+<p>Esegue un'azione nell'ambiente. </p>
 
 <p>Implements <a class="el" href="classbdi_1_1AgentContext.html#a31fd1883246958699a74d73b6ba0c101">bdi::AgentContext</a>.</p>
 
@@ -355,6 +360,52 @@ Public Attributes</h2></td></tr>
 <p>Verifica se l'ultima azione nell'ambiente è fallita. </p>
 
 <p>Implements <a class="el" href="classbdi_1_1AgentContext.html#a9befaec28b8d3af40863c1b24eb143bd">bdi::AgentContext</a>.</p>
+
+</div>
+</div>
+<a id="af11f9e4fc37ae4749aa574c88b2ffd4c" name="af11f9e4fc37ae4749aa574c88b2ffd4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af11f9e4fc37ae4749aa574c88b2ffd4c">&#9670;&#160;</a></span>execute_custom_action()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool bdi::Intention::execute_custom_action </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>args</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;&#160;</td>
+          <td class="paramname"><em>subst</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Esegue una funzione custom tramite l'agente proprietario. </p>
+
+<p>Implements <a class="el" href="classbdi_1_1AgentContext.html#a3da8971a7442a42a79ccb1a802825072">bdi::AgentContext</a>.</p>
 
 </div>
 </div>
@@ -485,7 +536,7 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &gt; bdi::Intention::query_beliefs </td>
+          <td class="memname">std::vector&lt; <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &gt; bdi::Intention::query_beliefs </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;&#160;</td>
           <td class="paramname"><em>query</em></td><td>)</td>
@@ -575,8 +626,8 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>transpiler_python/cppLibrary/<a class="el" href="Intention_8hpp_source.html">Intention.hpp</a></li>
-<li>transpiler_python/cppLibrary/<a class="el" href="Agent_8hpp_source.html">Agent.hpp</a></li>
+<li>TRANSPILER/CPP_LIB/<a class="el" href="Intention_8hpp_source.html">Intention.hpp</a></li>
+<li>TRANSPILER/CPP_LIB/<a class="el" href="Agent_8hpp_source.html">Agent.hpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

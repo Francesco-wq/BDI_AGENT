@@ -1,0 +1,17 @@
+<map id="bdi::Plan" name="bdi::Plan">
+<area shape="rect" id="Node000001" title="Classe base astratta per un piano AgentSpeak." alt="" coords="5,205,84,230"/>
+<area shape="rect" id="Node000002" href="$classPlan__Static__cleaner__robot__0.html" title=" " alt="" coords="132,5,281,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,190,80,124,102,88,130,55,147,43,150,48,134,59,106,91,85,127,56,192"/>
+<area shape="rect" id="Node000003" href="$classPlan__Static__cleaner__robot__1.html" title=" " alt="" coords="132,69,281,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="61,192,91,155,130,119,150,107,153,112,134,123,95,159,65,195"/>
+<area shape="rect" id="Node000004" href="$classPlan__Static__cleaner__robot__2.html" title=" " alt="" coords="132,133,281,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="89,197,154,171,156,176,91,202"/>
+<area shape="rect" id="Node000005" href="$classPlan__Static__cleaner__robot__3.html" title=" " alt="" coords="132,197,281,237"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="98,215,132,215,132,220,98,220"/>
+<area shape="rect" id="Node000006" href="$classPlan__Static__cleaner__robot__4.html" title=" " alt="" coords="132,261,281,301"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="91,233,156,259,154,264,89,238"/>
+<area shape="rect" id="Node000007" href="$classPlan__Static__cleaner__robot__5.html" title=" " alt="" coords="132,325,281,365"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="65,240,95,276,134,311,153,323,150,327,130,315,91,280,61,243"/>
+<area shape="rect" id="Node000008" href="$classPlan__Static__cleaner__robot__6.html" title=" " alt="" coords="132,389,281,429"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="56,242,85,308,106,344,134,375,150,387,147,391,130,379,102,347,80,311,52,245"/>
+</map>

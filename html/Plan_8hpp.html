@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>VESNA PRO C++: transpiler_python/cppLibrary/Plan.hpp File Reference</title>
+<title>VESNA PRO C++: TRANSPILER/CPP_LIB/Plan.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,7 +69,7 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_b4b90ecd1a35fa95229d34e7c1413b94.html">transpiler_python</a></li><li class="navelem"><a class="el" href="dir_bbd2d74739f28d562d6e2832bba70682.html">cppLibrary</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_7d6a4cb1046015bfe515323edd429ec7.html">TRANSPILER</a></li><li class="navelem"><a class="el" href="dir_1197219dc0773a1a168c2b06b42b966b.html">CPP_LIB</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -81,54 +81,61 @@ $(function() {
 
 <p>Definizione della classe base per i piani BDI.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="AgentContext_8hpp_source.html">AgentContext.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &lt;memory&gt;</code><br />
+<code>#include &quot;<a class="el" href="AgentContext_8hpp_source.html">AgentContext.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="BeliefBase_8hpp_source.html">BeliefBase.hpp</a>&quot;</code><br />
-<code>#include &lt;memory&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for Plan.hpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="Plan_8hpp__incl.png" border="0" usemap="#atranspiler__python_2cppLibrary_2Plan_8hpp" alt=""/></div>
-<map name="atranspiler__python_2cppLibrary_2Plan_8hpp" id="atranspiler__python_2cppLibrary_2Plan_8hpp">
-<area shape="rect" title="Definizione della classe base per i piani BDI." alt="" coords="215,5,423,45"/>
-<area shape="rect" href="AgentContext_8hpp.html" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="132,93,271,119"/>
-<area shape="poly" title=" " alt="" coords="292,48,231,88,228,84,289,43"/>
-<area shape="rect" href="BeliefBase_8hpp.html" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="269,167,389,192"/>
-<area shape="poly" title=" " alt="" coords="323,46,330,153,325,153,317,46"/>
-<area shape="rect" title=" " alt="" coords="356,93,433,119"/>
-<area shape="poly" title=" " alt="" coords="339,44,376,81,372,85,335,47"/>
-<area shape="rect" href="Types_8hpp.html" title="Definizioni dei tipi base per la logica BDI." alt="" coords="158,240,245,265"/>
-<area shape="poly" title=" " alt="" coords="187,121,165,141,148,168,146,184,151,200,176,229,172,233,147,203,141,185,143,166,161,138,183,117"/>
-<area shape="rect" href="Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="158,167,245,192"/>
-<area shape="poly" title=" " alt="" coords="204,119,204,153,199,153,199,119"/>
-<area shape="rect" title=" " alt="" coords="5,313,64,339"/>
-<area shape="poly" title=" " alt="" coords="176,268,75,310,73,305,174,263"/>
-<area shape="rect" title=" " alt="" coords="89,313,151,339"/>
-<area shape="poly" title=" " alt="" coords="190,267,145,306,142,302,187,263"/>
-<area shape="rect" title=" " alt="" coords="176,313,227,339"/>
-<area shape="poly" title=" " alt="" coords="204,266,204,300,199,300,199,266"/>
-<area shape="rect" title=" " alt="" coords="251,313,319,339"/>
-<area shape="poly" title=" " alt="" coords="217,263,263,302,259,306,213,267"/>
-<area shape="rect" title=" " alt="" coords="344,313,424,339"/>
-<area shape="poly" title=" " alt="" coords="232,263,342,306,340,311,230,268"/>
-<area shape="poly" title=" " alt="" coords="204,192,204,226,199,226,199,192"/>
-<area shape="poly" title=" " alt="" coords="310,194,236,235,233,231,307,190"/>
+<div class="center"><img src="Plan_8hpp__incl.png" border="0" usemap="#aTRANSPILER_2CPP__LIB_2Plan_8hpp" alt=""/></div>
+<map name="aTRANSPILER_2CPP__LIB_2Plan_8hpp" id="aTRANSPILER_2CPP__LIB_2Plan_8hpp">
+<area shape="rect" title="Definizione della classe base per i piani BDI." alt="" coords="131,5,290,45"/>
+<area shape="rect" title=" " alt="" coords="5,313,83,339"/>
+<area shape="poly" title=" " alt="" coords="182,48,156,69,131,95,101,148,77,205,51,300,46,299,72,203,96,146,127,92,152,65,179,43"/>
+<area shape="rect" href="AgentContext_8hpp.html" title="Interfaccia di esecuzione per i piani dell&#39;agente." alt="" coords="141,93,280,119"/>
+<area shape="poly" title=" " alt="" coords="213,46,213,79,208,79,208,46"/>
+<area shape="rect" href="BeliefBase_8hpp.html" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="343,93,463,119"/>
+<area shape="poly" title=" " alt="" coords="258,43,363,86,361,91,256,48"/>
+<area shape="rect" href="Types_8hpp.html" title="Definizioni dei tipi base per la logica dell&#39;agente (Il suo Vocabolario)." alt="" coords="178,240,265,265"/>
+<area shape="poly" title=" " alt="" coords="196,121,179,135,164,152,155,171,157,191,172,213,192,230,188,234,168,216,152,193,150,170,160,149,175,131,192,117"/>
+<area shape="rect" href="Event_8hpp.html" title="Definizione degli eventi nel sistema BDI." alt="" coords="167,167,254,192"/>
+<area shape="poly" title=" " alt="" coords="213,119,213,153,208,153,208,119"/>
+<area shape="rect" title=" " alt="" coords="278,167,365,192"/>
+<area shape="poly" title=" " alt="" coords="230,116,293,157,290,161,227,121"/>
+<area shape="poly" title=" " alt="" coords="194,268,86,311,84,306,192,263"/>
+<area shape="rect" title=" " alt="" coords="107,313,165,339"/>
+<area shape="poly" title=" " alt="" coords="209,267,162,307,159,302,206,263"/>
+<area shape="rect" title=" " alt="" coords="190,313,253,339"/>
+<area shape="poly" title=" " alt="" coords="224,266,224,300,219,300,219,266"/>
+<area shape="rect" title=" " alt="" coords="277,313,401,339"/>
+<area shape="poly" title=" " alt="" coords="242,263,309,304,306,308,239,268"/>
+<area shape="rect" title=" " alt="" coords="425,313,493,339"/>
+<area shape="poly" title=" " alt="" coords="260,263,412,308,411,313,259,268"/>
+<area shape="rect" title=" " alt="" coords="517,313,603,339"/>
+<area shape="poly" title=" " alt="" coords="265,260,504,310,503,316,264,266"/>
+<area shape="poly" title=" " alt="" coords="215,192,220,226,215,227,210,193"/>
+<area shape="poly" title=" " alt="" coords="405,119,398,155,390,176,378,194,356,212,331,227,279,245,277,240,328,222,353,208,374,190,386,173,393,154,400,118"/>
+<area shape="rect" title=" " alt="" coords="440,167,491,192"/>
+<area shape="poly" title=" " alt="" coords="415,117,448,154,444,158,411,121"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><img src="Plan_8hpp__dep__incl.png" border="0" usemap="#atranspiler__python_2cppLibrary_2Plan_8hppdep" alt=""/></div>
-<map name="atranspiler__python_2cppLibrary_2Plan_8hppdep" id="atranspiler__python_2cppLibrary_2Plan_8hppdep">
-<area shape="rect" title="Definizione della classe base per i piani BDI." alt="" coords="5,5,213,45"/>
-<area shape="rect" href="Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="51,181,259,221"/>
-<area shape="poly" title=" " alt="" coords="119,58,137,133,151,180,146,182,132,134,114,60"/>
-<area shape="rect" href="bdi__core_8hpp.html" title="Master header della libreria Core per Agenti BDI." alt="" coords="51,269,259,309"/>
-<area shape="poly" title=" " alt="" coords="85,58,61,93,40,134,33,156,31,178,33,200,41,220,66,248,98,267,96,272,63,252,36,223,28,201,25,178,28,155,35,132,56,90,81,55"/>
-<area shape="rect" href="Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="147,93,355,133"/>
-<area shape="poly" title=" " alt="" coords="153,50,221,91,218,96,151,55"/>
-<area shape="poly" title=" " alt="" coords="157,235,157,269,152,269,152,235"/>
-<area shape="poly" title=" " alt="" coords="221,145,178,183,174,179,217,141"/>
-<area shape="poly" title=" " alt="" coords="270,145,280,183,280,203,273,223,247,252,214,272,211,267,243,248,268,220,274,202,275,184,265,147"/>
+<div class="center"><img src="Plan_8hpp__dep__incl.png" border="0" usemap="#aTRANSPILER_2CPP__LIB_2Plan_8hppdep" alt=""/></div>
+<map name="aTRANSPILER_2CPP__LIB_2Plan_8hppdep" id="aTRANSPILER_2CPP__LIB_2Plan_8hppdep">
+<area shape="rect" title="Definizione della classe base per i piani BDI." alt="" coords="5,5,164,45"/>
+<area shape="rect" href="Agent_8hpp.html" title="Definizione del motore principale dell&#39;agente BDI." alt="" coords="39,181,197,221"/>
+<area shape="poly" title=" " alt="" coords="94,59,117,181,112,182,88,60"/>
+<area shape="rect" href="bdi__core_8hpp.html" title="Master header della libreria Core per Agenti BDI." alt="" coords="39,269,197,309"/>
+<area shape="poly" title=" " alt="" coords="64,58,43,93,26,134,19,178,21,200,28,220,50,247,78,267,75,271,46,251,24,223,16,201,13,178,21,133,39,90,60,56"/>
+<area shape="rect" href="Intention_8hpp.html" title="Gestione delle intenzioni (piani in esecuzione)." alt="" coords="123,93,281,133"/>
+<area shape="poly" title=" " alt="" coords="123,52,178,91,174,95,120,56"/>
+<area shape="poly" title=" " alt="" coords="121,235,121,269,115,269,115,235"/>
+<area shape="rect" href="generated__agent__plans_8cpp_source.html" title=" " alt="" coords="21,357,215,412"/>
+<area shape="poly" title=" " alt="" coords="121,323,121,357,115,357,115,323"/>
+<area shape="poly" title=" " alt="" coords="176,145,138,183,135,179,172,141"/>
+<area shape="poly" title=" " alt="" coords="216,147,221,184,219,204,212,223,190,251,161,271,158,267,186,247,208,220,214,203,215,184,210,147"/>
 </map>
 </div>
 </div>

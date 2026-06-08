@@ -1,4 +1,12 @@
 var searchData=
 [
-  ['term_0',['term',['../structbdi_1_1Term.html#a41918786bb221a0ceda4cbd6c088934a',1,'bdi::Term::Term()'],['../structbdi_1_1Term.html#ad9aca74ef02d53b09ad4aba55aabef47',1,'bdi::Term::Term(std::string s, bool is_var=false)'],['../structbdi_1_1Term.html#a67c845d5b1242907e2a78259c04f1f90',1,'bdi::Term::Term(double n)'],['../structbdi_1_1Term.html#a8e420528e0dea8642179502ee503cb3b',1,'bdi::Term::Term(const char *s)'],['../structbdi_1_1Term.html#acd0daf871c1a30b4a3d327b47e9aaf97',1,'bdi::Term::Term(std::vector&lt; Term &gt; l)']]]
+  ['reasoningcycle_0',['reasoningCycle',['../classbdi_1_1Agent.html#aac976d08581b41623c225a255dcd7957',1,'bdi::Agent']]],
+  ['registercustomaction_1',['registerCustomAction',['../classbdi_1_1Agent.html#a35f3211ce8831a325272ecb3fcf17c7f',1,'bdi::Agent']]],
+  ['registerplan_2',['registerPlan',['../classbdi_1_1Agent.html#a85531ffb6aeede12b850389443b7781f',1,'bdi::Agent']]],
+  ['remove_3',['remove',['../classbdi_1_1BeliefBase.html#aa398bb9a448202093eddafbbd80a8a49',1,'bdi::BeliefBase']]],
+  ['remove_5fbelief_4',['remove_belief',['../classbdi_1_1AgentContext.html#ac810f511bf9936dbe4943fe4543a5945',1,'bdi::AgentContext::remove_belief()'],['../classbdi_1_1Intention.html#a846123ca650cbdaa143a6d47bcce83a5',1,'bdi::Intention::remove_belief()']]],
+  ['reset_5faction_5fstatus_5',['reset_action_status',['../classbdi_1_1AgentContext.html#a2c36dae6f93f7918558b34801d2ec5d4',1,'bdi::AgentContext::reset_action_status()'],['../classbdi_1_1Intention.html#ad3c2f393bc1205cce15efff782ceef06',1,'bdi::Intention::reset_action_status()']]],
+  ['resolve_6',['resolve',['../structbdi_1_1UnionFind.html#afdbd489f40c3e2cde31d95c7e6795bfe',1,'bdi::UnionFind']]],
+  ['rollback_7',['rollback',['../structbdi_1_1UnionFind.html#a491e9c7003ccc5b1e2ba66594bd467f5',1,'bdi::UnionFind']]],
+  ['run_5fstep_8',['run_step',['../classbdi_1_1Intention.html#ab14ab4a42dd387335e8ded42aeba0109',1,'bdi::Intention']]]
 ];

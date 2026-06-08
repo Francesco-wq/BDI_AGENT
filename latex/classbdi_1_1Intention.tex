@@ -11,8 +11,7 @@ Rappresenta un\textquotesingle{}istanza attiva di un piano in fase di esecuzione
 
 
 
-Inheritance diagram for bdi\+::Intention\+:
-\nopagebreak
+Inheritance diagram for bdi\+::Intention\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -26,13 +25,13 @@ Collaboration diagram for bdi\+::Intention\+:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=184pt]{classbdi_1_1Intention__coll__graph}
+\includegraphics[width=288pt]{classbdi_1_1Intention__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classbdi_1_1Intention_a6c7f1d97b720de57c44860e53ff23b85}{Intention}} (std\+::string name, std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{Plan}} $>$ p, \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} s, \mbox{\hyperlink{classbdi_1_1Agent}{Agent}} \texorpdfstring{$\ast$}{*}a)
+\mbox{\hyperlink{classbdi_1_1Intention_a6c7f1d97b720de57c44860e53ff23b85}{Intention}} (std\+::string name, std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{Plan}} $>$ p, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} s, \mbox{\hyperlink{classbdi_1_1Agent}{Agent}} \texorpdfstring{$\ast$}{*}a)
 \begin{DoxyCompactList}\small\item\em Costruttore dell\textquotesingle{}intenzione. \end{DoxyCompactList}\item 
 \Hypertarget{classbdi_1_1Intention_ab14ab4a42dd387335e8ded42aeba0109}\label{classbdi_1_1Intention_ab14ab4a42dd387335e8ded42aeba0109} 
 \mbox{\hyperlink{AgentContext_8hpp_a3dc9281afe37319200e05327c2e361be}{Execution\+Status}} {\bfseries run\+\_\+step} ()
@@ -40,7 +39,7 @@ Collaboration diagram for bdi\+::Intention\+:
 std\+::string \mbox{\hyperlink{classbdi_1_1Intention_a6f04cdcaac0abff2efe9eef87c17a3c9}{get\+\_\+agent\+\_\+name}} () const override
 \begin{DoxyCompactList}\small\item\em Restituisce il nome identificativo dell\textquotesingle{}agente. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classbdi_1_1Intention_a4e7d767a668319dec7c9b2df5b1af31d}{act\+\_\+on\+\_\+environment}} (const std\+::string \&action, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args) override
-\begin{DoxyCompactList}\small\item\em Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente (implementazione mock). \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classbdi_1_1Intention_a5a3967fc19a0b56a1905ad2c25f7c4db}{is\+\_\+action\+\_\+started}} () const override
 \begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}azione corrente è iniziata. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classbdi_1_1Intention_a60a3bc83d3f2defd1e4db4a2e50d163f}{is\+\_\+action\+\_\+completed}} () const override
@@ -53,17 +52,19 @@ void \mbox{\hyperlink{classbdi_1_1Intention_ada0b9440e2315f45f4ad0f906bbf04ab}{p
 \begin{DoxyCompactList}\small\item\em Inoltra la richiesta di post\+\_\+event all\textquotesingle{}agente proprietario. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classbdi_1_1Intention_a91ae01ac264a97a668f6fef459c4a72e}{check\+\_\+belief}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const override
 \begin{DoxyCompactList}\small\item\em Consulta la Belief Base dell\textquotesingle{}agente proprietario. \end{DoxyCompactList}\item 
-std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ \mbox{\hyperlink{classbdi_1_1Intention_a4e27ca6d3dbfb89e1737c225bb440670}{query\+\_\+beliefs}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const override
+std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} $>$ \mbox{\hyperlink{classbdi_1_1Intention_a4e27ca6d3dbfb89e1737c225bb440670}{query\+\_\+beliefs}} (const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&query) const override
 \begin{DoxyCompactList}\small\item\em Esegue una query sulla Belief Base dell\textquotesingle{}agente proprietario. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classbdi_1_1Intention_acfc89381f4fc4002dbb390c50fb2ac77}{add\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args) override
 \begin{DoxyCompactList}\small\item\em Aggiunge una credenza all\textquotesingle{}agente proprietario. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classbdi_1_1Intention_a846123ca650cbdaa143a6d47bcce83a5}{remove\+\_\+belief}} (const std\+::string \&functor, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args) override
-\begin{DoxyCompactList}\small\item\em Rimuove una credenza dall\textquotesingle{}agente proprietario. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Rimuove una credenza dall\textquotesingle{}agente proprietario. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classbdi_1_1Intention_af11f9e4fc37ae4749aa574c88b2ffd4c}{execute\+\_\+custom\+\_\+action}} (const std\+::string \&name, const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&args, \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&subst) override
+\begin{DoxyCompactList}\small\item\em Esegue una funzione custom tramite l\textquotesingle{}agente proprietario. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{classbdi_1_1Intention_a66481480d3d4d61d04f0874436efea4b}\label{classbdi_1_1Intention_a66481480d3d4d61d04f0874436efea4b} 
-\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} {\bfseries subst}
+\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} {\bfseries subst}
 \end{DoxyCompactItemize}
 
 
@@ -77,7 +78,7 @@ Implementa \doxylink{classbdi_1_1AgentContext}{Agent\+Context} per fornire al pi
 \index{bdi::Intention@{bdi::Intention}!Intention@{Intention}}
 \index{Intention@{Intention}!bdi::Intention@{bdi::Intention}}
 \doxysubsubsection{\texorpdfstring{Intention()}{Intention()}}
-{\footnotesize\ttfamily bdi\+::\+Intention\+::\+Intention (\begin{DoxyParamCaption}\item[{std\+::string}]{name,  }\item[{std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{Plan}} $>$}]{p,  }\item[{\mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}}}]{s,  }\item[{\mbox{\hyperlink{classbdi_1_1Agent}{Agent}} \texorpdfstring{$\ast$}{*}}]{a }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+{\footnotesize\ttfamily bdi\+::\+Intention\+::\+Intention (\begin{DoxyParamCaption}\item[{std\+::string}]{name,  }\item[{std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classbdi_1_1Plan}{Plan}} $>$}]{p,  }\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}}}]{s,  }\item[{\mbox{\hyperlink{classbdi_1_1Agent}{Agent}} \texorpdfstring{$\ast$}{*}}]{a }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -105,7 +106,7 @@ Costruttore dell\textquotesingle{}intenzione.
 
 
 
-Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente (implementazione mock). 
+Esegue un\textquotesingle{}azione nell\textquotesingle{}ambiente. 
 
 
 
@@ -152,6 +153,20 @@ Verifica se l\textquotesingle{}ultima azione nell\textquotesingle{}ambiente è f
 
 
 Implements \mbox{\hyperlink{classbdi_1_1AgentContext_a9befaec28b8d3af40863c1b24eb143bd}{bdi\+::\+Agent\+Context}}.
+
+\Hypertarget{classbdi_1_1Intention_af11f9e4fc37ae4749aa574c88b2ffd4c}\label{classbdi_1_1Intention_af11f9e4fc37ae4749aa574c88b2ffd4c} 
+\index{bdi::Intention@{bdi::Intention}!execute\_custom\_action@{execute\_custom\_action}}
+\index{execute\_custom\_action@{execute\_custom\_action}!bdi::Intention@{bdi::Intention}}
+\doxysubsubsection{\texorpdfstring{execute\_custom\_action()}{execute\_custom\_action()}}
+{\footnotesize\ttfamily bool bdi\+::\+Intention\+::execute\+\_\+custom\+\_\+action (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structbdi_1_1Term}{Term}} $>$ \&}]{args,  }\item[{\mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} \&}]{subst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Esegue una funzione custom tramite l\textquotesingle{}agente proprietario. 
+
+
+
+Implements \mbox{\hyperlink{classbdi_1_1AgentContext_a3da8971a7442a42a79ccb1a802825072}{bdi\+::\+Agent\+Context}}.
 
 \Hypertarget{classbdi_1_1Intention_a6f04cdcaac0abff2efe9eef87c17a3c9}\label{classbdi_1_1Intention_a6f04cdcaac0abff2efe9eef87c17a3c9} 
 \index{bdi::Intention@{bdi::Intention}!get\_agent\_name@{get\_agent\_name}}
@@ -213,7 +228,7 @@ Implements \mbox{\hyperlink{classbdi_1_1AgentContext_a7a6f35710e71d24bddf717cafe
 \index{bdi::Intention@{bdi::Intention}!query\_beliefs@{query\_beliefs}}
 \index{query\_beliefs@{query\_beliefs}!bdi::Intention@{bdi::Intention}}
 \doxysubsubsection{\texorpdfstring{query\_beliefs()}{query\_beliefs()}}
-{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_a29be181eaa2ab0affa7bf40ee2072cd3}{Substitution}} $>$ bdi\+::\+Intention\+::query\+\_\+beliefs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{Types_8hpp_ae607b0252f0024e2928840dca6ca2990}{Substitution}} $>$ bdi\+::\+Intention\+::query\+\_\+beliefs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbdi_1_1Literal}{Literal}} \&}]{query }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
 
 
 
@@ -255,5 +270,5 @@ Implements \mbox{\hyperlink{classbdi_1_1AgentContext_a2c36dae6f93f7918558b34801d
 
 The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 
-transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Intention_8hpp}{Intention.\+hpp}}\item 
-transpiler\+\_\+python/cpp\+Library/\mbox{\hyperlink{Agent_8hpp}{Agent.\+hpp}}\end{DoxyCompactItemize}
+TRANSPILER/\+CPP\+\_\+\+LIB/\mbox{\hyperlink{Intention_8hpp}{Intention.\+hpp}}\item 
+TRANSPILER/\+CPP\+\_\+\+LIB/\mbox{\hyperlink{Agent_8hpp}{Agent.\+hpp}}\end{DoxyCompactItemize}

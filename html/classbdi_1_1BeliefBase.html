@@ -90,15 +90,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab33fed4201e8dd0d2ef7aa525357002d" id="r_ab33fed4201e8dd0d2ef7aa525357002d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#ab33fed4201e8dd0d2ef7aa525357002d">add</a> (const std::string &amp;functor, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;args, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;annots={})</td></tr>
 <tr class="memdesc:ab33fed4201e8dd0d2ef7aa525357002d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiunge una nuova credenza alla base di conoscenza.  <br /></td></tr>
 <tr class="separator:ab33fed4201e8dd0d2ef7aa525357002d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab35a6c47d378aa85c03c61a81b487572" id="r_ab35a6c47d378aa85c03c61a81b487572"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#ab35a6c47d378aa85c03c61a81b487572">query</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;q, const <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &amp;initial_subst={}) const</td></tr>
+<tr class="memitem:ab35a6c47d378aa85c03c61a81b487572" id="r_ab35a6c47d378aa85c03c61a81b487572"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#ab35a6c47d378aa85c03c61a81b487572">query</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;q, const <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;initial_subst={}) const</td></tr>
 <tr class="memdesc:ab35a6c47d378aa85c03c61a81b487572"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trova tutte le possibili sostituzioni che soddisfano una query.  <br /></td></tr>
 <tr class="separator:ab35a6c47d378aa85c03c61a81b487572"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abbf2571603dc9c36cb58c470847871e8" id="r_abbf2571603dc9c36cb58c470847871e8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#abbf2571603dc9c36cb58c470847871e8">contains</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;q) const</td></tr>
 <tr class="memdesc:abbf2571603dc9c36cb58c470847871e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica l'esistenza di almeno un fatto che unifichi con la query.  <br /></td></tr>
 <tr class="separator:abbf2571603dc9c36cb58c470847871e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ef1f8263686f4df7696f11d7ae60741" id="r_a0ef1f8263686f4df7696f11d7ae60741"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#a0ef1f8263686f4df7696f11d7ae60741">remove</a> (const std::string &amp;functor, const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;target_args)</td></tr>
-<tr class="memdesc:a0ef1f8263686f4df7696f11d7ae60741"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove i fatti che corrispondono esattamente agli argomenti forniti.  <br /></td></tr>
-<tr class="separator:a0ef1f8263686f4df7696f11d7ae60741"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa398bb9a448202093eddafbbd80a8a49" id="r_aa398bb9a448202093eddafbbd80a8a49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbdi_1_1BeliefBase.html#aa398bb9a448202093eddafbbd80a8a49">remove</a> (const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;target_literal)</td></tr>
+<tr class="memdesc:aa398bb9a448202093eddafbbd80a8a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove i fatti che corrispondono esattamente al letterale fornito.  <br /></td></tr>
+<tr class="separator:aa398bb9a448202093eddafbbd80a8a49"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Database indicizzato delle credenze dell'agente. </p>
@@ -201,7 +201,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &gt; bdi::BeliefBase::query </td>
+          <td class="memname">std::vector&lt; <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &gt; bdi::BeliefBase::query </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;&#160;</td>
           <td class="paramname"><em>q</em>, </td>
@@ -209,7 +209,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="Types_8hpp.html#a29be181eaa2ab0affa7bf40ee2072cd3">Substitution</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="Types_8hpp.html#ae607b0252f0024e2928840dca6ca2990">Substitution</a> &amp;&#160;</td>
           <td class="paramname"><em>initial_subst</em> = <code>{}</code>&#160;</td>
         </tr>
         <tr>
@@ -238,8 +238,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a0ef1f8263686f4df7696f11d7ae60741" name="a0ef1f8263686f4df7696f11d7ae60741"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ef1f8263686f4df7696f11d7ae60741">&#9670;&#160;</a></span>remove()</h2>
+<a id="aa398bb9a448202093eddafbbd80a8a49" name="aa398bb9a448202093eddafbbd80a8a49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa398bb9a448202093eddafbbd80a8a49">&#9670;&#160;</a></span>remove()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -250,19 +250,9 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void bdi::BeliefBase::remove </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>functor</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const <a class="el" href="structbdi_1_1Literal.html">Literal</a> &amp;&#160;</td>
+          <td class="paramname"><em>target_literal</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="structbdi_1_1Term.html">Term</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>target_args</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -272,11 +262,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Rimuove i fatti che corrispondono esattamente agli argomenti forniti. </p>
+<p>Rimuove i fatti che corrispondono esattamente al letterale fornito. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">functor</td><td>Il nome del fatto da rimuovere. </td></tr>
-    <tr><td class="paramname">target_args</td><td>Gli argomenti esatti da cercare per l'eliminazione. </td></tr>
+    <tr><td class="paramname">target_literal</td><td>Il letterale da rimuovere (specifica nome e argomenti). </td></tr>
   </table>
   </dd>
 </dl>
@@ -284,7 +273,7 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>transpiler_python/cppLibrary/<a class="el" href="BeliefBase_8hpp_source.html">BeliefBase.hpp</a></li>
+<li>TRANSPILER/CPP_LIB/<a class="el" href="BeliefBase_8hpp_source.html">BeliefBase.hpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

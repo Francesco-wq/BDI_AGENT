@@ -43,14 +43,13 @@ private:
     // Il "manuale di istruzioni": l'elenco di tutti i piani disponibili 
     // all'interno dell'agente
     std::vector<std::unique_ptr<Plan>> plan_library;  
-    // La coda delle cose da gestire (FIFO: il primo che entra è il primo ad essere servito).
+    // La coda, FIFO, delle cose da gestire 
     std::deque<Event> event_queue;                    
     // La lista dei lavori "in corso" (i piani scelti che sta eseguendo passo passo).
     std::vector<std::unique_ptr<Intention>> intentions; 
     // Un segnalibro che gli ricorda quale lavoro deve portare avanti in questo turno.
     size_t next_intention_idx = 0;                    
-    
-    // Registro delle funzioni custom dell'utente
+    // Registro delle funzioni custom dell'utente "ANCORA DA DECIDIERE O DA RIVEDERE"
     std::unordered_map<std::string, CustomAction> custom_actions;
 
 public:
@@ -90,9 +89,7 @@ public:
     /** @brief Tenta di eseguire una funzione custom registrata. */
     bool executeCustomAction(const std::string& action_name, AgentContext& ctx, const std::vector<Term>& args, Substitution& subst) {
         auto it = custom_actions.find(action_name);
-        if (it != custom_actions.end()) {
-            return it->second(ctx, args, subst);
-        }
+        if (it != custom_actions.end()) return it->second(ctx, args, subst); 
         std::cerr << "[Warning] Azione interna custom non trovata: " << action_name << std::endl;
         return false;
     }
@@ -111,44 +108,41 @@ public:
             Event e = std::move(event_queue.front());
             event_queue.pop_front();
 
-            // Ora sfoglia tutto il suo "manuale di istruzioni" (plan_library)
+            // Sfoglia tutti i piani presenti all'interno dell'agente 
             for (const auto& p : plan_library) {
                 Substitution subst;
                 
-                // Cerca di "incastrare" l'evento con il piano (match) 
-                // E controlla se la situazione lo permette (check_context)
+                // Cerca di vedere se l'evento è presente e controlla 
+                // se il piano è eseguibile
                 if (p->match(e, subst) && p->check_context(subst, belief_base)) {
                     std::cout << "[" << name << "] Triggered plan for: " << e.literal.functor << std::endl;
                     
-                    // Se trova il piano giusto, lo "clona" (ne fa una copia operativa), ci inserisce le variabili trovate,
-                    // e lo aggiunge alla lista dei lavori in corso (intentions).
+                    // Se trova il piano giusto, lo "clona" ne fa una copia operativa, ci inserisce le variabili trovate,
+                    // e lo aggiunge alla lista dei lavori in corso intentions.
+                    // Appena trova il piano giusto smette di cercare e quindi esce dal ciclo 
                     intentions.push_back(std::make_unique<Intention>(name, p->clone(), std::move(subst), this));
-                    
-                    // Siccome ha trovato un piano che va bene, smette di cercare (break)
                     break; 
                 }
             }
         }
 
-        // Se c'è almeno un lavoro in corso...
+        // Se c'è un intenzione in corso, esegue un passo di quella intenzione 
         if (!intentions.empty()) {
             
-            // Si assicura che il segnalibro (next_intention_idx) non sia finito fuori dalla lista.
-            // Se lo è, ricomincia dal primo lavoro (Girotondo / Round-Robin).
+            // Si assicura che il segnalibro non sia finito fuori dalla lista.
+            // Se lo è, ricomincia dal primo lavoro
             if (next_intention_idx >= intentions.size()) next_intention_idx = 0;
 
             // Prende il lavoro indicato dal segnalibro
             auto& intention = intentions[next_intention_idx];
             
-            // Gli fa fare UN SOLO PASSO in avanti (run_step)
+            // Gli fa fare un solo passo in avanti 
             ExecutionStatus status = intention->run_step();
 
-            // Controlla com'è andato quel passo:
+            // Controlla com'è andato quel passo
             if (status == ExecutionStatus::SUCCESS || status == ExecutionStatus::FAILED) {
-                // Se il lavoro è FINITO (con successo o con fallimento)
-                std::cout << "[" << name << "] Intention " << (status == ExecutionStatus::SUCCESS ? "SUCCESS" : "FAILED") << std::endl;
-                
-                // Lo cancella dalla lista dei lavori in corso
+                // Se il lavoro è finito (con successo o con fallimento)
+                //Lo cancella dalla lista dei lavori in corso
                 intentions.erase(intentions.begin() + next_intention_idx);
                 
                 // Nota: non sposta in avanti il segnalibro qui, perché cancellando un elemento,
@@ -164,9 +158,9 @@ public:
 };
 
 // Siccome la classe "Intention" ha bisogno di chiamare metodi dell'Agente, e l'Agente 
-// ha bisogno della classe Intention, abbiamo un problema di chi "nasce prima".
+// ha bisogno della classe Intention, abbiamo un problema di dipendenza circolare.
 // La soluzione è scrivere il codice operativo di Intention qui in fondo (inline), 
-// dopo che la classe Agent è stata completamente definita!
+// dopo che la classe Agent è stata definita
 inline void Intention::post_event(const Event& e) { owner->postEvent(e); }
 inline bool Intention::check_belief(const Literal& query) const { return owner->getBeliefBase().contains(query); }
 inline std::vector<Substitution> Intention::query_beliefs(const Literal& query) const { return owner->getBeliefBase().query(query); }

@@ -34,6 +34,8 @@ public:
      * @param annots Annotazioni opzionali (es: sorgente del dato).
      */
     void add(const std::string& functor, const std::vector<Term>& args, const std::vector<Term>& annots = {}) {
+        // Semplicemente aggiunge il fatto alla lista associata 
+        // al suo funtore usando emplace().
         facts.emplace(functor, Literal(functor, args, annots));
     }
 
@@ -62,9 +64,7 @@ public:
      * @param q La query logica.
      * @return true Se esiste almeno una soluzione, false altrimenti.
      */
-    bool contains(const Literal& q) const {
-        return !query(q).empty();
-    }
+    bool contains(const Literal& q) const { return !query(q).empty(); }
 
     /**
      * @brief Rimuove i fatti che corrispondono esattamente al letterale fornito.

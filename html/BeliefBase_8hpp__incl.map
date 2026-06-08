@@ -1,15 +1,19 @@
-<map id="transpiler_python/cppLibrary/BeliefBase.hpp" name="transpiler_python/cppLibrary/BeliefBase.hpp">
-<area shape="rect" id="Node000001" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="97,5,305,45"/>
-<area shape="rect" id="Node000002" href="$Types_8hpp.html" title="Definizioni dei tipi base per la logica BDI." alt="" coords="158,93,245,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,46,204,79,199,79,199,46"/>
+<map id="TRANSPILER/CPP_LIB/BeliefBase.hpp" name="TRANSPILER/CPP_LIB/BeliefBase.hpp">
+<area shape="rect" id="Node000001" title="Gestione della base di conoscenza (credenze) dell&#39;agente." alt="" coords="265,5,423,45"/>
+<area shape="rect" id="Node000002" href="$Types_8hpp.html" title="Definizioni dei tipi base per la logica dell&#39;agente (Il suo Vocabolario)." alt="" coords="254,93,341,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="335,47,314,83,309,80,330,44"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="365,93,416,119"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="358,44,379,80,374,83,353,47"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,167,64,192"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="176,121,75,164,73,159,174,116"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,121,78,169,76,164,254,116"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="89,167,151,192"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="190,121,145,160,142,156,187,117"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="176,167,227,192"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="204,119,204,153,199,153,199,119"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="251,167,319,192"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="217,117,263,155,259,160,213,121"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="344,167,424,192"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="232,116,342,159,340,164,230,121"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="270,121,162,164,160,159,268,116"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="175,167,299,192"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="289,121,258,158,254,154,285,117"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="323,167,391,192"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="309,117,341,154,337,158,305,121"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="416,167,493,192"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="324,116,418,159,416,163,322,121"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="517,167,603,192"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="340,116,505,160,503,166,339,121"/>
 </map>
