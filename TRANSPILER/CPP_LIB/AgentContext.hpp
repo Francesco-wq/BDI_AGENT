@@ -19,7 +19,8 @@ namespace bdi {
 enum class ExecutionStatus {
     RUNNING,  // Il piano sta ancora eseguendo i suoi passi. 
     SUCCESS,  // Il piano è terminato con successo. 
-    FAILED    // Il piano è fallito. 
+    FAILED,   // Il piano è fallito.
+    SUSPENDED // L'intenzione è sospesa
 };
 
 class AgentContext;
@@ -31,8 +32,13 @@ using CustomAction = std::function<bool(AgentContext&, const std::vector<Term>&,
  * @class AgentContext
  * @brief Interfaccia astratta che fornisce l'accesso allo stato dell'agente e all'ambiente.
  * 
- * Questa interfaccia viene passata ai piani durante l'esecuzione affinché possano
- * interagire con l'ambiente esterno o modificare lo stato mentale dell'agente.
+ * Questa interfaccia agisce come un proxy o "ponte" sicuro tra i piani (compilati o
+ * runtime) e l'agente reale. Evita che i piani abbiano accesso diretto incontrollato
+ * all'intero oggetto Agent. Fornisce primitive per:
+ * - Operare sull'ambiente esterno (act_on_environment)
+ * - Lanciare nuovi sub-task (post_event)
+ * - Manipolare la conoscenza (check_belief, add_belief, remove_belief, query_beliefs)
+ * - Eseguire estensioni definite dall'utente (execute_custom_action)
  */
 class AgentContext {
 public:
@@ -65,6 +71,8 @@ public:
     virtual void remove_belief(const std::string& functor, const std::vector<Term>& args) = 0;
     /** @brief Esegue una funzione custom registrata dal programmatore. */
     virtual bool execute_custom_action(const std::string& name, const std::vector<Term>& args, Substitution& subst) = 0;
+    /** @brief Sospende l'intenzione corrente per un certo numero di millisecondi. */
+    virtual void suspend_for(long long ms) = 0;
 };
 
 } // namespace bdi

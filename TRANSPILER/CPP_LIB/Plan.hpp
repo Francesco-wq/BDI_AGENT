@@ -16,8 +16,13 @@ namespace bdi {
  * @class Plan
  * @brief Classe base astratta per un piano AgentSpeak.
  * 
+ * Un piano rappresenta il "saper fare" (know-how) dell'agente. Ogni piano
+ * specifica a quale evento (trigger) è in grado di rispondere, quali condizioni
+ * aggiuntive devono essere vere (context) affinché sia applicabile, e le azioni
+ * da intraprendere (body).
  * Ogni piano generato dal transpiler eredita da questa classe e implementa
- * la logica specifica di matching, verifica del contesto ed esecuzione dei passi.
+ * la logica specifica di matching, verifica del contesto ed esecuzione dei passi
+ * tramite costrutti C++ auto-generati.
  */
 class Plan {
 public:

@@ -28,11 +28,15 @@ namespace bdi {
  * @class Agent
  * @brief Rappresenta un agente BDI completo.
  * 
- * L'agente coordina:
- * - Le Credenze (quello che sa del mondo)
- * - La Libreria dei Piani (quello che sa fare)
- * - La Coda degli Eventi (gli stimoli o i nuovi obiettivi che gli arrivano)
- * - Le Intenzioni (i piani che ha attualmente deciso di mettere in pratica)
+ * L'agente coordina tutti i sottosistemi principali dell'architettura BDI:
+ * - **Credenze (Beliefs)**: Gestite dalla `BeliefBase`, memorizzano lo stato del mondo percepito.
+ * - **Libreria dei Piani (Plan Library)**: Un catalogo di oggetti `Plan`, ossia le strategie per rispondere a eventi o raggiungere obiettivi.
+ * - **Coda degli Eventi (Event Queue)**: Gli stimoli interni o esterni, processati rigorosamente FIFO.
+ * - **Intenzioni (Intentions)**: Lo stato di esecuzione attiva dei piani.
+ * 
+ * La responsabilità principale di `Agent` è eseguire il metodo `reasoningCycle()`, 
+ * che ad ogni tick preleva eventi, seleziona i piani applicabili e avanza l'esecuzione 
+ * di un'intenzione alla volta in modo round-robin.
  */
 class Agent {
 private:
@@ -52,6 +56,9 @@ private:
     // Registro delle funzioni custom dell'utente "ANCORA DA DECIDIERE O DA RIVEDERE"
     std::unordered_map<std::string, CustomAction> custom_actions;
 
+    // Directory statica per la comunicazione Multi-Agente
+    static inline std::unordered_map<std::string, Agent*> directory;
+
 public:
     /** 
      * @brief Costruttore dell'agente. 
@@ -60,7 +67,26 @@ public:
      * Per poi quanto riguarda l'aggiunta di belief e piani questo avverrà in una fase successiva
      * tramite l'utilizzo di appositi metodi. 
      */
-    Agent(std::string n) : name(std::move(n)) {}
+    Agent(std::string n) : name(std::move(n)) {
+        directory[name] = this;
+    }
+
+    ~Agent() {
+        directory.erase(name);
+    }
+
+    /** @brief Recupera un agente dalla directory tramite nome. */
+    static Agent* get_agent(const std::string& n) {
+        auto it = directory.find(n);
+        return it != directory.end() ? it->second : nullptr;
+    }
+
+    /** @brief Invia in broadcast un evento a tutti gli agenti tranne il mittente. */
+    static void broadcast_event(const Event& e, const std::string& sender) {
+        for (auto& pair : directory) {
+            if (pair.first != sender) pair.second->postEvent(e);
+        }
+    }
 
     /** @brief Restituisce il nome dell'agente. */
     std::string getName() const { return name; }
@@ -117,10 +143,9 @@ public:
                 if (p->match(e, subst) && p->check_context(subst, belief_base)) {
                     std::cout << "[" << name << "] Triggered plan for: " << e.literal.functor << std::endl;
                     
-                    // Se trova il piano giusto, lo "clona" ne fa una copia operativa, ci inserisce le variabili trovate,
                     // e lo aggiunge alla lista dei lavori in corso intentions.
                     // Appena trova il piano giusto smette di cercare e quindi esce dal ciclo 
-                    intentions.push_back(std::make_unique<Intention>(name, p->clone(), std::move(subst), this));
+                    intentions.push_back(std::make_unique<Intention>(name, p->clone(), std::move(subst), this, e));
                     break; 
                 }
             }
@@ -141,14 +166,23 @@ public:
 
             // Controlla com'è andato quel passo
             if (status == ExecutionStatus::SUCCESS || status == ExecutionStatus::FAILED) {
+                if (status == ExecutionStatus::FAILED) {
+                    // Genera evento di fallimento per permettere un piano di recovery (-!goal o -?goal)
+                    if (intention->triggering_event.trigger_type == "+!") {
+                        postEvent(Event("-!", intention->triggering_event.literal));
+                    } else if (intention->triggering_event.trigger_type == "+?") {
+                        postEvent(Event("-?", intention->triggering_event.literal));
+                    }
+                }
+                
                 // Se il lavoro è finito (con successo o con fallimento)
-                //Lo cancella dalla lista dei lavori in corso
+                // Lo cancella dalla lista dei lavori in corso
                 intentions.erase(intentions.begin() + next_intention_idx);
                 
                 // Nota: non sposta in avanti il segnalibro qui, perché cancellando un elemento,
                 // quello successivo "scivola" automaticamente in questa posizione.
-            } else {
-                // Se il lavoro NON è finito (status == RUNNING), lo lascia lì,
+            } else if (status == ExecutionStatus::RUNNING || status == ExecutionStatus::SUSPENDED) {
+                // Se il lavoro NON è finito (o è in attesa), lo lascia lì,
                 // ma sposta il segnalibro in avanti così al prossimo ciclo di ragionamento 
                 // darà attenzione a un altro lavoro (multitasking!)
                 next_intention_idx++;

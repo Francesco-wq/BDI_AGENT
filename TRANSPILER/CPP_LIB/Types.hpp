@@ -31,7 +31,13 @@ using Substitution = UnionFind;
 
 /**
  * @struct Term
- * @brief Mattoncino base: stringhe, numeri, variabili, liste, pattern [H|T], composti.
+ * @brief Mattoncino logico fondamentale dell'agente BDI.
+ * 
+ * Un `Term` è l'unità base di informazione. Può rappresentare:
+ * - Variabili non ancora assegnate (`X`, `Y`)
+ * - Costanti stringa (`"ciao"`) o numeriche (`42.0`)
+ * - Liste (`[1, 2, 3]`) e pattern di destrutturazione liste Prolog-style (`[Head|Tail]`)
+ * - Composti/Funtori (rappresentati internamente come un `Literal`)
  */
 struct Term {
     enum Type { STRING, NUMBER, VARIABLE, LIST, LIST_CONS, COMPOUND };
@@ -78,7 +84,12 @@ struct Term {
 
 // ── ListCons ─────────────────────────────────────────────────────────────────
 
-/** @brief Pattern lista Prolog-style: [Head|Tail]. */
+/** 
+ * @struct ListCons
+ * @brief Pattern lista Prolog-style: [Head|Tail]. 
+ * 
+ * Utilizzato per il pattern matching ricorsivo e iterazione sulle liste.
+ */
 struct ListCons {
     Term head;
     Term tail;
@@ -88,7 +99,11 @@ struct ListCons {
 
 /**
  * @struct Literal
- * @brief Predicato o fatto (es. padre(giovanni, mario)[source(db)]).
+ * @brief Fatto o predicato logico.
+ * 
+ * Rappresenta espressioni come `padre(giovanni, mario)[source(db)]`.
+ * Si compone di un nome (functor), una lista di argomenti (`Term`) e una lista di
+ * annotazioni opzionali (altri `Term`, comunemente per indicare la sorgente dell'informazione).
  */
 struct Literal {
     std::string       functor;
@@ -106,7 +121,12 @@ struct Literal {
 
 /**
  * @struct UnionFind
- * @brief Struttura Union-Find con trail per backtracking (alias: Substitution).
+ * @brief Struttura Union-Find con history per backtracking.
+ * 
+ * Noto anche come `Substitution`, gestisce il binding delle variabili logiche durante
+ * l'unificazione (unify). Implementa la compressione dei cammini (path compression)
+ * ma mantiene un "trail" (storico) per permettere l'annullamento delle modifiche (rollback)
+ * essenziale per la risoluzione non deterministica tipica del Prolog.
  */
 struct UnionFind {
     struct Node {

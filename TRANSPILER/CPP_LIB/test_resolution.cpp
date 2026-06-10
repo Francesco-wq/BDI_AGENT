@@ -1,3 +1,11 @@
+/**
+ * @file test_resolution.cpp
+ * @brief Esempio di test per l'engine di risoluzione BDI.
+ * 
+ * Questo file contiene un semplice esempio per verificare la
+ * correttezza del processo di unificazione e della risoluzione logica
+ * all'interno del motore BDI.
+ */
 #include "bdi_core.hpp"
 #include <iostream>
 

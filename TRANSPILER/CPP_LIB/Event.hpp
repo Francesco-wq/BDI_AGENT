@@ -16,18 +16,26 @@ namespace bdi {
 /**
  * @struct Event
  * @brief Rappresenta un evento BDI (es: aggiunta di una credenza o di un obiettivo).
+ * 
+ * Nel paradigma BDI, gli eventi sono il motore reattivo del sistema. Possono essere
+ * generati dall'ambiente (es. percezioni che cambiano le credenze) o internamente
+ * dall'agente stesso (es. la decisione di raggiungere un nuovo obiettivo tramite 
+ * un subgoal). Questa struttura incapsula il tipo di trigger e il contenuto logico.
  */
 struct Event {
     /** 
      * @enum Type
      * @brief Specifica il tipo di evento AgentSpeak.
+     * 
+     * L'enum definisce le principali transizioni di stato che un agente BDI può
+     * rilevare per innescare un piano.
      */
     enum class Type {
-        ADD_BELIEF,    /**< +belief: Aggiunta di una credenza. */
-        DEL_BELIEF,    /**< -belief: Rimozione di una credenza. */
-        ADD_GOAL,      /**< +!goal: Nuovo obiettivo di realizzazione. */
-        DEL_GOAL,      /**< -!goal: Rimozione di un obiettivo. */
-        ADD_TEST,      /**< +?goal: Nuovo obiettivo di test. */
+        ADD_BELIEF,    /**< +belief: Aggiunta di una credenza. Viene generato quando l'agente apprende un nuovo fatto. */
+        DEL_BELIEF,    /**< -belief: Rimozione di una credenza. Viene generato quando l'agente dimentica o invalida un fatto. */
+        ADD_GOAL,      /**< +!goal: Nuovo obiettivo di realizzazione (Achievement Goal). Indica l'intenzione di raggiungere uno stato. */
+        DEL_GOAL,      /**< -!goal: Rimozione di un obiettivo di realizzazione. Può avvenire in caso di fallimento o abbandono. */
+        ADD_TEST,      /**< +?goal: Nuovo obiettivo di test (Test Goal). L'agente vuole verificare se una certa condizione è vera. */
         DEL_TEST       /**< -?goal: Rimozione di un obiettivo di test. */
     };
 

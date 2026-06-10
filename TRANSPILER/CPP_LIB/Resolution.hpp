@@ -13,8 +13,12 @@ namespace bdi {
 
 /**
  * @struct Clause
- * @brief Rappresenta una regola Prolog (Testa :- Corpo).
- * Se il corpo è vuoto, rappresenta un fatto.
+ * @brief Rappresenta una regola o un fatto nel database di risoluzione Prolog.
+ * 
+ * Una clausola è la forma logica `Testa :- Corpo`. 
+ * Se il corpo è vuoto (nessuna condizione), la clausola rappresenta un **fatto** sempre vero.
+ * Se il corpo contiene dei letterali, rappresenta una **regola**: la Testa è vera se e solo se 
+ * tutti i letterali nel Corpo possono essere dimostrati.
  */
 struct Clause {
     Literal head;
@@ -23,6 +27,15 @@ struct Clause {
     Clause(Literal h, std::vector<Literal> b = {});
 };
 
+/**
+ * @class ResolutionEngine
+ * @brief Motore di risoluzione logica Prolog-style (Horn Clauses).
+ * 
+ * Implementa un sistema di dimostrazione automatica dei teoremi tramite DFS (Depth-First Search) 
+ * e unificazione. È in grado di elaborare regole complesse per dedurre nuove informazioni 
+ * a partire dalla `BeliefBase`. Utilizza il meccanismo di *Standardize Apart* per rinominare 
+ * le variabili a ogni istanziazione di una regola, prevenendo collisioni.
+ */
 class ResolutionEngine {
 private:
     std::vector<Clause> database;
@@ -35,14 +48,21 @@ public:
     ResolutionEngine();
 
     /**
-     * @brief Carica una nuova regola o un fatto nel database dell'agente.
+     * @brief Carica una nuova regola o un fatto nel database di risoluzione.
+     * @param clause L'oggetto Clause da inserire (fatto o regola).
      */
     void add_clause(Clause clause);
 
     /**
-     * @brief Interroga il sistema a partire da un goal iniziale.
-     * @param query Il letterale da dimostrare.
-     * @param uf Struttura Union-Find passata per riferimento che conterrà i binding finali in caso di successo.
+     * @brief Interroga il sistema per dimostrare un goal logico iniziale.
+     * 
+     * Il motore cercherà nel database una clausola la cui testa unifica con la query.
+     * Se la clausola è una regola, proverà ricorsivamente a risolvere tutti i subgoal
+     * presenti nel corpo della regola (DFS). Gestisce il backtracking in caso di vicoli ciechi.
+     * 
+     * @param query Il letterale da dimostrare (es. `nonno(X, "andrea")`).
+     * @param uf Struttura `UnionFind` passata per riferimento che conterrà i binding finali in caso di successo.
+     * @return true se il goal può essere dimostrato, false altrimenti.
      */
     bool query(const Literal& query, Substitution& uf);
 };

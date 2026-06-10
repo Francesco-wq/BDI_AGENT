@@ -16,12 +16,51 @@ from grammar import agentspeak_grammar
 # ── AST Transformer ──────────────────────────────────────────────────────────
 
 class AgentSpeakToData(Transformer):
-    """Converte l'albero Lark in dizionari Python tipizzati."""
+    """
+    @class AgentSpeakToData
+    @brief Converte l'albero sintattico (AST) generato da Lark in dizionari Python tipizzati.
+    
+    Questa classe estende `lark.Transformer` e viene usata per processare i nodi
+    del parse tree e trasformarli in una struttura dati più semplice.
+    """
 
     # Token di base
+    
+    def __init__(self):
+        super().__init__()
+        self.anon_counter = 0
+
+    """
+     @brief Trasforma un nodo functor nel suo valore stringa.
+     @param m Gli elementi del nodo.
+     @return Il nome del funtore come stringa.
+     """
     def functor(self, m):       return str(m[0])
-    def var(self, m):           return {"type": "variable", "name": str(m[0])}
+    
+    """
+     @brief Trasforma un nodo variabile in un dizionario tipizzato.
+     @param m Gli elementi del nodo.
+     @return Un dizionario che rappresenta una variabile.
+     """
+    def var(self, m):
+        name = str(m[0])
+        if name == "_":
+            self.anon_counter += 1
+            name = f"__anon_{self.anon_counter}"
+        return {"type": "variable", "name": name}
+    
+    """
+    @brief Trasforma una costante stringa rimuovendo le virgolette.
+    @param m Gli elementi del nodo.
+    @return Un dizionario che rappresenta la stringa.
+    """
     def string_const(self, m):  return {"type": "string", "value": str(m[0]).strip('"')}
+    
+    """
+    @brief Trasforma un nodo numero in un valore float.
+    @param m Gli elementi del nodo.
+    @return Un dizionario che rappresenta il numero.
+    """
     def num_const(self, m):     return {"type": "number", "value": float(m[0])}
 
     # Letterali e annotazioni
@@ -72,6 +111,9 @@ class AgentSpeakToData(Transformer):
         return {"type": "external_action", "functor": m[0], "args": [x for x in m[1:] if x is not None]}
 
     # Liste
+    def list_contents(self, m):
+        return list(m)
+
     def list_expr(self, m):
         contents = m[0] if m else []
         if contents is None:
@@ -100,7 +142,11 @@ class AgentSpeakToData(Transformer):
 # ── Post-processing AST ──────────────────────────────────────────────────────
 
 def normalize_logic_expr(expr):
-    """Converte letterali usati come condizioni in belief_check."""
+    """
+    @brief Converte i letterali usati come condizioni booleane in controlli espliciti sulle credenze (`belief_check`).
+    @param expr L'espressione logica da normalizzare.
+    @return L'espressione logica normalizzata.
+    """
     if not isinstance(expr, dict):
         return expr
 
@@ -116,7 +162,11 @@ def normalize_logic_expr(expr):
 
 
 def link_logic_nodes(expr, parent_and=None):
-    """Aggiunge _parent_and per la generazione del backtracking nel contesto."""
+    """
+    @brief Aggiunge il riferimento al nodo padre per gestire correttamente il backtracking.
+    @param expr L'espressione logica corrente.
+    @param parent_and Riferimento al nodo `logical_and` padre, se presente.
+    """
     if not isinstance(expr, dict):
         return
 
@@ -135,6 +185,11 @@ def link_logic_nodes(expr, parent_and=None):
 # ── Compilazione ───────────────────────────────────────────────────────────────
 
 def compile_mas(file_paths, output_dir="generated_cpp_file"):
+    """
+    @brief Compila i file sorgenti AgentSpeak in codice C++.
+    @param file_paths Lista dei percorsi dei file `.asl` da compilare.
+    @param output_dir Cartella di destinazione per i file C++ generati.
+    """
     parser      = Lark(agentspeak_grammar, parser="lalr")
     transformer = AgentSpeakToData()
     agents      = []
@@ -166,6 +221,7 @@ def compile_mas(file_paths, output_dir="generated_cpp_file"):
     plan_tpl = Template(cpp_plan_template_logic)
 
     with open(os.path.join(output_dir, "generated_agent_plans.cpp"), "w", encoding="utf-8") as f:
+        f.write('/**\n * @file generated_agent_plans.cpp\n * @brief Piani degli agenti generati automaticamente dal transpiler.\n * \n * Questo file è generato automaticamente. Modificarlo manualmente\n * potrebbe comportare la perdita delle modifiche.\n */\n')
         f.write('#include <iostream>\n#include "../CPP_LIB/bdi_core.hpp"\n\n')
         for agent in agents:
             for i, plan in enumerate(agent["plans"]):

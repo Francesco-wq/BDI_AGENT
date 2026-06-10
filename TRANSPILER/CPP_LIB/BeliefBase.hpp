@@ -18,8 +18,13 @@ namespace bdi {
  * @class BeliefBase
  * @brief Database indicizzato delle credenze dell'agente.
  * 
- * Utilizza una std::multimap indicizzata sul funtore per velocizzare le query.
- * Supporta query multiple per implementare il backtracking logico.
+ * Rappresenta la memoria o "conoscenza del mondo" dell'agente.
+ * Utilizza una `std::multimap` indicizzata sul funtore per velocizzare le query 
+ * ed evitare ricerche lineari sull'intera base di conoscenza.
+ * 
+ * Fondamentale per il ragionamento BDI, supporta query multiple: una singola 
+ * interrogazione può restituire diverse `Substitution` (una per ogni possibile modo 
+ * di far corrispondere la query ai fatti noti), permettendo così il backtracking logico.
  */
 class BeliefBase {
 private:
