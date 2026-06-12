@@ -9,7 +9,7 @@
 #ifndef BDI_BELIEF_BASE_HPP
 #define BDI_BELIEF_BASE_HPP
 
-#include "Types.hpp"
+#include "Literal.hpp"
 #include <map>
 
 namespace bdi {
