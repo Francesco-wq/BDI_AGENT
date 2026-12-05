@@ -1,0 +1,400 @@
+/**
+ * @file Plan_template.j2
+ * @brief Jinja2 template for generating the C++ class of an AgentSpeak plan (Plan_Static_<id>).
+ * 
+ * This template translates the structure of an AgentSpeak plan (+!trigger : context <- body)
+ * into a native C++ class derived from `bdi::Plan`. It manages:
+ * - Unification and trigger matching (method `match`).
+ * - Logical evaluation of context conditions (method `check_context`).
+ * - State machine sequential execution of the plan body (method `execute_step`).
+ * - Dynamic instance cloning for active intentions (method `clone`).
+ * 
+ * @param plan_id Unique identifier generated for the plan.
+ * @param data AgentSpeak AST data structure containing trigger, context, and body.
+ */
+
+{# 
+    @brief Jinja2 macro to convert an AgentSpeak term into an inline C++ bdi::Term.
+    
+    Analyzes term fields (name, value, type) and generates C++ initialization:
+    - variable: bdi::Term(name, true)
+    - string: bdi::Term(value)
+    - number: bdi::Term(value)
+    - list: bdi::Term(std::vector<bdi::Term>{...})
+    - list_head_tail: bdi::Term(bdi::ListCons(head, tail))
+    - literal: bdi::Term(bdi::Literal(functor, {...}))
+    
+    @param arg AgentSpeak AST term to convert.
+    @return Inline C++ code to instantiate bdi::Term.
+#}
+{%- macro render_term_inline(arg) -%}
+    {# 
+        Convert an AgentSpeak term into a BDI term.
+        Determine the type of arg and convert to the corresponding type:
+        - variable: marked as variable    bdi::Term(varName, isVar)
+        - string: marked as string        bdi::Term(stringValue)
+        - number: marked as number        bdi::Term(numValue)
+        - list: marked as list            bdi::Term({termsList})
+        - list_head_tail: marked as list  bdi::Term(listHeadTail)
+        - literal: marked as literal      bdi::Term(literalName, {termsList})
+    #}
+    {%- if arg.type == 'variable' -%}
+        bdi::Term("{{ arg.name }}", true)
+    {%- elif arg.type == 'string' -%}
+        bdi::Term("{{ arg.value }}")
+    {%- elif arg.type == 'number' -%}
+        bdi::Term({{ arg.value }})
+    {%- elif arg.type == 'list' and arg.elements|length == 1 and arg.elements[0].type == 'list_head_tail' -%}
+        {{ render_term_inline(arg.elements[0]) }}
+    {%- elif arg.type == 'list' -%}
+        bdi::Term(std::vector<bdi::Term>{ {% for e in arg.elements %}{{ render_term_inline(e) }}{{ "," if not loop.last }}{% endfor %} })
+    {%- elif arg.type == 'list_head_tail' -%}
+        bdi::Term(bdi::ListCons({{ render_term_inline(arg.head) }}, {{ render_term_inline(arg.tail) }}))
+    {%- elif arg.type == 'literal' and arg.args|length == 0 -%}
+        bdi::Term("{{ arg.functor }}")
+    {%- elif arg.type == 'literal' -%}
+        bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_term_inline(sub) }}{{ "," if not loop.last }}{% endfor %} }))
+    {%- else -%}
+        bdi::Term("")
+    {%- endif -%}
+{%- endmacro %}
+
+{#
+    @brief Converts and evaluates an AgentSpeak arithmetic term into a bdi::Term.
+    Performs arithmetic operations (+, -, *, /) resolving variables via find_root.
+    @param arg: The argument to convert and evaluate.
+    @param s: C++ substitution variable name (default 'subst').
+#}
+{%- macro render_term_inline_eval(arg, s='subst') -%}
+    {#
+        Convert numeric terms using find_root and perform corresponding operation
+    #}
+    {%- if arg.type == 'arith_add' -%}
+        (bdi::find_root({{ render_term_inline_eval(arg.left, s) }}, {{ s }}).as_double() + bdi::find_root({{ render_term_inline_eval(arg.right, s) }}, {{ s }}).as_double())
+    {%- elif arg.type == 'arith_sub' -%}
+        (bdi::find_root({{ render_term_inline_eval(arg.left, s) }}, {{ s }}).as_double() - bdi::find_root({{ render_term_inline_eval(arg.right, s) }}, {{ s }}).as_double())
+    {%- elif arg.type == 'arith_mul' -%}
+        (bdi::find_root({{ render_term_inline_eval(arg.left, s) }}, {{ s }}).as_double() * bdi::find_root({{ render_term_inline_eval(arg.right, s) }}, {{ s }}).as_double())
+    {%- elif arg.type == 'arith_div' -%}
+        (bdi::find_root({{ render_term_inline_eval(arg.left, s) }}, {{ s }}).as_double() / bdi::find_root({{ render_term_inline_eval(arg.right, s) }}, {{ s }}).as_double())
+    {%- elif arg.type == 'arith_neg' -%}
+        (-bdi::find_root({{ render_term_inline_eval(arg.operand, s) }}, {{ s }}).as_double())
+    {%- else -%}
+        bdi::find_root({{ render_term_inline(arg) }}, {{ s }})
+    {%- endif -%}
+{%- endmacro %}
+
+{#
+    @brief Constructs and populates the arguments vector of a literal, handling nesting.
+    
+    This macro is recursive and generates the C++ code needed to convert and evaluate 
+    the arguments of an AgentSpeak literal, appending them into the parent vector `{{ lit_var }}_args`.
+    
+    Handles each specific type:
+    - 'list': creates a temporary vector `{{ lit_var }}_elems`, populates elements, and adds list as bdi::Term.
+    - 'list_head_tail': creates a ListCons term combining head and tail.
+    - Arithmetic operations ('arith_*'): evaluates expression and inserts result.
+    - 'variable': resolves variable value via `bdi::find_root` applying current `subst`.
+    - 'string' / 'number': inserts primitive value directly.
+    - 'literal': handles nested literals. If it has arguments, opens a C++ scope block (`{}`), creates 
+                 a new local vector `{{ sub_var }}_args`, calls itself recursively, 
+                 and constructs the `bdi::Literal` object.
+    
+    @param lit_var: Prefix of C++ variable used for vectors. Target vector must be named `<lit_var>_args`.
+    @param arg: The AgentSpeak AST node representing current argument.
+#}
+{%- macro render_literal_internal(lit_var, arg) -%}
+    {%- if arg.type == 'list' -%}
+    {%- set elems_var = lit_var ~ "_elems" -%}
+        std::vector<bdi::Term> {{ elems_var }};
+        {%- for e in arg.elements -%}
+            {{ elems_var }}.push_back({{ render_term_inline(e) }});
+        {%- endfor %}
+        {{ lit_var }}_args.push_back(bdi::Term({{ elems_var }}));
+    {%- elif arg.type == 'list_head_tail' -%}
+        {{ lit_var }}_args.push_back(bdi::Term(bdi::ListCons({{ render_term_inline(arg.head) }}, {{ render_term_inline(arg.tail) }})));
+    {%- elif arg.type in ('arith_add', 'arith_sub', 'arith_mul', 'arith_div', 'arith_neg') -%}
+        {{ lit_var }}_args.push_back(bdi::Term({{ render_term_inline_eval(arg) }}));
+    {%- else -%}
+    {%- for sub_arg in arg.args -%}
+        {%- set sub_var = lit_var ~ "_" ~ loop.index -%}
+        {%- if sub_arg.type == 'variable' -%}
+            {{ lit_var }}_args.push_back(bdi::find_root(bdi::Term("{{ sub_arg.name }}", true), subst));
+        {%- elif sub_arg.type == 'string' -%}
+            {{ lit_var }}_args.push_back(bdi::Term("{{ sub_arg.value }}"));
+        {%- elif sub_arg.type == 'number' -%}
+            {{ lit_var }}_args.push_back(bdi::Term({{ sub_arg.value }}));
+        {%- elif sub_arg.type == 'list' -%}
+        {
+            std::vector<bdi::Term> {{ sub_var }}_elems;
+            {%- for e in sub_arg.elements %}
+                {{ sub_var }}_elems.push_back({{ render_term_inline(e) }});
+            {%- endfor %}
+            {{ lit_var }}_args.push_back(bdi::Term({{ sub_var }}_elems));
+        }
+        {%- elif sub_arg.type == 'list_head_tail' -%}
+            {{ lit_var }}_args.push_back(bdi::Term(bdi::ListCons({{ render_term_inline(sub_arg.head) }}, {{ render_term_inline(sub_arg.tail) }})));
+        {%- elif sub_arg.type == 'literal' -%}
+        {%- if sub_arg.args|length == 0 -%}
+            {{ lit_var }}_args.push_back(bdi::Term("{{ sub_arg.functor }}"));
+        {%- else -%}
+        {
+            std::vector<bdi::Term> {{ sub_var }}_args;
+            {{ render_literal_internal(sub_var, sub_arg) }}
+            {{ lit_var }}_args.push_back(bdi::Term(bdi::Literal("{{ sub_arg.functor }}", {{ sub_var }}_args)));
+        }
+        {%- endif -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+{%- endmacro %}
+
+{#
+    @brief Generates C++ code to add an evaluated argument to the 'args' vector of the current step.
+    Unlike render_term_inline, it also resolves variables using substitution and directly populates the container.
+    @param arg: The AgentSpeak argument to process.
+#}
+{%- macro render_term(arg) -%}
+    {%- if arg.type == 'variable' -%}
+        args.push_back(bdi::find_root(bdi::Term("{{ arg.name }}", true), subst));
+    {%- elif arg.type == 'string' -%}
+        args.push_back(bdi::Term("{{ arg.value }}"));
+    {%- elif arg.type == 'number' -%}
+        args.push_back(bdi::Term({{ arg.value }}));
+    {%- elif arg.type == 'list' -%}
+    {
+        std::vector<bdi::Term> _list_elems;
+        {%- for e in arg.elements %}
+            _list_elems.push_back({{ render_term_inline(e) }});
+        {%- endfor %}
+        args.push_back(bdi::Term(_list_elems));
+    }
+    {%- elif arg.type == 'list_head_tail' -%}
+        args.push_back(bdi::Term(bdi::ListCons({{ render_term_inline(arg.head) }}, {{ render_term_inline(arg.tail) }})));
+    {%- elif arg.type in ('arith_add', 'arith_sub', 'arith_mul', 'arith_div', 'arith_neg') -%}
+        args.push_back(bdi::Term({{ render_term_inline_eval(arg) }}));
+    {%- elif arg.type == 'literal' -%}
+    {%- if arg.args|length == 0 -%}
+        args.push_back(bdi::Term("{{ arg.functor }}"));
+    {%- else -%}
+    {
+        std::vector<bdi::Term> lit_step_args;
+        {{ render_literal_internal("lit_step", arg) }}
+        args.push_back(bdi::Term(bdi::Literal("{{ arg.functor }}", lit_step_args)));
+    }
+    {%- endif -%}
+    {%- endif -%}
+{%- endmacro %}
+
+{#
+    @brief Generates code to continue evaluating a complex logical expression (e.g. logical AND).
+    If there is a parent of type AND, generates code for the right branch. 
+    Otherwise, finishes successfully confirming the current substitution.
+    @param expr: The AgentSpeak expression currently being analyzed.
+#}
+{%- macro render_logic_next(expr) -%}
+    {%- if expr._parent_and -%}
+        {{ render_logic(expr._parent_and.right) }}
+    {%- else -%}
+        subst = current_subst; return true;
+    {%- endif -%}
+{%- endmacro %}
+
+{#
+    @brief Generates C++ code to evaluate a logical expression inside the context of a plan.
+    Implements belief_check, logical AND, logical OR, comparisons, and logical NOT, managing substitution scopes.
+    @param expr: The AgentSpeak logical expression to translate.
+#}
+{%- macro render_logic(expr) -%}
+{
+    {%- if expr.type == 'belief_check' %}
+        bdi::Literal query_lit("{{ expr.literal.functor }}", {
+            {%- for arg in expr.literal.args %}
+            {{ render_term_inline(arg) }},
+            {%- endfor %}
+        }, {
+            {%- for ann in expr.literal.annotations %}
+            {{ render_term_inline(ann) }},
+            {%- endfor %}
+        });
+        for (auto& sol : bb.query(query_lit, current_subst)) {
+            bdi::Substitution current_subst = sol;
+            {{ render_logic_next(expr) }}
+        }
+    {%- elif expr.type == 'logical_and' %}
+        {{ render_logic(expr.left) }}
+    {%- elif expr.type == 'logical_or' %}
+        {
+            bdi::Substitution or_base = current_subst;
+            { bdi::Substitution current_subst = or_base; {{ render_logic(expr.left) }} }
+            { bdi::Substitution current_subst = or_base; {{ render_logic(expr.right) }} }
+        }
+    {%- elif expr.type == 'comparison' %}
+        {
+            bdi::Term left  = {{ render_term_inline_eval(expr.left, 'current_subst') }};
+            bdi::Term right = {{ render_term_inline_eval(expr.right, 'current_subst') }};
+            bool ok = false;
+            {%- if expr.op == '>' %} ok = left.as_double() > right.as_double();
+            {%- elif expr.op == '<' %} ok = left.as_double() < right.as_double();
+            {%- elif expr.op == '>=' %} ok = left.as_double() >= right.as_double();
+            {%- elif expr.op == '<=' %} ok = left.as_double() <= right.as_double();
+            {%- elif expr.op == '==' %} ok = left == right;
+            {%- elif expr.op == '\\=' or expr.op == '\\==' %} ok = left != right;
+            {%- endif %}
+            if (ok) { {{ render_logic_next(expr) }} }
+        }
+    {%- elif expr.type == 'logical_not' %}
+        if ([&]() -> bool {
+            bdi::Substitution local_subst = current_subst;
+            bdi::Substitution& subst = local_subst;
+            bdi::Substitution current_subst = local_subst;
+            {{ render_logic(expr.expr) }}
+            return false;
+        }()) {
+            // Negation failed (internal expression found a solution)
+        } else {
+            {{ render_logic_next(expr) }}
+        }
+    {%- endif %}
+}
+{%- endmacro -%}
+
+/**
+ * @brief Generated class representing a static plan translated from AgentSpeak.
+ * Inherits from bdi::Plan and implements lifecycle methods:
+ * unification (match), context evaluation (check_context), and execution (execute_step).
+ */
+class Plan_Static_{{ plan_id }} : public bdi::Plan {
+private:
+    /** @brief Index of the current step executing in the plan body. */
+    int current_step = 0;
+    bool subgoal_posted = false;
+
+public:
+    /**
+     * @brief Checks if the current event activates this plan.
+     * Performs unification between the plan trigger and the received event.
+     * @param event The triggering event to check.
+     * @param subst The current substitution, updated upon unification.
+     * @return true if the plan is activable by the event, false otherwise.
+     */
+    bool match(const bdi::Event& event, bdi::Substitution& subst) override {
+        if (event.trigger_type != "{{ data.trigger.trigger_type }}") return false;
+        return bdi::Literal("{{ data.trigger.literal.functor }}", {
+            {%- for arg in data.trigger.literal.args %}
+            {{ render_term_inline(arg) }},
+            {%- endfor %}
+        }, {
+            {%- for ann in data.trigger.literal.annotations %}
+            {{ render_term_inline(ann) }},
+            {%- endfor %}
+        }).unify_with(event.literal, subst);
+    }
+
+    /**
+     * @brief Evaluates the context condition of the plan.
+     * Evaluates logical expressions against the belief base.
+     * @param subst The current substitution to use and update.
+     * @param bb The agent's belief base (BeliefBase).
+     * @return true if the context is satisfied and the plan can proceed, false otherwise.
+     */
+    bool check_context(bdi::Substitution& subst, const bdi::BeliefBase& bb) override {
+        bdi::Substitution current_subst = subst;
+        {%- if data.context.type == 'true' %}
+        return true;
+        {%- else %}
+        {{ render_logic(data.context) }}
+        return false;
+        {%- endif %}
+    }
+
+    /**
+     * @brief Executes sequentially the steps defined in the plan body.
+     * Implements a state machine via switch-case based on current_step.
+     * Supports internal actions, external actions, mental updates, and sub-goals.
+     * @param subst The current substitution of the plan.
+     * @param ctx The agent execution context (AgentContext).
+     * @return RUNNING if more cycles are needed, FAILED on failure, SUCCESS when completed.
+     */
+    bdi::ExecutionStatus execute_step(bdi::Substitution& subst, bdi::AgentContext& ctx) override {
+        switch (current_step) {
+        {%- for step in data.body %}
+            case {{ loop.index0 }}: {
+                std::vector<bdi::Term> args;
+                {%- for arg in step.args %}
+                {{ render_term(arg) }}
+                {%- endfor %}
+
+                {%- if step.type == 'internal_action' %}
+                if (!bdi::execute_internal_action("{{ step.functor }}", args, subst, ctx))
+                    return bdi::ExecutionStatus::FAILED;
+                current_step = {{ loop.index }};
+                return bdi::ExecutionStatus::RUNNING;
+
+                {%- elif step.type == 'achievement_goal' %}
+                if (!subgoal_posted) {
+                    ctx.post_event(bdi::Event("+!", "{{ step.functor }}", args));
+                    subgoal_posted = true;
+                    return bdi::ExecutionStatus::RUNNING;
+                }
+                if (ctx.has_active_goal("{{ step.functor }}")) {
+                    return bdi::ExecutionStatus::RUNNING;
+                }
+                if (ctx.has_failed_goal("{{ step.functor }}")) {
+                    subgoal_posted = false;
+                    return bdi::ExecutionStatus::FAILED;
+                }
+                subgoal_posted = false;
+                current_step = {{ loop.index }};
+                return bdi::ExecutionStatus::RUNNING;
+
+                {%- elif step.type == 'parallel_goal' %}
+                ctx.post_event(bdi::Event("+!", "{{ step.functor }}", args));
+                current_step = {{ loop.index }};
+                return bdi::ExecutionStatus::RUNNING;
+
+                {%- elif step.type == 'test_goal' %}
+                if (!ctx.check_belief(bdi::Literal("{{ step.functor }}", args)))
+                    ctx.post_event(bdi::Event("+?", "{{ step.functor }}", args));
+                current_step = {{ loop.index }};
+                return bdi::ExecutionStatus::RUNNING;
+
+                {%- elif step.type == 'mental_update' %}
+                {% if step.op == '+' %}
+                ctx.add_belief("{{ step.functor }}", args);
+                {% elif step.op == '-+' %}
+                ctx.remove_belief("{{ step.functor }}", args);
+                ctx.add_belief("{{ step.functor }}", args);
+                {% else %}
+                ctx.remove_belief("{{ step.functor }}", args);
+                {% endif %}
+                current_step = {{ loop.index }};
+                return bdi::ExecutionStatus::RUNNING;
+
+                {%- elif step.type == 'external_action' %}
+                if (!ctx.is_action_started()) {
+                    ctx.act_on_environment("{{ step.functor }}", args);
+                    return bdi::ExecutionStatus::RUNNING;
+                }
+                if (ctx.is_action_completed()) {
+                    current_step = {{ loop.index }};
+                    ctx.reset_action_status();
+                    return bdi::ExecutionStatus::RUNNING;
+                }
+                return bdi::ExecutionStatus::RUNNING;
+                {%- endif %}
+            }
+        {%- endfor %}
+            default: return bdi::ExecutionStatus::SUCCESS;
+        }
+    }
+
+    /**
+     * @brief Creates and returns an independent copy (clone) of this plan.
+     * Necessary to instantiate new plans from the template stored in PlanLibrary.
+     * @return A unique pointer (std::unique_ptr) to the new cloned plan instance.
+     */
+    std::unique_ptr<bdi::Plan> clone() const override {
+        return std::make_unique<Plan_Static_{{ plan_id }}>(*this);
+    }
+};

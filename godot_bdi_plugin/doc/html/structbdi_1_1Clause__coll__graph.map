@@ -1,0 +1,5 @@
+<map id="bdi::Clause" name="bdi::Clause">
+<area shape="rect" id="Node000001" title="Represents a logical clause (fact or Horn rule) in the Prolog engine." alt="" coords="28,575,164,728"/>
+<area shape="rect" id="Node000002" href="$structbdi_1_1Literal.html" title="Complex predicate/logical functor structure. Represents a structured atom (e.g. temperature(room,..." alt="" coords="5,5,187,505"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,502,99,558,94,558,95,507"/>
+</map>

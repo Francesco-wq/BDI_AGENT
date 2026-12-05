@@ -1,0 +1,146 @@
+/**
+ * @file Main_template.j2
+ * @brief Jinja2 template for generating the entry point (main.cpp) of the standalone Multi-Agent System (MAS).
+ * 
+ * This template takes the list of agents translated by the transpiler and synthesizes
+ * the `main.cpp` source file. The generated file handles:
+ * - Instantiating BDI agents (`bdi::Agent`).
+ * - Registering compiled static plans.
+ * - Initializing the knowledge base (facts and deductive rules).
+ * - Spawning a dedicated persistent C++ thread for each agent (`std::thread`).
+ * - Running reasoning cycles (`reasoningCycle`) in parallel.
+ * 
+ * @param agents List of agent objects containing name, plans, beliefs, and logical rules.
+ */
+#include <iostream>
+#include <vector>
+#include <thread>
+#include <atomic>
+#include <chrono>
+#include "../CPP_LIB/bdi_core.hpp"
+#include "generated_agent_plans.cpp"
+
+{# 
+    @brief Jinja2 macro for converting belief/fact arguments into bdi::Term objects.
+    
+    Analyzes the structure of the AgentSpeak AST term and generates the corresponding C++ snippet:
+    - Variable: `bdi::Term("VarName", true)`
+    - String: `bdi::Term("string_val")`
+    - Number: `bdi::Term(number_val)`
+    - List: `bdi::Term(std::vector<bdi::Term>{...})`
+    - ListCons: `bdi::Term(bdi::ListCons(head, tail))`
+    - Literal: `bdi::Term(bdi::Literal("functor", {...}))`
+    
+    @param arg AST node of the belief argument to convert.
+    @return C++ code snippet for constructing the bdi::Term.
+#}
+{%- macro render_belief_arg(arg) -%}
+    {%- if arg.type == 'variable' -%}
+        bdi::Term("{{ arg.name }}", true)
+    {%- elif arg.type == 'string' -%}
+        bdi::Term("{{ arg.value }}")
+    {%- elif arg.type == 'number' -%}
+        bdi::Term({{ arg.value }})
+    {%- elif arg.type == 'list' and arg.elements|length == 1 and arg.elements[0].type == 'list_head_tail' -%}
+        {{ render_belief_arg(arg.elements[0]) }}
+    {%- elif arg.type == 'list' -%}
+        bdi::Term(std::vector<bdi::Term>{ {% for e in arg.elements %}{{ render_belief_arg(e) }}{{ "," if not loop.last }}{% endfor %} })
+    {%- elif arg.type == 'list_head_tail' -%}
+        bdi::Term(bdi::ListCons({{ render_belief_arg(arg.head) }}, {{ render_belief_arg(arg.tail) }}))
+    {%- elif arg.type == 'literal' and arg.args|length == 0 -%}
+        bdi::Term("{{ arg.functor }}")
+    {%- elif arg.type == 'literal' -%}
+        bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_belief_arg(sub) }}{{ "," if not loop.last }}{% endfor %} }))
+    {%- else -%}
+        bdi::Term("{{ arg.functor if arg.functor is defined else '' }}")
+    {%- endif -%}
+{%- endmacro %}
+
+/**
+ * @brief Main function of the generated standalone program.
+ * 
+ * Configures all agents defined in the AgentSpeak specifications, enqueues
+ * initial events, and manages persistent multithreaded execution of BDI cycles.
+ * 
+ * @return 0 upon successful completion.
+ */
+int main() {
+    std::cout << "--- Starting BDI Multi-Agent System ---" << std::endl;
+    std::vector<bdi::Agent*> agents;
+
+    {%- for agent in agents %}
+    {
+        // Instantiate BDI agent
+        bdi::Agent* a = new bdi::Agent("{{ agent.name }}");
+        agents.push_back(a);
+
+        // Register compiled plans in the agent's PlanLibrary
+        {%- for i in range(agent.plans|length) %}
+        a->registerPlan(new Plan_Static_{{ agent.name }}_{{ i }}());
+        {%- endfor %}
+
+        // Initialize initial facts in the BeliefBase
+        {%- for b in agent.beliefs %}
+        a->getBeliefBase().add(
+            "{{ b.functor }}",
+            { {% for arg in b.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+            { {% for ann in b.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+        );
+        {%- endfor %}
+
+        // Initialize Prolog-style logical rules in the ResolutionEngine
+        {%- for r in agent.rules %}
+        a->getResolutionEngine().add_clause(bdi::Clause(
+            bdi::Literal(
+                            "{{ r.head.functor }}", 
+                            { {% for arg in r.head.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+                            { {% for ann in r.head.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+                        ),
+            { 
+                {%- for body_lit in r.body %}
+                    bdi::Literal(
+                        "{{ body_lit.functor }}", 
+                        { {% for arg in body_lit.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+                        { {% for ann in body_lit.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+                    ){{ "," if not loop.last }}
+                {%- endfor %}
+            }
+        ));
+        {%- endfor %}
+    }
+    {%- endfor %}
+
+    // Dispatch initial startup event to the first agent
+    if (!agents.empty())
+        agents[0]->postEvent(bdi::Event("+!", "start", {}));
+
+    /**
+     * @brief Multithreaded parallel execution of BDI reasoning cycles.
+     * Each agent runs in a dedicated, persistent std::thread.
+     */
+    std::vector<std::thread> agent_threads;
+    agent_threads.reserve(agents.size());
+
+    for (auto* agent : agents) {
+        agent_threads.emplace_back([agent]() {
+            for (int cycle = 1; cycle <= 150; ++cycle) {
+                agent->reasoningCycle();
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            }
+        });
+    }
+
+    // Wait for all agent threads to complete
+    for (auto& t : agent_threads) {
+        if (t.joinable()) {
+            t.join();
+        }
+    }
+
+    // Clean up dynamically allocated resources
+    for (auto* agent : agents) {
+        delete agent;
+    }
+
+    return 0;
+}

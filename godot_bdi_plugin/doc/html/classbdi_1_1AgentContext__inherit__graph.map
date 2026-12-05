@@ -1,0 +1,6 @@
+<map id="bdi::AgentContext" name="bdi::AgentContext">
+<area shape="rect" id="Node000001" title="Abstract interface that provides access to the agent&#39;s internal state and the environment." alt="" coords="5,5,204,1725"/>
+<area shape="rect" id="Node000002" href="$classbdi_1_1Intention.html" title="Represents an active instance of a plan in the execution phase." alt="" coords="6,1773,204,4013"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,1737,99,1773,93,1773,96,1743"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="114,1737,116,1773,111,1773,114,1743"/>
+</map>

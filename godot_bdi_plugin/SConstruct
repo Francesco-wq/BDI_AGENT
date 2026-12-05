@@ -1,0 +1,29 @@
+#!/usr/bin/env python
+import os
+import sys
+
+# Carica l'ambiente configurato da godot-cpp
+env = SConscript("godot-cpp/SConstruct")
+
+# Aggiungi i percorsi di inclusione del plugin e del transpiler
+env.Append(CPPPATH=[ "src", "generated", "../" ])
+
+# Assicurati che la cartella di output esista
+os.makedirs("demo/bin", exist_ok=True)
+
+# Trova tutti i sorgenti C++ nella cartella src
+sources = Glob("src/*.cpp")
+
+# Definisci il file di output (libreria dinamica compilata)
+os.makedirs("demo/addons/bdi_agent/bin", exist_ok=True)
+library = env.SharedLibrary(
+    "demo/bin/libbdi_agent{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+    source=sources,
+)
+addon_lib = env.Command(
+    "demo/addons/bdi_agent/bin/libbdi_agent{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+    library,
+    Copy("$TARGET", "$SOURCE")
+)
+
+Default([library, addon_lib])

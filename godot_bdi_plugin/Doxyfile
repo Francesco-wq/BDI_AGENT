@@ -1,0 +1,58 @@
+# Doxyfile personalizzato per il Plugin BDI Godot (C++ GDExtension + GDScript)
+
+PROJECT_NAME           = "VESNA PRO C++"
+PROJECT_NUMBER         = "1.0"
+PROJECT_BRIEF          = "Documentation"
+
+OUTPUT_DIRECTORY       = doc
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = English
+
+# Mapping per far elaborare i file GDScript (.gd) da Doxygen con sintassi stile Python
+EXTENSION_MAPPING      = gd=Python
+
+# Cartelle di input per sorgenti C++ (src, CPP_LIB) e script GDScript (demo)
+INPUT                  = src \
+                         demo \
+                         ../TRANSPILER/CPP_LIB
+
+RECURSIVE              = YES
+FILE_PATTERNS          = *.cpp \
+                         *.hpp \
+                         *.h \
+                         *.gd \
+                         *.asl \
+                         *.md
+
+EXCLUDE_PATTERNS       = */godot-cpp/* \
+                         */bin/* \
+                         */.godot/*
+
+# Estrazione completa della documentazione
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_STATIC         = YES
+
+# Formato di Output HTML
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+GENERATE_LATEX         = NO
+
+# Generazione Diagrammi delle Classi UML via Graphviz (dot)
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 0
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+GROUP_GRAPHS           = YES
+DIRECTORY_GRAPH        = YES
+UML_LOOK               = YES
+UML_LIMIT_NUM_FIELDS   = 0
+DOT_UML_DETAILS        = YES
+TEMPLATE_RELATIONS     = YES
+DOT_IMAGE_FORMAT       = png
+INTERACTIVE_SVG        = NO
+DOT_GRAPH_MAX_NODES    = 200
+MAX_DOT_GRAPH_DEPTH    = 0
+DOT_CLEANUP            = NO

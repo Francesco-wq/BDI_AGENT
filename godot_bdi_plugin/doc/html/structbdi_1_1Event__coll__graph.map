@@ -1,0 +1,5 @@
+<map id="bdi::Event" name="bdi::Event">
+<area shape="rect" id="Node000001" title="Represents a BDI event (e.g., addition of a belief or a goal)." alt="" coords="14,575,179,847"/>
+<area shape="rect" id="Node000002" href="$structbdi_1_1Literal.html" title="Complex predicate/logical functor structure. Represents a structured atom (e.g. temperature(room,..." alt="" coords="5,5,187,505"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,503,99,559,94,558,96,508"/>
+</map>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="698" viewBox="0 0 920 698">
+<rect width="920" height="698" fill="#FFFFFF"/>
+<text x="460.0" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#0F172A">VESNAPRO C++17 Speedup vs. Jason 3.3.0 (N = 1000 Agents)</text>
+<text x="460.0" y="50" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#475569">Execution Speedup (x faster) &amp; Heap Memory Reduction (x lower)</text>
+<rect x="345" y="72" width="480" height="578" fill="#FAFAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="345.0" y1="72" x2="345.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="345.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">0x</text>
+<line x1="441.0" y1="72" x2="441.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="441.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">4x</text>
+<line x1="537.0" y1="72" x2="537.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="537.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">7x</text>
+<line x1="633.0" y1="72" x2="633.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="633.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">11x</text>
+<line x1="729.0" y1="72" x2="729.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="729.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">14x</text>
+<line x1="825.0" y1="72" x2="825.0" y2="650" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="825.0" y="670" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#334155">18x</text>
+<text x="335" y="96" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB1.1 Idle Tick (Zero Load)</text>
+<rect x="345" y="77" width="68.7" height="24" rx="3" fill="#0072B2"/>
+<text x="419.7" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">2.6x</text>
+<text x="335" y="130" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB1.2 Plan Trigger + Unify + Guard</text>
+<rect x="345" y="111" width="24.6" height="24" rx="3" fill="#0072B2"/>
+<text x="375.6" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">0.9x</text>
+<text x="335" y="164" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB1.3 Plan Step + Belief Mutation</text>
+<rect x="345" y="145" width="70.8" height="24" rx="3" fill="#0072B2"/>
+<text x="421.8" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">2.6x</text>
+<text x="335" y="198" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB1.4 Deductive SLD + NAF Guard</text>
+<rect x="345" y="179" width="23.8" height="24" rx="3" fill="#0072B2"/>
+<text x="374.8" y="198" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">0.9x</text>
+<text x="335" y="232" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB1.5 Mixed Simulation Frame Tick</text>
+<rect x="345" y="213" width="45.2" height="24" rx="3" fill="#0072B2"/>
+<text x="396.2" y="232" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">1.7x</text>
+<text x="335" y="266" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB2.1 Swarm Instantiation &amp; Idle Heap (Memory Ratio)</text>
+<rect x="345" y="247" width="97.0" height="24" rx="3" fill="#009E73"/>
+<text x="448.0" y="266" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">3.6x</text>
+<text x="335" y="300" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB2.2 Active Swarm Deliberation &amp; Peak Heap (Memory Ratio)</text>
+<rect x="345" y="281" width="84.2" height="24" rx="3" fill="#009E73"/>
+<text x="435.2" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">3.1x</text>
+<text x="335" y="334" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB3.1 High-Density BeliefBase Update &amp; Query</text>
+<rect x="345" y="315" width="57.4" height="24" rx="3" fill="#0072B2"/>
+<text x="408.4" y="334" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">2.1x</text>
+<text x="335" y="368" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB3.2 Deep Recursive SLD Graph Resolution</text>
+<rect x="345" y="349" width="162.2" height="24" rx="3" fill="#0072B2"/>
+<text x="513.2" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">6.1x</text>
+<text x="335" y="402" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB3.3 50-Plan Candidate Library Worst-Case Scan</text>
+<rect x="345" y="383" width="124.2" height="24" rx="3" fill="#0072B2"/>
+<text x="475.2" y="402" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">4.7x</text>
+<text x="335" y="436" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB3.4 Multi-Agent KQML Message Flooding</text>
+<rect x="345" y="417" width="48.9" height="24" rx="3" fill="#0072B2"/>
+<text x="399.9" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">1.8x</text>
+<text x="335" y="470" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB3.5 Intention Stack Nesting (10 Levels)</text>
+<rect x="345" y="451" width="61.7" height="24" rx="3" fill="#0072B2"/>
+<text x="412.7" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">2.3x</text>
+<text x="335" y="504" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB4.1 Nested Compound Term Unification</text>
+<rect x="345" y="485" width="70.0" height="24" rx="3" fill="#0072B2"/>
+<text x="421.0" y="504" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">2.6x</text>
+<text x="335" y="538" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB4.2 Recursive [Head|Tail] List Deconstruction</text>
+<rect x="345" y="519" width="35.5" height="24" rx="3" fill="#0072B2"/>
+<text x="386.5" y="538" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">1.3x</text>
+<text x="335" y="572" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB5.1 High-Frequency Perception Churn</text>
+<rect x="345" y="553" width="155.0" height="24" rx="3" fill="#0072B2"/>
+<text x="506.0" y="572" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">5.8x</text>
+<text x="335" y="606" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB5.2 Multi-Intention Round-Robin Interleaving</text>
+<rect x="345" y="587" width="428.6" height="24" rx="3" fill="#0072B2"/>
+<text x="779.6" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">16.0x</text>
+<text x="335" y="640" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1E293B">WB5.3 End-to-End Recursive ASL Loop Workload</text>
+<rect x="345" y="621" width="41.7" height="24" rx="3" fill="#0072B2"/>
+<text x="392.7" y="640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">1.6x</text>
+</svg>

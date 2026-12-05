@@ -1,0 +1,132 @@
+// This is the Grammar for AgentSpeak in Lark 
+// and ?start is the entry point of the grammar file
+?start: source
+
+// A source file can have any number of plans, beliefs, initial goals, or directives
+source: (directive | plan | belief | initial_goal)*
+
+// Directives like { include("...") } or { register_function(...) }
+directive: "{" /[^}]+/ "}"
+
+// The initial goal in agentspeak follows 
+// this syntax: !goal.
+initial_goal: "!" literal "."
+
+// A belief in agentspeak follows 
+// this syntax: 
+// beliefName and then optionally the 
+// " :-" and the context 
+// always followed by the "." 
+belief: literal  [":-" context] "."
+
+// A plan is composed of: 
+// [optional_label] trigger [: context] [<- body] .
+plan: [plan_label] trigger [plan_context] _LARROW body "."
+    | [plan_label] trigger [plan_context] "."
+
+plan_label: "@" (CNAME | VARIABLE) [annotations]
+plan_context: ":" context
+
+_LARROW.2: "<-"
+
+// There are different types of triggers within agentspeak:
+// +! : AddAchievementGoal 
+// -! : DropAchievementGoal 
+// +? : AddTestGoal
+// -? : DropTestGoal
+// + : Add Belief 
+// - : Drop Belief
+// -+ : Replace Belief
+trigger: TRIGGER_TYPE literal
+TRIGGER_TYPE: "+!" | "-!" | "+?" | "-?" | "-+" | "+" | "-"
+
+// A literal is a predicate with zero or more arguments
+// Annotations are used to describe the literal
+literal: functor ["(" argument ("," argument)* ")"] [annotations]
+annotations: "[" literal ("," literal)* "]"
+functor: CNAME
+
+// The context is a logical expression that must be true for the plan to be executed
+context: logical_expr
+       | "true" -> true_context
+
+// Logical expression is defined using the context rules
+?logical_expr: logical_conjunction
+             | logical_expr "|" logical_conjunction -> logical_or
+
+?logical_conjunction: logical_negation
+                    | logical_conjunction "&" logical_negation -> logical_and
+
+?logical_negation: ("not" | "~") logical_negation -> logical_not
+                 | primary_expr
+
+?primary_expr: literal -> belief_check
+             | comparison
+             | internal_action
+             | "(" logical_expr ")"
+
+comparison: arith_expr COMPARE_OP arith_expr
+COMPARE_OP: ">=" | "<=" | "==" | "\\==" | "\\=" | ">" | "<" | "="
+
+body: step (";" step)*
+
+?step: parallel_goal
+     | achievement_goal
+     | test_goal
+     | mental_update
+     | internal_action
+     | external_action
+     | assignment
+
+assignment: VARIABLE "=" arith_expr
+
+parallel_goal:    "!!" functor ["(" argument ("," argument)* ")"]
+achievement_goal: "!"  functor ["(" argument ("," argument)* ")"]
+test_goal:        "?"  functor ["(" argument ("," argument)* ")"]
+mental_update:    TRIGGER_TYPE literal
+internal_action: "." functor ["(" argument ("," argument)* ")"]
+external_action:      functor ["(" argument ("," argument)* ")"]
+
+?argument: arith_expr
+
+?arith_expr: arith_term
+           | arith_expr "+" arith_term -> arith_add
+           | arith_expr "-" arith_term -> arith_sub
+
+?arith_term: arith_factor
+           | arith_term "*" arith_factor -> arith_mul
+           | arith_term "/" arith_factor -> arith_div
+
+?arith_factor: "-" arith_factor -> arith_neg
+             | arith_atom
+
+?arith_atom: VARIABLE -> var
+           | literal
+           | list_expr
+           | ESCAPED_STRING -> string_const
+           | NUMBER -> num_const
+
+list_expr: "[" [list_contents] "]"
+?list_contents: list_head_tail
+              | argument ("," argument)*
+
+list_head_tail: argument ("," argument)* "|" argument
+
+VARIABLE.2: /[A-Z_][a-zA-Z0-9_]*/
+NUMBER: /\d+(\.\d+)?/
+
+// import some library and useful stuff 
+// for automatically parse common things
+// in this case common.WS is useful to ignore whitespace
+// common.CNAME is useful to parse C-like names
+// common.ESCAPED_STRING is useful to parse strings
+// common.CPP_COMMENT is useful to parse C++ comments
+// common.C_COMMENT is useful to parse C comments
+%import common.CNAME
+%import common.ESCAPED_STRING
+%import common.WS
+%import common.CPP_COMMENT
+%import common.C_COMMENT
+%ignore CPP_COMMENT
+%ignore C_COMMENT
+%ignore WS

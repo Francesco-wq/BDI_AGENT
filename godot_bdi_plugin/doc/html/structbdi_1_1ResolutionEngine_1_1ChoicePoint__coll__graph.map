@@ -1,0 +1,5 @@
+<map id="bdi::ResolutionEngine::ChoicePoint" name="bdi::ResolutionEngine::ChoicePoint">
+<area shape="rect" id="Node000001" title="Stores an alternative choice state in the backtracking stack." alt="" coords="13,714,169,825"/>
+<area shape="rect" id="Node000002" href="$classbdi_1_1UnionFind.html" title="Substitution and equivalence engine for logical agent variables. Implements the Disjoint Set Union (D..." alt="" coords="5,5,176,644"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,641,93,698,88,697,90,646"/>
+</map>

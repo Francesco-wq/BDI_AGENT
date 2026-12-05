@@ -1,0 +1,93 @@
+/**
+ * @file GDAgent_template.j2
+ * @brief Jinja2 template for generating the Godot agent setup file (generated_agent_setup.hpp).
+ * 
+ * This template generates inline C++ functions (`setup_agent_<name>`) that initialize `bdi::Agent` instances
+ * for Godot integration:
+ * - Registering transpiled plans in the PlanLibrary.
+ * - Inserting initial facts and beliefs into the BeliefBase.
+ * - Registering Prolog-style deductive rules into the ResolutionEngine.
+ * 
+ * @param agents List of agents translated by the transpiler.
+ */
+#pragma once
+#include <iostream>
+#include <vector>
+#include "TRANSPILER/CPP_LIB/bdi_core.hpp"
+#include "generated_agent_plans.cpp"
+
+namespace godot {
+    class BDIAgentNative;
+}
+
+{# 
+    @brief Jinja2 macro for converting belief/fact arguments into bdi::Term objects.
+    
+    @param arg AST node of the belief argument to convert.
+    @return C++ code to construct the bdi::Term.
+#}
+{%- macro render_belief_arg(arg) -%}
+    {%- if arg.type == 'variable' -%}
+        bdi::Term("{{ arg.name }}", true)
+    {%- elif arg.type == 'string' -%}
+        bdi::Term("{{ arg.value }}")
+    {%- elif arg.type == 'number' -%}
+        bdi::Term({{ arg.value }})
+    {%- elif arg.type == 'list' -%}
+        bdi::Term(std::vector<bdi::Term>{ {% for e in arg.elements %}{{ render_belief_arg(e) }}{{ "," if not loop.last }}{% endfor %} })
+    {%- elif arg.type == 'list_head_tail' -%}
+        bdi::Term(bdi::ListCons({{ render_belief_arg(arg.head) }}, {{ render_belief_arg(arg.tail) }}))
+    {%- elif arg.type == 'literal' and arg.args|length == 0 -%}
+        bdi::Term("{{ arg.functor }}")
+    {%- elif arg.type == 'literal' -%}
+        bdi::Term(bdi::Literal("{{ arg.functor }}", { {% for sub in arg.args %}{{ render_belief_arg(sub) }}{{ "," if not loop.last }}{% endfor %} }))
+    {%- else -%}
+        bdi::Term("{{ arg.functor if arg.functor is defined else '' }}")
+    {%- endif -%}
+{%- endmacro %}
+
+{%- for agent in agents %}
+/**
+ * @brief Initializes a specific BDI agent in the Godot environment.
+ * 
+ * Configures the PlanLibrary, BeliefBase, and ResolutionEngine for agent '{{ agent.name }}'.
+ * 
+ * @param a Pointer to the native BDI agent instance.
+ * @param node Pointer to the associated Godot BDIAgentNative node.
+ */
+inline void setup_agent_{{ agent.name }}(bdi::Agent* a, godot::BDIAgentNative* node) {
+    // Register compiled plans
+    {%- for i in range(agent.plans|length) %}
+    a->registerPlan(new Plan_Static_{{ agent.name }}_{{ i }}());
+    {%- endfor %}
+
+    // Populate initial beliefs
+    {%- for b in agent.beliefs %}
+    a->getBeliefBase().add(
+        "{{ b.functor }}",
+        { {% for arg in b.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+        { {% for ann in b.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+    );
+    {%- endfor %}
+
+    // Insert deductive rules
+    {%- for r in agent.rules %}
+    a->getResolutionEngine().add_clause(bdi::Clause(
+        bdi::Literal(
+                        "{{ r.head.functor }}", 
+                        { {% for arg in r.head.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+                        { {% for ann in r.head.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+                    ),
+        { 
+            {%- for body_lit in r.body %}
+                bdi::Literal(
+                    "{{ body_lit.functor }}", 
+                    { {% for arg in body_lit.args %}{{ render_belief_arg(arg) }}{{ "," if not loop.last }}{% endfor %} },
+                    { {% for ann in body_lit.annotations %}{{ render_belief_arg(ann) }}{{ "," if not loop.last }}{% endfor %} }
+                ){{ "," if not loop.last }}
+            {%- endfor %}
+        }
+    ));
+    {%- endfor %}
+}
+{%- endfor %}

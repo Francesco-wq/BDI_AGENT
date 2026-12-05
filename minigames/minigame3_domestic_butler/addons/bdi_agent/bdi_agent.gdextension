@@ -1,0 +1,20 @@
+[configuration]
+entry_symbol = "bdi_library_init"
+compatibility_minimum = "4.1"
+reloadable = true
+
+[libraries]
+linux.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+linux.x86_64.debug = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+linux.x86_64.template_debug = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+linux.x86_64.editor = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+linux.debug.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.linux.template_debug.x86_64.so"
+windows.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+windows.x86_64.debug = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+windows.x86_64.template_debug = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+windows.x86_64.editor = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+windows.debug.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://addons/bdi_agent/bin/libbdi_agent.windows.template_debug.x86_64.dll"
+macos.debug = "res://addons/bdi_agent/bin/libbdi_agent.macos.template_debug.framework"
+macos.release = "res://addons/bdi_agent/bin/libbdi_agent.macos.template_release.framework"

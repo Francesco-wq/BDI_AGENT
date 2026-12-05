@@ -1,0 +1,6 @@
+<map id="godot::BDIActionHandle" name="godot::BDIActionHandle">
+<area shape="rect" id="Node000001" title="Manages the comunication between the BDI agent and the game engine. When a BDI plan requires an exter..." alt="" coords="5,117,203,563"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="64,5,144,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,81,99,117,94,117,97,86"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="111,81,115,117,110,117,111,86"/>
+</map>

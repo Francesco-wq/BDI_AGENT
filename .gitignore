@@ -1,0 +1,32 @@
+# Build artifacts & compiled binaries
+*.o
+*.os
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.x86_64
+*.class
+.sconsign.dblite
+build/
+
+# Python & IDE caches
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Godot local editor caches
+.godot/
+
+# Documents / LaTeX / PDFs (excluded from code repository)
+*.pdf
+*.tex
+*.aux
+*.log
+*.bbl
+*.bcf
+*.blg
+*.out
+*.toc

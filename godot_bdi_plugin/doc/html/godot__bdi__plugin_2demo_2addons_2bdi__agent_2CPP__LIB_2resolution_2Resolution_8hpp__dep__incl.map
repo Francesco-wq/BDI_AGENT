@@ -1,0 +1,20 @@
+<map id="demo/addons/bdi_agent/CPP_LIB/resolution/Resolution.hpp" name="demo/addons/bdi_agent/CPP_LIB/resolution/Resolution.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="127,5,356,44"/>
+<area shape="rect" id="Node000002" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2agent_2Agent_8hpp.html" title="Define the BDI Agent that is the core of the BDI system." alt="" coords="287,352,465,391"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="307,49,336,67,359,90,392,143,407,191,408,242,400,305,386,354,381,350,395,303,403,242,402,192,387,145,355,94,333,71,307,54"/>
+<area shape="rect" id="Node000003" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2bdi__core_8hpp.html" title="Master header of the Core BDI Agent Library." alt="" coords="27,439,186,477"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="155,52,105,74,57,105,37,124,22,146,12,170,8,197,8,286,10,309,16,331,37,373,64,409,89,438,84,439,59,413,33,376,11,333,5,310,3,286,3,196,6,169,17,143,33,121,54,101,103,70,158,47"/>
+<area shape="rect" id="Node000004" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2agent_2BeliefBase_8hpp.html" title="Manage the agent belief base." alt="" coords="138,92,345,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,57,244,92,239,91,241,63"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,396,167,441,166,436,299,396"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="291,136,318,155,341,177,367,218,380,265,381,285,380,304,379,353,374,350,375,304,376,285,375,266,362,220,337,180,315,159,292,142"/>
+<area shape="poly" id="edge11_Node000004_Node000003" title=" " alt="" coords="189,141,168,159,146,180,112,231,97,277,94,327,99,390,105,439,100,438,93,391,89,328,92,276,107,229,142,177,164,155,192,137"/>
+<area shape="rect" id="Node000005" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2agent_2Plan_8hpp.html" title="Abstract base class for an AgentSpeak plan." alt="" coords="156,179,326,217"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="242,144,244,179,239,177,240,149"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="302,222,330,241,353,264,365,285,372,309,378,353,373,350,367,310,360,288,349,267,327,245,302,228"/>
+<area shape="poly" id="edge10_Node000005_Node000003" title=" " alt="" coords="176,227,154,245,134,267,115,311,106,359,104,403,107,439,102,437,99,403,101,358,110,309,130,264,151,241,180,223"/>
+<area shape="rect" id="Node000006" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2agent_2Intention_8hpp.html" title="Intention management in the BDI system." alt="" coords="144,265,338,304"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="243,231,244,266,239,264,240,236"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="284,310,349,351,344,352,283,315"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="220,317,123,440,119,436,215,316"/>
+</map>

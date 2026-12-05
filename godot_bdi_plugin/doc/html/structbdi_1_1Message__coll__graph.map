@@ -1,0 +1,5 @@
+<map id="bdi::Message" name="bdi::Message">
+<area shape="rect" id="Node000001" title="Represents a message exchanged between agents in the BDI system." alt="" coords="15,1981,173,2083"/>
+<area shape="rect" id="Node000002" href="$structbdi_1_1Term.html" title="Serves as the primary type to represent various terms in AgentSpeak. A Term is the basic unit of info..." alt="" coords="5,5,182,1911"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,1909,96,1965,91,1964,93,1914"/>
+</map>

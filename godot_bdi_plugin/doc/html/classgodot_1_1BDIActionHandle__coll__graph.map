@@ -1,0 +1,33 @@
+<map id="godot::BDIActionHandle" name="godot::BDIActionHandle">
+<area shape="rect" id="Node000001" title="Manages the comunication between the BDI agent and the game engine. When a BDI plan requires an exter..." alt="" coords="390,5836,588,6224"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="287,4644,367,4707"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="319,4719,309,4893,305,5014,305,5152,310,5301,322,5456,341,5613,369,5765,393,5845,388,5844,364,5767,336,5614,316,5457,305,5301,300,5152,300,5014,303,4892,318,4724"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="329,4719,327,4893,327,5152,333,5301,345,5456,365,5613,393,5765,414,5837,409,5836,388,5767,360,5614,340,5457,328,5301,322,5152,321,4892,328,4724"/>
+<area shape="rect" id="Node000003" href="$classbdi_1_1Intention.html" title="Represents an active instance of a plan in the execution phase." alt="" coords="390,3585,588,5766"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="491,5764,492,5820,487,5818,488,5768"/>
+<area shape="rect" id="Node000004" href="$classbdi_1_1AgentContext.html" title="Abstract interface that provides access to the agent&#39;s internal state and the environment." alt="" coords="390,1649,589,3369"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="481,3381,483,3585,478,3585,480,3386"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="499,3381,501,3585,496,3585,498,3386"/>
+<area shape="rect" id="Node000005" href="$classbdi_1_1Agent.html" title="Rapresent a BDI agent into the environment." alt="" coords="612,1503,846,3515"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="613,3472,603,3585,593,3675,588,3674,598,3584,612,3477"/>
+<area shape="rect" id="Node000011" href="$classgodot_1_1BDIAgentNative.html" title="Native Godot node (derived from godot::Node) that encapsulates and executes a C++ BDI agent." alt="" coords="612,4346,798,5004"/>
+<area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="719,3512,712,4330,707,4329,718,3517"/>
+<area shape="rect" id="Node000013" href="$classgodot_1_1BDIAgentNode.html" title="Nodo Godot che incapsula un agente BDI." alt="" coords="823,4346,1009,5004"/>
+<area shape="poly" id="edge18_Node000013_Node000005" title=" " alt="" coords="817,3512,889,4330,884,4329,815,3517"/>
+<area shape="rect" id="Node000006" href="$classbdi_1_1BeliefBase.html" title="Indexed database of the agent&#39;s beliefs." alt="" coords="796,807,1001,1433"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="861,1430,851,1533,846,1532,860,1435"/>
+<area shape="rect" id="Node000007" href="$classbdi_1_1ResolutionEngine.html" title="Prolog&#45;style logical resolution engine based on the SLD algorithm with backtracking." alt="" coords="576,5,785,737"/>
+<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="672,733,674,807,670,1120,674,1433,675,1486,670,1486,669,1433,665,1120,669,807,672,739"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="784,726,805,790,800,791,785,731"/>
+<area shape="rect" id="Node000008" href="$classbdi_1_1UnionFind.html" title="Substitution and equivalence engine for logical agent variables. Implements the Disjoint Set Union (D..." alt="" coords="5,2189,176,2828"/>
+<area shape="poly" id="edge10_Node000003_Node000008" title=" " alt="" coords="40,2830,38,2911,38,2999,43,3089,55,3179,74,3269,102,3355,141,3437,190,3513,223,3528,284,3547,346,3566,381,3583,383,3586,378,3588,377,3587,344,3571,283,3552,221,3533,186,3517,136,3440,97,3357,69,3270,49,3180,38,3089,33,2999,33,2911,40,2825"/>
+<area shape="rect" id="Node000009" href="$structbdi_1_1Event.html" title="Represents a BDI event (e.g., addition of a belief or a goal)." alt="" coords="200,2373,365,2645"/>
+<area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="295,2642,380,3560,392,3682,386,3682,375,3561,294,2647"/>
+<area shape="rect" id="Node000010" href="$structbdi_1_1Literal.html" title="Complex predicate/logical functor structure. Represents a structured atom (e.g. temperature(room,..." alt="" coords="192,870,374,1370"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="283,1367,285,2356,280,2356,283,1372"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="701,5001,691,5180,672,5373,644,5572,603,5767,586,5822,582,5819,598,5765,638,5571,667,5373,686,5180,699,5006"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="882,2477,924,2540"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="903,2552,904,2713,898,2950,885,3229,861,3515,861,3539,859,3550,853,3562,843,3571,831,3575,821,3578,813,3586,765,3674,728,3767,701,3865,681,3964,669,4064,664,4162,663,4257,666,4347,661,4346,658,4257,658,4162,664,4064,676,3964,696,3864,723,3766,761,3672,809,3583,819,3574,830,3570,840,3567,849,3559,854,3548,856,3539,856,3515,880,3229,893,2950,899,2713,903,2558"/>
+<area shape="poly" id="edge17_Node000013_Node000012" title=" " alt="" coords="905,2553,917,4347,911,4347,901,2557"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="949,5002,950,5186,944,5284,932,5383,914,5483,889,5581,855,5677,813,5767,771,5830,718,5884,661,5931,604,5970,602,5965,658,5927,715,5880,767,5826,809,5765,850,5675,883,5580,909,5482,927,5382,938,5283,945,5186,947,5007"/>
+</map>

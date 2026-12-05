@@ -1,0 +1,5 @@
+<map id="bdi::ListCons" name="bdi::ListCons">
+<area shape="rect" id="Node000001" title="Helper structure for Prolog&#45;style cell pairs [Head | Tail]." alt="" coords="9,2001,179,2150"/>
+<area shape="rect" id="Node000002" href="$structbdi_1_1Term.html" title="Serves as the primary type to represent various terms in AgentSpeak. A Term is the basic unit of info..." alt="" coords="5,5,182,1911"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,1908,96,1984,91,1983,93,1913"/>
+</map>

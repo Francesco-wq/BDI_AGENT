@@ -1,0 +1,28 @@
+<map id="demo/addons/bdi_agent/CPP_LIB/types/TermImpl.hpp" name="demo/addons/bdi_agent/CPP_LIB/types/TermImpl.hpp">
+<area shape="rect" id="Node000001" title="Inline implementations of Term and ListCons (requires complete types)." alt="" coords="276,5,474,44"/>
+<area shape="rect" id="Node000002" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2ListCons_8hpp.html" title="Helper structure for Prolog cell pairs [Head | Tail]." alt="" coords="270,92,368,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="363,43,338,81,334,77,359,46"/>
+<area shape="rect" id="Node000003" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Term_8hpp.html" title="Fundamental logical building block for the BDI agent." alt="" coords="275,165,350,189"/>
+<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="314,46,285,66,260,93,256,109,261,124,272,139,287,155,281,155,268,143,256,127,251,109,255,91,282,62,318,43"/>
+<area shape="rect" id="Node000010" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Literal_8hpp.html" title="Complex predicate/logical functor structure." alt="" coords="392,92,473,117"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="390,42,417,80,412,79,388,47"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="497,92,554,117"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="412,42,492,84,487,85,411,47"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,115,317,151,313,148,316,119"/>
+<area shape="rect" id="Node000004" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Type_8hpp.html" title="Enumeration of data types supported by a Term in AgentSpeak." alt="" coords="88,237,163,262"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="284,190,172,234,170,229,279,190"/>
+<area shape="rect" id="Node000005" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2TypesFwd_8hpp.html" title="Forward declarations for BDI agent logical types." alt="" coords="280,237,387,262"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="317,188,328,224,323,221,314,192"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="187,237,256,262"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="300,189,249,230,247,225,295,191"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="411,237,464,262"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="334,187,407,230,401,229,332,192"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="5,237,65,262"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="275,190,81,239,79,234,274,185"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="488,237,544,262"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="346,187,476,233,471,234,346,193"/>
+<area shape="poly" id="edge10_Node000010_Node000003" title=" " alt="" coords="415,116,346,159,344,154,410,118"/>
+<area shape="poly" id="edge11_Node000010_Node000005" title=" " alt="" coords="427,116,352,226,349,222,422,118"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="435,115,439,223,434,220,431,119"/>
+<area shape="poly" id="edge13_Node000010_Node000009" title=" " alt="" coords="440,115,504,224,499,223,437,119"/>
+</map>

@@ -1,0 +1,14 @@
+digraph "demo/addons/bdi_agent/generated"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_d9b496c74201eb4b8a2bdd305a822e94 {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="bdi_agent", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_d9b496c74201eb4b8a2bdd305a822e94.html",tooltip=""]
+  dir_0494afa07bf29fb5035047c7239fef8d [label="generated", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_0494afa07bf29fb5035047c7239fef8d.html",tooltip=""];
+  }
+  dir_7d6a4cb1046015bfe515323edd429ec7 [label="TRANSPILER", fillcolor="#edf0f7", color="red", style="filled", URL="dir_7d6a4cb1046015bfe515323edd429ec7.html",tooltip=""];
+  dir_0494afa07bf29fb5035047c7239fef8d->dir_7d6a4cb1046015bfe515323edd429ec7 [headlabel="1", labeldistance=1.5 headhref="dir_000008_000015.html" href="dir_000008_000015.html" color="steelblue1" fontcolor="steelblue1"];
+}

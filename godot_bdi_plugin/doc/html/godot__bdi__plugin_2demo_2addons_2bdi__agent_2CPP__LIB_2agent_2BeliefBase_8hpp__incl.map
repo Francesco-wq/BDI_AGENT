@@ -1,0 +1,60 @@
+<map id="demo/addons/bdi_agent/CPP_LIB/agent/BeliefBase.hpp" name="demo/addons/bdi_agent/CPP_LIB/agent/BeliefBase.hpp">
+<area shape="rect" id="Node000001" title="Manage the agent belief base." alt="" coords="310,5,517,44"/>
+<area shape="rect" id="Node000002" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Types_8hpp.html" title="Base types for BDI agent logical reasoning." alt="" coords="526,165,655,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="415,42,423,80,430,99,441,115,473,141,514,160,508,160,471,145,437,118,425,101,417,81,413,47"/>
+<area shape="rect" id="Node000018" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2resolution_2Resolution_8hpp.html" title=" " alt="" coords="81,92,260,117"/>
+<area shape="poly" id="edge33_Node000001_Node000018" title=" " alt="" coords="353,47,223,89,221,84,356,43"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="450,92,496,117"/>
+<area shape="poly" id="edge38_Node000001_Node000020" title=" " alt="" coords="428,42,458,80,452,79,428,47"/>
+<area shape="rect" id="Node000003" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2TypesFwd_8hpp.html" title="Forward declarations for BDI agent logical types." alt="" coords="763,455,869,480"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="656,186,717,204,747,218,775,235,795,251,808,267,827,309,833,344,834,380,825,442,821,439,829,380,828,345,821,311,804,270,791,255,772,240,744,223,715,209,656,191"/>
+<area shape="rect" id="Node000004" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Type_8hpp.html" title="Enumeration of data types supported by a Term in AgentSpeak." alt="" coords="894,455,968,480"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="656,180,693,187,733,197,772,213,807,235,831,258,853,283,887,340,911,395,926,442,921,439,906,397,882,342,848,287,827,261,804,239,769,218,731,202,692,192,656,186"/>
+<area shape="rect" id="Node000005" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Term_8hpp.html" title="Fundamental logical building block for the BDI agent." alt="" coords="672,383,747,407"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="637,187,682,204,731,228,775,263,793,285,807,309,809,331,798,350,779,366,757,378,755,373,776,361,794,346,803,330,801,311,788,288,771,267,728,233,680,209,637,193"/>
+<area shape="rect" id="Node000010" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2ListCons_8hpp.html" title="Helper structure for Prolog cell pairs [Head | Tail]." alt="" coords="694,310,792,335"/>
+<area shape="poly" id="edge11_Node000002_Node000010" title=" " alt="" coords="622,187,662,207,699,235,721,264,736,296,731,294,716,267,695,239,659,211,622,193"/>
+<area shape="rect" id="Node000011" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Literal_8hpp.html" title="Complex predicate/logical functor structure." alt="" coords="455,310,537,335"/>
+<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="585,188,514,299,510,295,581,191"/>
+<area shape="rect" id="Node000012" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2UnionFind_8hpp.html" title="Substitution and equivalence engine for logical agent variables." alt="" coords="326,310,431,335"/>
+<area shape="poly" id="edge18_Node000002_Node000012" title=" " alt="" coords="523,190,472,209,445,222,422,239,401,266,388,297,384,293,396,264,418,235,443,218,470,204,528,187"/>
+<area shape="rect" id="Node000015" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2TermImpl_8hpp.html" title="Inline implementations of Term and ListCons (requires complete types)." alt="" coords="584,237,685,262"/>
+<area shape="poly" id="edge25_Node000002_Node000015" title=" " alt="" coords="599,187,622,225,617,223,597,192"/>
+<area shape="rect" id="Node000017" href="$godot__bdi__plugin_2demo_2addons_2bdi__agent_2CPP__LIB_2types_2Unify_8hpp.html" title="Logical unification algorithms (MGU) for Term and Literal." alt="" coords="432,237,509,262"/>
+<area shape="poly" id="edge30_Node000002_Node000017" title=" " alt="" coords="573,189,505,231,502,227,569,191"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="728,405,788,447,783,446,726,410"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="746,405,882,450,877,450,745,411"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="587,455,656,480"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="697,407,649,448,646,443,692,409"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="508,455,561,480"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="683,407,576,452,575,447,678,408"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="680,455,739,480"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="711,406,711,442,707,438,707,410"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="312,455,368,480"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="674,404,384,461,383,455,669,403"/>
+<area shape="poly" id="edge12_Node000010_Node000005" title=" " alt="" coords="739,334,723,371,720,367,735,337"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="537,327,659,348,719,363,760,380,789,409,808,443,803,440,784,412,757,385,717,368,658,353,537,332"/>
+<area shape="poly" id="edge14_Node000011_Node000005" title=" " alt="" coords="532,333,662,377,657,378,531,338"/>
+<area shape="poly" id="edge16_Node000011_Node000007" title=" " alt="" coords="513,333,536,354,554,382,558,397,558,413,549,443,545,439,552,412,553,398,550,384,532,357,512,338"/>
+<area shape="poly" id="edge17_Node000011_Node000009" title=" " alt="" coords="495,333,484,371,473,391,459,409,423,437,384,455,382,450,420,432,455,405,469,388,479,369,491,336"/>
+<area shape="poly" id="edge19_Node000012_Node000005" title=" " alt="" coords="432,332,659,382,654,383,432,338"/>
+<area shape="poly" id="edge20_Node000012_Node000006" title=" " alt="" coords="402,333,489,380,594,447,589,446,487,385,401,338"/>
+<area shape="poly" id="edge21_Node000012_Node000007" title=" " alt="" coords="396,332,459,381,518,444,513,443,456,385,395,338"/>
+<area shape="poly" id="edge24_Node000012_Node000009" title=" " alt="" coords="323,334,283,353,264,367,249,384,245,393,245,402,255,419,275,435,300,450,295,450,272,439,251,423,240,404,240,392,244,381,261,363,281,348,328,332"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="258,383,368,407"/>
+<area shape="poly" id="edge22_Node000012_Node000013" title=" " alt="" coords="370,334,336,373,333,369,366,337"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="392,383,445,407"/>
+<area shape="poly" id="edge23_Node000012_Node000014" title=" " alt="" coords="386,333,407,370,402,368,384,338"/>
+<area shape="poly" id="edge28_Node000015_Node000005" title=" " alt="" coords="626,261,604,297,599,316,604,333,628,359,660,379,655,378,624,363,599,336,594,315,599,295,622,264"/>
+<area shape="poly" id="edge26_Node000015_Node000010" title=" " alt="" coords="653,260,715,302,710,301,652,265"/>
+<area shape="poly" id="edge27_Node000015_Node000011" title=" " alt="" coords="614,262,533,305,531,300,609,264"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="613,310,670,335"/>
+<area shape="poly" id="edge29_Node000015_Node000016" title=" " alt="" coords="637,260,641,296,637,293,634,265"/>
+<area shape="poly" id="edge31_Node000017_Node000011" title=" " alt="" coords="476,260,489,296,484,294,474,265"/>
+<area shape="poly" id="edge32_Node000017_Node000012" title=" " alt="" coords="458,261,407,303,404,298,453,264"/>
+<area shape="poly" id="edge34_Node000018_Node000002" title=" " alt="" coords="240,115,512,160,508,164,241,120"/>
+<area shape="poly" id="edge36_Node000018_Node000007" title=" " alt="" coords="172,115,173,248,173,323,179,353,194,373,218,389,248,405,311,433,378,450,441,459,495,466,490,466,440,465,377,455,309,438,245,410,215,393,190,377,174,356,168,324,168,248,169,119"/>
+<area shape="poly" id="edge35_Node000018_Node000009" title=" " alt="" coords="163,119,139,173,127,210,123,248,123,324,124,349,128,369,137,387,154,405,187,429,224,445,262,455,299,463,294,463,261,460,222,450,184,433,150,409,133,390,123,371,118,350,117,324,117,248,122,209,134,171,165,115"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="5,165,83,189"/>
+<area shape="poly" id="edge37_Node000018_Node000019" title=" " alt="" coords="148,120,80,159,76,155,151,115"/>
+</map>

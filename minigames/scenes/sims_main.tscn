@@ -1,0 +1,683 @@
+[gd_scene load_steps=6 format=3 uid="uid://simsmainscene01"]
+
+[ext_resource type="Script" path="res://scripts/sims_main.gd" id="1_main_script"]
+[ext_resource type="Script" path="res://scripts/sims_hud.gd" id="2_hud_script"]
+[ext_resource type="PackedScene" uid="uid://cx8interactive01" path="res://scenes/interactive_object.tscn" id="3_obj_scene"]
+[ext_resource type="PackedScene" uid="uid://simagentchar01" path="res://scenes/sim_character.tscn" id="4_sim_scene"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.1, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.35, 0.5, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SimsMain" type="Node2D"]
+script = ExtResource("1_main_script")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="House" type="Node2D" parent="."]
+
+[node name="FloorBase" type="ColorRect" parent="House"]
+offset_left = 60.0
+offset_top = 50.0
+offset_right = 1200.0
+offset_bottom = 670.0
+color = Color(0.12, 0.14, 0.18, 1)
+
+[node name="Rooms" type="Node2D" parent="House"]
+
+[node name="Kitchen" type="ColorRect" parent="House/Rooms"]
+offset_left = 80.0
+offset_top = 70.0
+offset_right = 410.0
+offset_bottom = 340.0
+color = Color(0.18, 0.22, 0.25, 1)
+
+[node name="Label" type="Label" parent="House/Rooms/Kitchen"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 120.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "🍳 CUCINA"
+
+[node name="Bedroom" type="ColorRect" parent="House/Rooms"]
+offset_left = 420.0
+offset_top = 70.0
+offset_right = 830.0
+offset_bottom = 340.0
+color = Color(0.2, 0.18, 0.24, 1)
+
+[node name="Label" type="Label" parent="House/Rooms/Bedroom"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 150.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "🛌 CAMERA DA LETTO"
+
+[node name="Bathroom" type="ColorRect" parent="House/Rooms"]
+offset_left = 840.0
+offset_top = 70.0
+offset_right = 1180.0
+offset_bottom = 340.0
+color = Color(0.15, 0.22, 0.24, 1)
+
+[node name="Label" type="Label" parent="House/Rooms/Bathroom"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 120.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.6, 0.85, 0.85, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "🚿 BAGNO"
+
+[node name="LivingRoom" type="ColorRect" parent="House/Rooms"]
+offset_left = 80.0
+offset_top = 350.0
+offset_right = 630.0
+offset_bottom = 650.0
+color = Color(0.22, 0.2, 0.17, 1)
+
+[node name="Label" type="Label" parent="House/Rooms/LivingRoom"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 130.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.9, 0.8, 0.6, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "📺 SOGGIORNO"
+
+[node name="Office" type="ColorRect" parent="House/Rooms"]
+offset_left = 640.0
+offset_top = 350.0
+offset_right = 1180.0
+offset_bottom = 650.0
+color = Color(0.17, 0.2, 0.22, 1)
+
+[node name="Label" type="Label" parent="House/Rooms/Office"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 140.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.7, 0.8, 0.85, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "💻 STUDIO / UFFICIO"
+
+[node name="InteractiveObjects" type="Node2D" parent="House"]
+
+[node name="Fridge" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(160, 150)
+object_id = "fridge"
+display_name = "Frigorifero"
+room_name = "Cucina"
+need_type = "hunger"
+satisfaction_amount = 45.0
+duration_seconds = 2.5
+
+[node name="Stove" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(270, 150)
+object_id = "stove"
+display_name = "Fornelli"
+room_name = "Cucina"
+need_type = "hunger"
+satisfaction_amount = 70.0
+duration_seconds = 3.5
+
+[node name="CoffeeMachine" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(360, 150)
+object_id = "coffee_machine"
+display_name = "Caffettiera"
+room_name = "Cucina"
+need_type = "energy"
+satisfaction_amount = 30.0
+duration_seconds = 2.0
+
+[node name="DiningTable" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(240, 260)
+object_id = "dining_table"
+display_name = "Tavolo da Pranzo"
+room_name = "Cucina"
+need_type = "social"
+satisfaction_amount = 35.0
+duration_seconds = 3.0
+
+[node name="BedAlice" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(500, 180)
+object_id = "bed_alice"
+display_name = "Letto Alice"
+room_name = "Camera"
+need_type = "energy"
+satisfaction_amount = 60.0
+duration_seconds = 4.0
+
+[node name="BedBob" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(620, 180)
+object_id = "bed_bob"
+display_name = "Letto Bob"
+room_name = "Camera"
+need_type = "energy"
+satisfaction_amount = 60.0
+duration_seconds = 4.0
+
+[node name="BedCharlie" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(740, 180)
+object_id = "bed_charlie"
+display_name = "Letto Charlie"
+room_name = "Camera"
+need_type = "energy"
+satisfaction_amount = 60.0
+duration_seconds = 4.0
+
+[node name="Shower" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(920, 160)
+object_id = "shower"
+display_name = "Doccia Idromassaggio"
+room_name = "Bagno"
+need_type = "hygiene"
+satisfaction_amount = 75.0
+duration_seconds = 3.0
+
+[node name="Sink" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(1040, 160)
+object_id = "sink"
+display_name = "Lavandino"
+room_name = "Bagno"
+need_type = "hygiene"
+satisfaction_amount = 25.0
+duration_seconds = 2.0
+
+[node name="TV" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(220, 450)
+object_id = "tv"
+display_name = "Smart TV 65''"
+room_name = "Soggiorno"
+need_type = "fun"
+satisfaction_amount = 50.0
+duration_seconds = 3.5
+
+[node name="Sofa" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(380, 520)
+object_id = "sofa"
+display_name = "Divano Relax"
+room_name = "Soggiorno"
+need_type = "fun"
+satisfaction_amount = 30.0
+duration_seconds = 3.0
+
+[node name="Computer" parent="House/InteractiveObjects" instance=ExtResource("3_obj_scene")]
+position = Vector2(850, 480)
+object_id = "computer"
+display_name = "Workstation PC"
+room_name = "Studio"
+need_type = "work"
+satisfaction_amount = 20.0
+duration_seconds = 4.0
+money_reward = 80
+
+[node name="Sims" type="Node2D" parent="."]
+
+[node name="Alice" parent="Sims" instance=ExtResource("4_sim_scene")]
+position = Vector2(280, 520)
+sim_id = "alice"
+sim_name = "Alice"
+role_id = "chef"
+role_title = "Chef di Casa"
+role_description = "Gestisce la dispensa, cucina pasti gourmet per tutti e serve a tavola."
+role_icon = "🍳"
+asl_file_path = "res://asl/sim_alice_chef.asl"
+avatar_color = Color(0.9, 0.4, 0.6, 1)
+
+[node name="Bob" parent="Sims" instance=ExtResource("4_sim_scene")]
+position = Vector2(920, 500)
+sim_id = "bob"
+sim_name = "Bob"
+role_id = "coder"
+role_title = "Freelance Coder"
+role_description = "Programma sprint software al computer per guadagnare § per la famiglia."
+role_icon = "💻"
+asl_file_path = "res://asl/sim_bob_coder.asl"
+avatar_color = Color(0.2, 0.6, 0.9, 1)
+
+[node name="Charlie" parent="Sims" instance=ExtResource("4_sim_scene")]
+position = Vector2(240, 220)
+sim_id = "charlie"
+sim_name = "Charlie"
+role_id = "housekeeper"
+role_title = "Housekeeper & Manutentore"
+role_description = "Ispeziona e sanifica la casa, pulisce gli oggetti sporchi e sparecchia."
+role_icon = "🧹"
+asl_file_path = "res://asl/sim_charlie_cleaner.asl"
+avatar_color = Color(0.4, 0.8, 0.4, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud_script")
+
+[node name="TopBar" type="Panel" parent="HUD"]
+offset_right = 1280.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "🏠 BDI THE SIMS - Autonomous Life Sim"
+vertical_alignment = 1
+
+[node name="ClockLabel" type="Label" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "🕒 08:00"
+vertical_alignment = 1
+
+[node name="SpeedControls" type="HBoxContainer" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BtnPause" type="Button" parent="HUD/TopBar/HBox/SpeedControls"]
+layout_mode = 2
+text = " ⏸ "
+
+[node name="Btn1x" type="Button" parent="HUD/TopBar/HBox/SpeedControls"]
+layout_mode = 2
+text = " ▶ 1x "
+
+[node name="Btn2x" type="Button" parent="HUD/TopBar/HBox/SpeedControls"]
+layout_mode = 2
+text = " ⏩ 2x "
+
+[node name="Btn4x" type="Button" parent="HUD/TopBar/HBox/SpeedControls"]
+layout_mode = 2
+text = " ⏭ 4x "
+
+[node name="FundsLabel" type="Label" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "💵 § 1500"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FPSLabel" type="Label" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "FPS: 60 (16.6 ms)"
+vertical_alignment = 1
+
+[node name="SimSelectorBar" type="Panel" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -282.0
+offset_right = 380.0
+offset_bottom = -246.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/SimSelectorBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="BtnSelectAlice" type="Button" parent="HUD/SimSelectorBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "🍳 Alice [1]"
+
+[node name="BtnSelectBob" type="Button" parent="HUD/SimSelectorBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "💻 Bob [2]"
+
+[node name="BtnSelectCharlie" type="Button" parent="HUD/SimSelectorBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "🧹 Charlie [3]"
+
+[node name="BottomLeftPanel" type="Panel" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -240.0
+offset_right = 380.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomLeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BottomLeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="HUD/BottomLeftPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SimNameLabel" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Nome Sim"
+
+[node name="SimTraitLabel" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = " [RUOLO]"
+
+[node name="RoleDescLabel" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.9, 0.85)
+theme_override_font_sizes/font_size = 10
+text = "Descrizione mansione di ruolo..."
+autowrap_mode = 2
+
+[node name="IntentionLabel" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "Intenzione BDI: In attesa..."
+
+[node name="NeedsGrid" type="GridContainer" parent="HUD/BottomLeftPanel/Margin/VBox"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 4
+
+[node name="HungerText" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "🍗 Fame:"
+
+[node name="HungerBar" type="ProgressBar" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+value = 80.0
+show_percentage = false
+
+[node name="EnergyText" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "⚡ Energia:"
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+value = 75.0
+show_percentage = false
+
+[node name="HygieneText" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "🧼 Igiene:"
+
+[node name="HygieneBar" type="ProgressBar" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+value = 90.0
+show_percentage = false
+
+[node name="FunText" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "🎮 Svago:"
+
+[node name="FunBar" type="ProgressBar" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+value = 60.0
+show_percentage = false
+
+[node name="SocialText" type="Label" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "💬 Socialità:"
+
+[node name="SocialBar" type="ProgressBar" parent="HUD/BottomLeftPanel/Margin/VBox/NeedsGrid"]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+value = 70.0
+show_percentage = false
+
+[node name="CommandBar" type="Panel" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -68.0
+offset_right = 310.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/CommandBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="BtnEat" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "🍎 Mangia"
+
+[node name="BtnSleep" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "🛌 Dormi"
+
+[node name="BtnShower" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "🚿 Doccia"
+
+[node name="Separator" type="VSeparator" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+
+[node name="BtnRole1" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "⚡ Azione Ruolo 1"
+
+[node name="BtnRole2" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "⚡ Azione Ruolo 2"
+
+[node name="BtnRole3" type="Button" parent="HUD/CommandBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "⚡ Azione Ruolo 3"
+
+[node name="RightInspector" type="Panel" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -430.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/RightInspector"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/RightInspector/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="HUD/RightInspector/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "🧠 BDI Engine Mind Inspector"
+
+[node name="LatencyLabel" type="Label" parent="HUD/RightInspector/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "Latenza Deliberazione BDI: 1.15 µs"
+
+[node name="AslPathLabel" type="Label" parent="HUD/RightInspector/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 10
+text = "📄 res://asl/sim_alice_chef.asl"
+
+[node name="TabButtons" type="HBoxContainer" parent="HUD/RightInspector/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnTabCognition" type="Button" parent="HUD/RightInspector/Margin/VBox/TabButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "⚡ Regole & Cognizione"
+
+[node name="BtnTabASL" type="Button" parent="HUD/RightInspector/Margin/VBox/TabButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "📄 File ASL (.asl)"
+
+[node name="TabsContainer" type="Control" parent="HUD/RightInspector/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CognitionView" type="VBoxContainer" parent="HUD/RightInspector/Margin/VBox/TabsContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="RulesHeader" type="Label" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "⚡ Regole del Ruolo (.asl Inference Engine):"
+
+[node name="RulesScroll" type="ScrollContainer" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView"]
+custom_minimum_size = Vector2(0, 95)
+layout_mode = 2
+
+[node name="RulesList" type="VBoxContainer" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView/RulesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BeliefsLabel" type="Label" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 10
+text = "Credenze Attive (BeliefBase):"
+
+[node name="LogTitle" type="Label" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "📜 Registro Eventi Deliberazione:"
+
+[node name="LogText" type="RichTextLabel" parent="HUD/RightInspector/Margin/VBox/TabsContainer/CognitionView"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 9
+scroll_following = true
+
+[node name="ASLView" type="VBoxContainer" parent="HUD/RightInspector/Margin/VBox/TabsContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="ASLTitle" type="Label" parent="HUD/RightInspector/Margin/VBox/TabsContainer/ASLView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "📄 Sorgente AgentSpeak(L) (.asl):"
+
+[node name="ASLCodeText" type="RichTextLabel" parent="HUD/RightInspector/Margin/VBox/TabsContainer/ASLView"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 10
+text = "// Codice ASL caricato..."
+scroll_following = false

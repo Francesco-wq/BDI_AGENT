@@ -1,0 +1,25 @@
+; Engine configuration file.
+; Project: BDI The Sims - Autonomous Agent Life Simulator
+; Demonstrating BDI Architecture Efficiency and Real-Time Multi-Agent Cognitive Deliberation
+
+config_version=5
+
+[application]
+config/name="BDI The Sims - Autonomous Life Sim"
+run/main_scene="res://scenes/sims_main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/bdi_agent/plugin.cfg")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=0
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+textures/canvas_textures/default_texture_filter=1
+renderer/rendering_method="forward_plus"

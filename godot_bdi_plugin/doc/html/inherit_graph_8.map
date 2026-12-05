@@ -1,0 +1,25 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classbdi_1_1Plan.html" title="Abstract base class for an AgentSpeak plan." alt="" coords="5,326,78,350"/>
+<area shape="rect" id="Node000001" href="$classPlan__Static__cleaner__robot__0.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,5,284,44"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="40,310,44,257,57,188,67,152,82,117,100,83,124,53,148,38,145,43,128,57,105,86,86,119,72,154,62,189,50,257,46,310"/>
+<area shape="rect" id="Node000002" href="$classPlan__Static__cleaner__robot__1.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,68,284,107"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="43,310,51,268,65,216,89,163,105,138,124,116,148,101,145,106,127,120,109,141,93,165,70,218,56,269,48,311"/>
+<area shape="rect" id="Node000003" href="$classPlan__Static__cleaner__robot__2.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,131,284,169"/>
+<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="48,310,74,245,96,209,124,179,148,165,145,170,127,183,100,213,79,247,53,312"/>
+<area shape="rect" id="Node000004" href="$classPlan__Static__cleaner__robot__3.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,193,284,232"/>
+<area shape="poly" id="edge5_Node000000_Node000004" title=" " alt="" coords="57,311,86,275,124,241,148,230,145,234,127,246,90,279,62,314"/>
+<area shape="rect" id="Node000005" href="$classPlan__Static__cleaner__robot__4.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,256,284,295"/>
+<area shape="poly" id="edge6_Node000000_Node000005" title=" " alt="" coords="88,318,125,303,158,293,154,297,127,309,91,322"/>
+<area shape="rect" id="Node000006" href="$classPlan__Static__cleaner__robot__5.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,319,284,357"/>
+<area shape="poly" id="edge7_Node000000_Node000006" title=" " alt="" coords="92,336,148,336,144,340,95,340"/>
+<area shape="rect" id="Node000007" href="$classPlan__Static__cleaner__robot__6.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="147,381,284,420"/>
+<area shape="poly" id="edge8_Node000000_Node000007" title=" " alt="" coords="91,354,127,366,161,380,156,382,125,371,92,359"/>
+<area shape="rect" id="Node000008" href="$classPlan__Static__smart__robot__0.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="126,444,305,469"/>
+<area shape="poly" id="edge9_Node000000_Node000008" title=" " alt="" coords="59,361,90,397,127,429,155,443,150,445,124,434,86,401,59,366"/>
+<area shape="rect" id="Node000009" href="$classPlan__Static__smart__robot__1.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="126,494,305,518"/>
+<area shape="poly" id="edge10_Node000000_Node000009" title=" " alt="" coords="52,363,81,422,102,453,127,479,150,492,145,494,124,483,97,456,76,425,51,368"/>
+<area shape="rect" id="Node000010" href="$classPlan__Static__smart__robot__2.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="126,543,305,568"/>
+<area shape="poly" id="edge11_Node000000_Node000010" title=" " alt="" coords="47,363,58,402,73,446,96,490,127,528,148,542,143,543,124,532,91,493,68,448,53,404,47,369"/>
+<area shape="rect" id="Node000011" href="$classPlan__Static__smart__robot__3.html" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="126,592,305,617"/>
+<area shape="poly" id="edge12_Node000000_Node000011" title=" " alt="" coords="45,363,53,412,66,469,90,527,107,554,127,577,147,592,141,592,124,581,103,557,85,530,61,470,48,413,44,369"/>
+</map>

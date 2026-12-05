@@ -1,0 +1,5 @@
+<map id="bdi::BeliefBase" name="bdi::BeliefBase">
+<area shape="rect" id="Node000001" title="Indexed database of the agent&#39;s beliefs." alt="" coords="7,807,212,1433"/>
+<area shape="rect" id="Node000002" href="$classbdi_1_1ResolutionEngine.html" title="Prolog&#45;style logical resolution engine based on the SLD algorithm with backtracking." alt="" coords="5,5,214,737"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,734,112,790,107,790,110,739"/>
+</map>

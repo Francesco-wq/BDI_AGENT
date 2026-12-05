@@ -1,0 +1,27 @@
+digraph "demo/addons/bdi_agent/CPP_LIB"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_d9b496c74201eb4b8a2bdd305a822e94 {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="bdi_agent", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_d9b496c74201eb4b8a2bdd305a822e94.html",tooltip=""]
+  subgraph clusterdir_f9c07c2de722ac97a59e64bbcce86dcd {
+    graph [ bgcolor="#edf0f7", pencolor="grey25", label="", fontname=Helvetica,fontsize=10 style="filled,bold", URL="dir_f9c07c2de722ac97a59e64bbcce86dcd.html",tooltip=""]
+    dir_f9c07c2de722ac97a59e64bbcce86dcd [shape=plaintext, label="CPP_LIB"];
+  dir_6890ddc6e616f500606f974fbb120080 [label="agent", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_6890ddc6e616f500606f974fbb120080.html",tooltip=""];
+  dir_90c7ada2032fe3dee875bb24a08c22cd [label="resolution", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_90c7ada2032fe3dee875bb24a08c22cd.html",tooltip=""];
+  dir_251b0aa5efadf63cb297e4c900daf4d3 [label="stdlib", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_251b0aa5efadf63cb297e4c900daf4d3.html",tooltip=""];
+  dir_2cc2bc619eccb853474a86c06ecc0f40 [label="types", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_2cc2bc619eccb853474a86c06ecc0f40.html",tooltip=""];
+  }
+  }
+  dir_f9c07c2de722ac97a59e64bbcce86dcd->dir_251b0aa5efadf63cb297e4c900daf4d3 [headlabel="1", labeldistance=1.5 headhref="dir_000005_000013.html" href="dir_000005_000013.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_f9c07c2de722ac97a59e64bbcce86dcd->dir_2cc2bc619eccb853474a86c06ecc0f40 [headlabel="6", labeldistance=1.5 headhref="dir_000005_000016.html" href="dir_000005_000016.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_f9c07c2de722ac97a59e64bbcce86dcd->dir_6890ddc6e616f500606f974fbb120080 [headlabel="8", labeldistance=1.5 headhref="dir_000005_000001.html" href="dir_000005_000001.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_f9c07c2de722ac97a59e64bbcce86dcd->dir_90c7ada2032fe3dee875bb24a08c22cd [headlabel="3", labeldistance=1.5 headhref="dir_000005_000009.html" href="dir_000005_000009.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_6890ddc6e616f500606f974fbb120080->dir_2cc2bc619eccb853474a86c06ecc0f40 [headlabel="4", labeldistance=1.5 headhref="dir_000001_000016.html" href="dir_000001_000016.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_6890ddc6e616f500606f974fbb120080->dir_90c7ada2032fe3dee875bb24a08c22cd [headlabel="2", labeldistance=1.5 headhref="dir_000001_000009.html" href="dir_000001_000009.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_90c7ada2032fe3dee875bb24a08c22cd->dir_2cc2bc619eccb853474a86c06ecc0f40 [headlabel="1", labeldistance=1.5 headhref="dir_000009_000016.html" href="dir_000009_000016.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_251b0aa5efadf63cb297e4c900daf4d3->dir_6890ddc6e616f500606f974fbb120080 [headlabel="2", labeldistance=1.5 headhref="dir_000013_000001.html" href="dir_000013_000001.html" color="steelblue1" fontcolor="steelblue1"];
+}

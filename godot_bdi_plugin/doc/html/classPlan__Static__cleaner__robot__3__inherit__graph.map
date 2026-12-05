@@ -1,0 +1,5 @@
+<map id="Plan_Static_cleaner_robot_3" name="Plan_Static_cleaner_robot_3">
+<area shape="rect" id="Node000001" title="Classe generata per rappresentare un piano statico tradotto da AgentSpeak. Eredita da bdi::Plan e ne ..." alt="" coords="6,543,210,818"/>
+<area shape="rect" id="Node000002" href="$classbdi_1_1Plan.html" title="Abstract base class for an AgentSpeak plan." alt="" coords="5,5,211,495"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,507,111,543,106,543,108,512"/>
+</map>
